@@ -1,5 +1,4 @@
-<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>2026冬藏回娘家</title>
-<style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ec"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026冬藏回娘家</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ea;color:#143c37;font:16px/1.7 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:18px}header{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:linear-gradient(#fff9e9,#fff3d5);box-shadow:0 3px 12px #7a482016;color:#143e38;text-align:center;container-type:inline-size}
 header::after{content:"";position:absolute;inset:4px;border:1px solid #c4903f;border-radius:19px;pointer-events:none;z-index:3}
 /* Keep the heading and caption available to screen readers and text-only views. */
@@ -91,39 +90,153 @@ h2 b{color:#a33620;font-weight:780;font-variant-numeric:tabular-nums}
  html{scrollbar-width:none}
  html::-webkit-scrollbar{width:0;height:0}
 }
-main:not(.hasResults){padding-bottom:20px}
-#finder{background:white;border-radius:20px;padding:20px;margin:15px 0;line-height:1.7}
-#finder p,#note{font-size:14px;color:#516965;line-height:1.7;margin:14px 0}
-#finder button{display:block;width:100%;padding:13px;text-align:center;border-radius:14px;background:#106557;color:white;font:bold 17px system-ui;margin:10px 0}
-#finder .secondary{color:#15594f;background:#e4f0eb}
-#finder button:disabled{opacity:.45}
-#finder input[type=checkbox]{width:18px;height:18px;accent-color:#106557}
-#msg{color:#954917;font-weight:bold}
-.instructions{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:0 1px 9px}
-.instructions .tip{margin:0}
-#reset{min-height:36px;flex-shrink:0;font-size:.9rem;text-decoration:underline;text-underline-offset:4px;font-weight:600;color:var(--pine)}
+:root{--pagewidth:494px;--edge:clamp(14px,4vw,20px);--dock:0px;--green:#156656;--soft:#e5eee6;--tip:#546760}
+body{background:linear-gradient(175deg,#faf7ee 0,#f7f5ec 55%,#f5f4eb 100%);min-height:100vh}main{padding-bottom:calc(24px + var(--dock))}main>header{margin-bottom:18px}
+.tabs,.pair,.grades{display:flex;gap:8px}
+.tabs{padding:4px;border-radius:16px;background:#e7e9df;gap:3px;margin:0 0 21px}
+.tabs button,.minor,.back,.plain,.privacy,.info,.foot,.facehead,#again,.muted,.grades button,.headline,#refresh{display:flex;align-items:center;justify-content:center;gap:8px}
+.tabs button{flex:1;min-height:44px;font-size:1rem;font-weight:700;color:#576d63;border-radius:12px}
+.tabs button[aria-pressed=true]{color:#13594d;background:#fffefa;box-shadow:0 1px 5px #29433221}
+.headline,.facehead,.foot,#refresh{justify-content:space-between}
+.headline{margin:0 1px 7px}
+.headline span,#modeLabel{font-size:.94rem;font-weight:650;color:#945125;font-variant-numeric:tabular-nums}
+#refs,#testShots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#refs{margin-top:14px}
+.ref{min-width:0;position:relative}
+.ref .panel{position:relative;aspect-ratio:1/1.065;border-radius:15px;background:#e6e7de;display:block;overflow:hidden}
+.panel img,.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.ref .panel:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #2726121c;border-radius:inherit}
+.ref[aria-pressed=true] .panel:after{box-shadow:inset 0 0 0 3px #167361,inset 0 0 0 4.5px #fff}
+.panel .circle{position:absolute;z-index:1;top:8px;right:8px}
+.ref b{font-size:.95rem;display:block;font-weight:600;margin-top:6px;color:#435d52;text-align:center}
+.ref[aria-pressed=true] b{color:#08634e;font-weight:750}
+.ref.empty .panel{border:1.5px dashed #98b5a8;display:grid;place-items:center;background:#eff2e9;color:#367466}
+.ref.empty .panel svg{width:28px;height:28px}
+.ref.empty .panel:after{display:none}
+.ref.remove .panel:before,.shot:before{content:"×";position:absolute;right:5px;top:5px;color:white;background:#10291ec9;width:28px;height:28px;border-radius:50%;font-size:21px;line-height:1.17}
+.info{justify-content:flex-start;color:#106552;font-size:.93rem;margin:17px 1px 12px}
+.privacy,.muted,.foot{font-size:.88rem;color:var(--tip)}
+.privacy{margin:15px 0 0;gap:6px;align-items:flex-start}
+.privacy svg{margin-top:2px}
+.foot{justify-content:center;margin:18px auto 0;padding-top:13px;border-top:1px solid #dddccc;letter-spacing:.09em;font-size:.83rem;color:#697a6e}
+#reset{margin-left:auto;letter-spacing:0;min-height:44px;text-decoration:underline}
+.minor{min-height:46px;flex:1;font-weight:650;border:1px solid #b0cabb;background:#fffcf7;color:var(--pine);border-radius:12px}
+.minor:disabled,.ref:disabled,.shot:disabled{opacity:.54}
+#personal .headline{margin-top:24px}
+.pair{margin-top:14px}
+#chooseAlbum{width:100%}
+#testShots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shot{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden}
+#testShots:not(:empty){margin:12px auto}
+.muted{margin:7px auto 14px;justify-content:flex-start}
+.agreement{display:flex;gap:8px;margin:16px 0;align-items:flex-start;color:#2b5145;font-size:.94rem}
+.agreement input{accent-color:var(--pine);width:21px;height:21px;margin:1px 0;flex:none}
+#warning,#refresh,.note,#none{border-radius:12px;padding:12px 14px;background:#fff0d9;color:#86411f;font-size:.94rem;margin:12px 0}
+.note.ok,#refresh{background:#deeade;color:#165c4b}
+#refresh{padding:5px 12px}
+#refresh button{font-weight:700;min-height:44px;white-space:nowrap}
+#working{margin-top:10px}
+#progress{width:100%;accent-color:#126256;height:12px}
+#task,.note{margin:7px 0;font-size:.92rem}
+.plain{min-height:44px;text-decoration:underline;margin:auto}
+.heading{margin-top:0}
+.back{font-size:.95rem;min-height:44px;font-weight:650;gap:3px}
+#modeLabel{font-size:.875rem}
+.grades{margin:13px 0;gap:5px}
+.grades button{flex:auto;min-height:44px;font-size:.91rem;border:1px solid #bed1c5;border-radius:12px;font-weight:650;background:#fffdf6}
+.grades button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+#scanDetails{margin:18px 0 0;color:var(--tip);font-size:.93rem}
+summary{cursor:pointer;padding:10px 0}
+#stats{margin:0;line-height:1.8}
+.frame .flag{position:absolute;left:5px;bottom:5px;font-size:.79rem;background:#773b1ee8;color:#fff9f0;border-radius:6px;padding:2px 6px;pointer-events:none}
+.frame .flag.add{background:#0c5c4ee6}
+.dock{padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+#alternative{display:block;color:#225d4c;margin:auto;text-decoration:underline;text-underline-offset:4px;min-height:42px;font-size:.94rem}
+#alternative:disabled{display:none}
+#confirmArea{padding:8px 16px 0}
+#again{width:100%;min-height:49px;border-radius:15px;background:#ecf2e6;color:#134a40;font-weight:bold}
+#again:disabled{opacity:.65}
+#facesPanel{border-radius:14px;background:#22322f;padding:0 12px 9px}
+.facehead{min-height:44px;font-size:.96rem}
+.facehead button{min-height:44px;padding:0 5px;color:#b2e4c9}
+#faces{display:flex;gap:9px;overflow-x:auto;padding:3px 1px}
+.facepick{position:relative;border-radius:50%;overflow:hidden;background:#52635f;flex:none;width:62px;height:62px;box-shadow:0 0 0 1px #92b5a8}
+.facepick img{position:absolute;max-width:none}
+#faceMsg{font-size:.9rem;color:#ffdcad}
+@media(max-width:359px){.tabs button,.grades button,.tip{font-size:.84rem}.tabs button{gap:5px}.ref b{font-size:.89rem}.grades{gap:3px}#refs{gap:6px}.privacy{font-size:.82rem}}
+@media(max-height:500px){.dock{display:block}.dock .cta{width:100%}.dock #alternative{min-height:33px}#confirmArea{padding:2px 10px}#again{min-height:40px}.light-controls{padding:3px 12px}.facepick{width:48px;height:48px}}
+@media(min-width:680px){main{padding-top:22px}body{background:#edeee5}main{background:var(--page);min-height:100vh;box-shadow:0 0 38px #5f71611a}}
+.lineNotice{margin:0 0 15px;border-radius:16px;border:1px solid #e2c99c;background:#fff3dc;color:#6b391d;padding:13px 15px}
+.lineNotice p{margin:4px 0 8px;line-height:1.55;font-size:.93rem}
+.lineNotice button{padding:9px 13px;border-radius:11px;background:#155c50;color:#fff;font-size:.96rem;font-weight:bold;min-height:44px}
+#copied{display:block;font-size:.9rem;margin-top:4px}
+#linkText{width:100%;font-size:1rem;padding:10px}
+#exporter{position:fixed;inset:0;margin:auto;width:min(428px,calc(100% - 24px));max-width:none;max-height:92vh;max-height:calc(96dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));color:var(--ink,#153f38);background:#fffef9;border:0;border-radius:23px;padding:0;text-align:left;line-height:1.5;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 56px #0d221d3d;z-index:110}
+#exporter:not([open]),#exporter [hidden]{display:none!important}
+#exporter::backdrop{background:rgba(12,32,27,.63)}
+#exporter *{box-sizing:border-box}
+#exporter p{margin:0;color:#426058;font-size:.91rem;line-height:1.52}
+#exporter svg{width:21px;height:21px;flex:none;display:block;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#exporter .we-top,#exporter .we-bar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#exporter .we-top{padding:12px 14px 7px 20px;position:sticky;top:0;z-index:2;background:#fffef9}
+#exporter #we-title{margin:0;font-size:1.25rem;font-weight:750;letter-spacing:.01em}
+#exporter .we-content{padding:0 20px 10px}
+#exporter .we-round{display:grid;place-items:center;min-height:44px;width:44px;border:0;border-radius:50%;color:var(--pine,#135c50);background:#eef3eb;padding:0;flex:none}
+#exporter .we-round:disabled{opacity:.37}
+#exporter #we-status{color:#38594e;margin:0 0 13px;font-size:1rem}
+#exporter #we-status.we-problem,#exporter #we-message{color:#983c22}
+#exporter .we-button{display:flex;align-items:center;justify-content:center;width:100%;gap:7px;color:var(--pine,#135c50);border:1px solid #a7c6bb;border-radius:13px;font-size:1rem;font-weight:700;background:#fffef9;min-height:48px;line-height:1.35;padding:10px 6px;margin:8px 0 0;text-decoration:none;text-align:center}
+#exporter #we-links a{color:white;background:var(--pine,#135c50);border-color:transparent;min-height:51px}
+#exporter #we-links small{font-size:.85rem;opacity:.94;font-weight:500;white-space:nowrap}
+#exporter #we-help,#exporter #we-message{margin:11px 0 12px}
+#exporter #we-open[aria-expanded=true]{background:#e8f3eb;border-color:transparent}
+#exporter .we-bar{margin:10px 0 6px;font-weight:650;font-variant-numeric:tabular-nums}
+#exporter #we-photo{display:block;width:100%;height:auto;max-height:43vh;max-height:43dvh;object-fit:contain;border-radius:11px;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;touch-action:auto}
+#exporter #we-tip{margin-top:8px;text-align:center}
+#exporter .we-pair{display:flex;gap:8px}
+#exporter .we-pair .we-button{flex:1}
+#exporter details{margin-top:14px;border-top:1px solid #e7e5db}
+#exporter summary{display:list-item;cursor:pointer;font-size:.93rem;font-weight:650;color:#30594e;min-height:44px;padding:12px 0}
+#exporter details p{margin-bottom:8px}
+#exporter .we-back{width:100%;font-weight:650;color:var(--pine,#135c50);font-size:1rem;min-height:44px;padding:5px;background:none;border:0}
+@media(max-width:359px),(max-height:500px){
+ #exporter .we-top{padding:8px 9px 6px 14px}
+ #exporter .we-content{padding:0 14px 7px}
+ #exporter #we-title{font-size:1.14rem}
+ #exporter #we-links a{gap:5px;font-size:.94rem}
+}
 .open .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#50665d;font-size:.85rem;line-height:1.35;white-space:pre-line;padding:16px 4px 0}
 .open img:not([src]){visibility:hidden}
-.frame:has(img[src]) .hint{display:none}
-#largeHint{position:absolute;left:8%;right:8%;top:47%;text-align:center;color:white;background:#153f38;border-radius:14px;padding:13px}
-.dock{max-height:65vh;max-height:65dvh;overflow-y:auto;overscroll-behavior:contain}
-.tools{grid-template-columns:1fr auto 1fr}
+.photoSpace{flex:1;min-height:0;position:relative}
+.photoSpace #showPhoto{height:100%;width:100%}
+#largeHint{position:absolute;left:8%;right:8%;top:45%;text-align:center;color:white;background:#153f38;border-radius:14px;padding:13px}
+#light:not([open]){display:none}
+#light[open]{position:fixed;inset:0;z-index:60;overflow:auto}
+#light .light-layout{min-height:260px}
+#faces button:disabled,#lightToggle:disabled,.tool:disabled,.tick:disabled{opacity:.53}
+#faces .confirmSingle{padding:10px 16px;background:#e7eee6;color:var(--pine);border-radius:11px;font-weight:650}
+#exporter #we-photo[hidden]{display:none!important}
+#exporter #we-progress{width:100%;height:10px;accent-color:var(--pine)}
+#exporter #we-retry{color:#8b360d;background:#fff7e5;border-color:#f4dfb0}
+#refresh{padding-block:8px}
 #count{white-space:nowrap}
-#zipPanel{width:100%;text-align:center;line-height:1.5;font-size:.925rem}
-#packInfo{color:#34594d;overflow-wrap:anywhere}
-#packInfo.warn{color:#984728}
-#packProgress{width:100%;display:block;height:10px;accent-color:#106557;margin:4px 0 10px}
-#packLinks a,#packStop,#packRetry,#packDone{display:block;font-size:1rem;line-height:1.45;border-radius:13px;margin:8px auto 0;width:100%;background:var(--pine);color:white;font-weight:bold;padding:11px 6px}
-#packStop,#packLinks a.part,#packDone{color:var(--pine);background:#e4f0eb}
-#packDone{font-size:.92rem;padding:7px;background:none;text-decoration:underline}
-#packTip{color:#51695b;margin:7px 0 0;font-size:.86rem}
-#packStop:focus-visible,#packRetry:focus-visible,#packLinks a:focus-visible{outline:3px solid #ab5817;outline-offset:3px}
-#lightToggle:disabled,.tool:disabled,.tick:disabled{cursor:default}
-@media(max-width:360px){.instructions .tip{font-size:.81rem;letter-spacing:0}#reset{font-size:.83rem}.tools{grid-template-columns:auto 1fr auto}.tools #count{text-align:center;font-size:.83rem}}
-@media(max-height:500px){.dock{max-height:75vh;max-height:75dvh}.tools,.cta{flex:1 1 auto}.dock:has(#zipPanel:not([hidden])) .tools{display:none}}
-
-</style>
-<main><header>
+#personal .pair{gap:8px}
+#modeLabel{font-size:.87rem}
+#refs .panel img{display:block}
+#none{line-height:1.55}
+#bottomNote{margin-bottom:6px}
+#go:disabled{cursor:default}
+#personal .agreement input{cursor:pointer}
+#warning{overflow-wrap:anywhere}
+#start .privacy{line-height:1.5}
+#copyLink[disabled]{opacity:.55}
+#results[aria-busy="true"] #photos{opacity:.66}
+#results .grades button{padding:2px 3px}
+@media(max-width:365px){#modeLabel{font-size:.8rem}.tools{grid-template-columns:auto 1fr auto}.tools #count{text-align:center;font-size:.83rem}.tools .tool{font-size:.85rem}.heading h2{font-size:1.1rem}.foot{letter-spacing:.02em}}
+#checkHelp,#checkZip{border:1px solid #b7d2c4;background:#e9f2e9;color:#204a40;padding:13px 14px;border-radius:15px;margin:0 0 13px;font-size:.95rem}
+#checkHelp b,#checkZip b{display:block;margin-bottom:4px}
+#exporter #testOutput:not(:empty){margin:10px 0 0;color:#164d42;font-weight:bold}
+</style></head><body><main><header>
 <div class="intro"><small>一期一會 回家團圓</small><h1><span>2026</span>冬藏回娘家</h1><div>找回你在活動裡的精彩瞬間</div></div>
 <svg class="event-lettering" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="354" height="110" viewBox="0 0 35400 11000">
 <path d="M5266 3066h3894M26240 3066h3894" stroke="#cd963c" stroke-width="100"/>
@@ -133,90 +246,119 @@ main:not(.hasResults){padding-bottom:20px}
 <path fill="#4c5143" d="M9956 10470Q9945 10503 9925.0 10530.0Q9905 10557 9881 10581Q9866 10596 9847.5 10604.0Q9829 10612 9809 10615Q9761 10619 9709 10597Q9678 10583 9648.0 10562.0Q9618 10541 9590.0 10514.5Q9562 10488 9538.5 10458.5Q9515 10429 9497 10400Q9415 10454 9339.0 10496.0Q9263 10538 9173 10576L9126 10496Q9205 10444 9283.0 10386.5Q9361 10329 9433 10262Q9401 10166 9387.0 10064.5Q9373 9963 9368 9856L9194 9875L9188 9778L9362 9761Q9361 9719 9359.5 9668.5Q9358 9618 9356.5 9565.5Q9355 9513 9354.5 9464.0Q9354 9415 9352 9377L9572 9397Q9573 9480 9573.0 9564.5Q9573 9649 9579 9732L9753 9714L9760 9693Q9735 9645 9693.0 9593.0Q9651 9541 9605 9490L9663 9426Q9727 9451 9787.5 9483.5Q9848 9516 9905 9558L9823 9668L9932 9718L9941 9787L9586 9830Q9586 9888 9590.0 9943.5Q9594 9999 9609 10055Q9641 10006 9668.5 9958.0Q9696 9910 9718 9857L9921 9932Q9869 10031 9807.5 10108.5Q9746 10186 9676 10255Q9692 10278 9713.0 10301.5Q9734 10325 9757 10340Q9768 10349 9782.5 10343.5Q9797 10338 9803 10327Q9818 10298 9831.0 10265.5Q9844 10233 9858 10201L9942 10240Q9935 10269 9927.0 10299.0Q9919 10329 9916 10361Q9913 10390 9920.5 10418.5Q9928 10447 9956 10470ZM9094 9725V9941Q9107 9939 9125.0 9934.5Q9143 9930 9161.5 9925.5Q9180 9921 9198.0 9915.5Q9216 9910 9228 9905L9254 9988Q9214 10013 9174.0 10036.5Q9134 10060 9094 10081V10455Q9094 10513 9058 10553Q9020 10593 8962 10604Q8938 10608 8912.5 10612.0Q8887 10616 8864 10615Q8858 10586 8852.0 10564.5Q8846 10543 8835 10528Q8809 10492 8741 10488V10394Q8760 10397 8787.0 10399.5Q8814 10402 8838 10401Q8857 10401 8874.0 10391.5Q8891 10382 8891 10357V10177Q8855 10193 8819.5 10206.5Q8784 10220 8753 10231L8712 10010Q8755 10006 8801.0 10000.0Q8847 9994 8891 9986V9725H8731V9629H8891V9367L9094 9392V9629H9123L9181 9563L9265 9660V9725ZM11403 9549V10610L11197 10618V10534H10474V10607L10267 10614V9381L10481 9448H11195L11271 9371L11465 9494ZM11197 9545H10474V10438H11197ZM11113 9796V10317L10910 10328V10260H10765V10313L10559 10324V9632L10772 9703H10899L10968 9628L11160 9743ZM10910 9798H10765V10165H10910ZM12752 10444Q12737 10304 12700.0 10173.0Q12663 10042 12619 9912L12706 9871Q12777 9970 12845.0 10077.0Q12913 10184 12968 10292ZM12874 9685Q12842 9727 12802.5 9774.0Q12763 9821 12729 9861L12646 9830Q12661 9791 12675.0 9748.0Q12689 9705 12700 9665H12319Q12273 9730 12219.5 9791.0Q12166 9852 12105 9905L12058 9864V10599L11852 10616V10003Q11834 10028 11813.5 10052.5Q11793 10077 11771 10096L11721 10001Q11798 9854 11846.5 9692.5Q11895 9531 11930 9367L12168 9433Q12145 9502 12117.5 9572.5Q12090 9643 12058 9709V9821Q12122 9719 12162.0 9604.5Q12202 9490 12222 9368L12463 9413Q12445 9451 12422.5 9493.0Q12400 9535 12381 9570H12699L12769 9500L12960 9646ZM12601 10447Q12601 10509 12570 10549Q12554 10572 12529.0 10587.5Q12504 10603 12472 10610Q12445 10614 12411.0 10616.5Q12377 10619 12347 10618Q12344 10583 12334.0 10561.0Q12324 10539 12309 10524Q12291 10507 12265.5 10499.5Q12240 10492 12213 10491V10387Q12244 10390 12285.5 10391.5Q12327 10393 12355 10390Q12373 10389 12384.0 10377.0Q12395 10365 12395 10347V9716L12601 9733V10447ZM12381 9923Q12341 10060 12283.0 10188.5Q12225 10317 12146 10438L12070 10393Q12093 10332 12109.5 10265.0Q12126 10198 12138.5 10128.5Q12151 10059 12160.5 9989.0Q12170 9919 12175 9856L12381 9923ZM13653 10565V10469H13921V10079H13670V9983H13921V9730L14139 9747V9983H14250L14305 9923L14430 10013V10079H14139V10469H14279L14335 10404L14465 10499V10565ZM13797 9679Q13764 9738 13719.0 9799.0Q13674 9860 13630 9912V10603L13417 10611V10114Q13394 10133 13362.0 10158.0Q13330 10183 13304 10201L13239 10135Q13340 10032 13426.0 9916.5Q13512 9801 13576 9679H13272V9584H13617Q13638 9538 13654.5 9483.0Q13671 9428 13684 9368L13909 9424Q13898 9462 13881.0 9507.0Q13864 9552 13848 9584H14266L14321 9520L14453 9614V9679ZM14998 9703Q14954 9638 14901.0 9576.5Q14848 9515 14790 9457L14838 9389Q14914 9417 14986.0 9451.5Q15058 9486 15128 9529ZM15646 9850V10031H15708L15774 9951L15959 10078L15905 10135V10597L15702 10614V10535H15393V10599L15192 10610V9959L15386 10031H15444V9850H15154L14966 10296Q15026 10397 15076 10502L14870 10610Q14859 10523 14839.5 10440.5Q14820 10358 14795 10277L15077 9792L15129 9827V9754H15444V9606Q15378 9609 15305.0 9610.0Q15232 9611 15160 9611L15140 9522Q15314 9505 15478.5 9467.0Q15643 9429 15799 9367L15944 9538Q15872 9559 15797.5 9570.0Q15723 9581 15646 9588V9754H15793L15853 9687L15981 9784V9850ZM14902 9990Q14844 9842 14754 9703L14804 9635Q14863 9675 14919.5 9724.0Q14976 9773 15029 9825ZM15702 10128H15393V10440H15702ZM17474 9762Q17474 9929 17468.5 10104.5Q17463 10280 17447 10449Q17442 10509 17413 10546Q17387 10583 17328 10596Q17304 10600 17278.5 10600.0Q17253 10600 17227 10601Q17222 10583 17215.5 10565.0Q17209 10547 17199 10532Q17177 10499 17132 10496L17136 10405Q17159 10408 17182.0 10410.0Q17205 10412 17228 10409Q17244 10407 17253.5 10401.5Q17263 10396 17266 10378Q17277 10231 17284.0 10070.5Q17291 9910 17291 9759H17246Q17242 9889 17228.5 10014.0Q17215 10139 17176 10256Q17141 10360 17088.0 10445.0Q17035 10530 16959 10608L16886 10556Q16901 10535 16916.5 10513.5Q16932 10492 16943 10469Q16783 10507 16623.5 10541.0Q16464 10575 16297 10590L16255 10402Q16323 10405 16394.5 10405.0Q16466 10405 16535 10402V10325H16288V10235H16535V10154H16486V10179L16319 10187V9727L16479 9766H16535V9701H16281V9610H16535V9549Q16480 9551 16429.5 9549.0Q16379 9547 16324 9544L16301 9451Q16447 9444 16585.0 9423.5Q16723 9403 16854 9362L16977 9512Q16918 9523 16853.5 9530.0Q16789 9537 16727 9541V9610H16864L16899 9570L16995 9639V9664H17066Q17070 9591 17070.0 9522.5Q17070 9454 17068 9379L17252 9392Q17252 9418 17252.5 9454.5Q17253 9491 17253.0 9530.0Q17253 9569 17252.5 9604.0Q17252 9639 17252 9664H17300L17355 9600L17509 9715ZM16780 9856H16727V9919H16780ZM16977 9759V9701H16727V9766H16792L16831 9716L17002 9803L16956 9863V10179L16780 10190V10154H16727V10235H16825L16858 10194L16952 10262V10325H16727V10391Q16787 10389 16846.0 10384.0Q16905 10379 16961 10372L16963 10425Q16999 10349 17018.0 10266.5Q17037 10184 17046 10097Q17063 9932 17063 9759ZM16780 10002H16727V10064H16780ZM16535 9856H16486V9919H16535ZM16535 10002H16486V10064H16535ZM18959 9570V10118L18768 10131V10078H18716V10238H18779L18844 10175L18966 10269V10333H18716V10501H18824L18889 10437L19009 10531V10596H18168V10501H18512V10333H18258V10238H18512V10078H18456V10115L18273 10124L18295 10150L18150 10275Q18140 10230 18125.5 10181.0Q18111 10132 18095 10096V10612L17889 10622V10190Q17874 10205 17850.5 10224.5Q17827 10244 17812 10256L17761 10177Q17843 10078 17908.0 9962.0Q17973 9846 17997 9719H17788V9622H17935Q17915 9574 17889.0 9528.0Q17863 9482 17832 9437L17893 9378Q17954 9410 18012.0 9444.5Q18070 9479 18122 9527L18006 9622H18042L18107 9567L18263 9693V9407L18438 9460H18779L18842 9397L19013 9520ZM18768 9552H18716V9716H18768ZM18512 9552H18456V9716H18512ZM18768 9807H18716V9986H18768ZM18512 9807H18456V9986H18512ZM18263 9698 18202 9749Q18182 9803 18154.0 9857.5Q18126 9912 18095 9959Q18102 9965 18109.5 9972.0Q18117 9979 18122 9986Q18139 9959 18158.5 9925.5Q18178 9892 18193 9859L18263 9917ZM18263 9983Q18245 9994 18219.0 10009.0Q18193 10024 18178 10032Q18197 10048 18222.5 10073.5Q18248 10099 18263 10115ZM20470 9715Q20470 9783 20469.0 9876.0Q20468 9969 20465.5 10068.5Q20463 10168 20458.0 10264.5Q20453 10361 20446 10437Q20439 10501 20406 10545Q20369 10593 20304 10601Q20276 10605 20247.0 10605.0Q20218 10605 20191 10607Q20192 10575 20179.5 10546.5Q20167 10518 20136 10505Q20105 10492 20072.5 10484.5Q20040 10477 20009 10473L20013 10382Q20062 10387 20106.5 10389.0Q20151 10391 20200 10393Q20221 10393 20235.0 10381.0Q20249 10369 20252 10349Q20258 10285 20261.5 10202.0Q20265 10119 20266.5 10032.5Q20268 9946 20268.0 9861.5Q20268 9777 20267 9712H20062Q20043 9749 20021.0 9788.0Q19999 9827 19973 9863L20038 9834Q20096 9907 20146.0 9982.0Q20196 10057 20236 10139L20038 10252Q20028 10160 20007.0 10066.5Q19986 9973 19957 9889Q19945 9905 19925.5 9928.5Q19906 9952 19895 9966L19826 9918V10512L19633 10535V10462H19524V10556L19322 10576V9541L19456 9589Q19465 9537 19469.5 9484.0Q19474 9431 19472 9375L19710 9410Q19679 9464 19639.5 9517.0Q19600 9570 19556 9618H19644L19706 9544L19882 9671L19826 9729V9888Q19888 9767 19921.5 9638.0Q19955 9509 19970 9371L20185 9404Q20170 9460 20150.0 9512.0Q20130 9564 20108 9617H20265L20333 9535L20521 9664ZM19633 9712H19524V9980H19633ZM19633 10074H19524V10369H19633ZM21279 9919V9900H21163V9947Q21207 9988 21244.5 10038.5Q21282 10089 21318 10137L21203 10300Q21201 10285 21196.5 10265.0Q21192 10245 21186.5 10223.5Q21181 10202 21175.0 10182.0Q21169 10162 21163 10148V10596L20960 10611V10275Q20930 10306 20895.5 10338.5Q20861 10371 20829 10396L20782 10309Q20849 10217 20889.0 10113.5Q20929 10010 20951 9900H20797V9806H20960V9694L20837 9776Q20835 9704 20825.0 9636.5Q20815 9569 20800 9501L20876 9455Q20900 9494 20921.0 9537.0Q20942 9580 20960 9622V9375L21163 9391V9635Q21178 9592 21191.5 9543.5Q21205 9495 21213 9451L21314 9527V9495H21537V9378L21746 9396V9495H21811L21855 9433L21992 9520V9585H21746V9653H21811L21848 9606L21960 9680V9745H21746V9828H21862L21906 9778L22028 9852V9919ZM21960 10093V10455Q21960 10514 21934 10549Q21910 10585 21854 10597Q21822 10604 21783.5 10607.0Q21745 10610 21716 10610Q21711 10557 21682 10536Q21667 10527 21646.5 10523.5Q21626 10520 21598 10518V10423Q21627 10426 21666.5 10428.5Q21706 10431 21745 10429Q21764 10429 21764 10409V10376H21529V10600L21329 10615V9932L21547 9977H21780L21832 9926L22015 10027ZM21537 9745H21343V9653H21537V9585H21322Q21296 9632 21264.0 9676.0Q21232 9720 21196 9763L21163 9733V9806H21191L21235 9756L21317 9828H21537ZM21764 10071H21529V10136H21764ZM21764 10222H21529V10285H21764ZM23492 9484Q23450 9542 23401.0 9587.5Q23352 9633 23298 9674Q23240 9716 23178.5 9752.0Q23117 9788 23055 9821L22999 9756Q23090 9672 23165.0 9577.0Q23240 9482 23287 9374L23492 9484ZM23515 9810Q23475 9876 23424.0 9931.5Q23373 9987 23312 10034Q23246 10086 23177.0 10129.0Q23108 10172 23039 10208L22982 10142Q23036 10092 23086.5 10040.0Q23137 9988 23181 9932Q23222 9878 23256.0 9822.0Q23290 9766 23312 9704L23515 9810ZM23010 9534Q22931 9556 22849.5 9570.5Q22768 9585 22684 9593Q22602 9602 22519.5 9604.5Q22437 9607 22353 9607L22325 9520Q22395 9509 22465.5 9495.5Q22536 9482 22605 9462Q22670 9444 22731.5 9421.5Q22793 9399 22852 9368L23010 9534ZM23022 9657Q22992 9727 22947.5 9791.5Q22903 9856 22855 9918L22785 9881Q22803 9810 22813.0 9737.0Q22823 9664 22829 9588L23022 9657ZM23543 10155Q23490 10241 23421.0 10311.5Q23352 10382 23273 10440Q23195 10498 23111.5 10541.5Q23028 10585 22941 10618L22881 10546Q22956 10501 23027.5 10442.0Q23099 10383 23163 10314Q23220 10252 23265.5 10185.5Q23311 10119 23342 10049L23543 10155ZM22422 9930Q22409 9861 22389.0 9797.0Q22369 9733 22343 9671L22408 9621Q22453 9657 22497.5 9698.5Q22542 9740 22576 9787ZM22930 10456Q22898 10390 22860.5 10326.5Q22823 10263 22776 10205V10604L22565 10615V10336Q22517 10389 22463.0 10433.5Q22409 10478 22353 10517L22303 10444Q22377 10356 22435.0 10260.0Q22493 10164 22521 10056H22317V9959H22565V9870L22636 9875Q22623 9821 22600.5 9765.0Q22578 9709 22550 9657L22613 9611Q22663 9643 22705.0 9680.5Q22747 9718 22792 9762L22677 9878L22776 9889V9959H22868L22919 9901L23033 9990V10056H22776V10082Q22845 10118 22911.5 10154.5Q22978 10191 23041 10237ZM24987 9860Q24972 9874 24955.5 9885.5Q24939 9897 24929 9903V9987L24965 9950L25034 10026V10081H24929V10291L24972 10244L25048 10324V10382H24929V10603L24761 10611V10382H24701L24660 10420L24580 10314L24620 10284L24635 10117L24740 10124L24728 10291H24761V10081H24621Q24610 10155 24583.0 10224.0Q24556 10293 24516 10358Q24467 10437 24400.0 10504.0Q24333 10571 24251 10621L24188 10556Q24250 10507 24297.5 10448.0Q24345 10389 24381 10324Q24373 10295 24361.0 10266.5Q24349 10238 24337 10211Q24298 10275 24260 10328L24204 10291V10513L24048 10527V10451H24003V10543L23843 10554V9388L23994 9446H24050L24106 9389L24242 9479L24204 9523V9838Q24228 9802 24244.5 9764.5Q24261 9727 24273 9687L24347 9704Q24348 9715 24348.5 9727.5Q24349 9740 24348 9751H24384Q24373 9712 24353.5 9674.0Q24334 9636 24312 9600L24351 9578Q24334 9578 24307.0 9577.5Q24280 9577 24264 9574L24244 9489Q24420 9480 24589.5 9455.5Q24759 9431 24911 9370L25027 9513Q24979 9529 24926.0 9538.0Q24873 9547 24824 9553L24976 9606Q24946 9645 24912.0 9682.0Q24878 9719 24838 9751H24871L24932 9700L25064 9828ZM24784 9559Q24740 9564 24696.0 9567.5Q24652 9571 24607 9574Q24641 9595 24674.5 9621.0Q24708 9647 24737 9675L24638 9751H24729Q24748 9705 24762.5 9657.0Q24777 9609 24784 9559ZM24577 9751Q24566 9712 24550.0 9674.0Q24534 9636 24522 9600L24561 9576Q24522 9578 24482.0 9578.0Q24442 9578 24405 9578Q24440 9600 24474.0 9625.5Q24508 9651 24537 9683L24451 9751H24577ZM24344 9841 24342 9850 24475 9883Q24468 9907 24461.0 9929.0Q24454 9951 24450 9962H24482L24532 9907L24631 9987H24761V9878L24820 9883Q24823 9876 24830.0 9864.5Q24837 9853 24839 9841ZM24048 9542H24003V9723H24048ZM24413 10059Q24409 10073 24401.0 10090.0Q24393 10107 24385 10119Q24399 10128 24416.5 10140.5Q24434 10153 24443 10161Q24450 10136 24455.0 10110.5Q24460 10085 24461 10059ZM24204 9925V10256Q24261 10121 24286 9977ZM24048 9820H24003V10039H24048ZM24048 10136H24003V10354H24048ZM26523 9530V10481Q26523 10505 26513.5 10527.0Q26504 10549 26488 10565Q26458 10597 26415 10604Q26388 10608 26360.0 10611.0Q26332 10614 26305 10612Q26305 10564 26276 10539Q26259 10525 26236.5 10519.0Q26214 10513 26189 10510V10489L26044 10505V10434H25837V10496L25641 10514V9905L25840 9962H26038L26099 9904L26294 10026L26241 10073V10411Q26251 10414 26265.5 10416.0Q26280 10418 26291 10416Q26301 10415 26308.5 10410.0Q26316 10405 26316 10394V9854H26183V9878L25986 9888V9381L26194 9428H26313L26382 9375L26573 9487ZM25906 9533V9875L25706 9889V9854H25573V10596L25369 10612V9377L25576 9428H25700L25762 9378L25960 9484ZM26316 9522H26183V9592H26316ZM26316 9685H26183V9759H26316ZM25706 9522H25573V9592H25706ZM25706 9685H25573V9759H25706ZM26044 10057H25837V10148H26044ZM26044 10241H25837V10339H26044Z"/>
 </svg>
 <div class="harbour" role="img" aria-label="團團和圓圓相聚在冬藏飄帶的鐵道與高雄港前"><div class="scene"><i></i><i></i></div><img src="tuan.webp" alt="團團"><img src="yuan.webp" alt="圓圓"></div>
-</header>
-<section id="finder"><h2>拍一張，找回整場回憶</h2><p>請使用本人的單人正面照。自拍留在手機，系統會將人臉特徵傳給主辦人的 Google Apps Script做本次比對。搜尋結果可能包含其他人，請尊重他人隱私。</p>
-<p id=net></p><label><input id=ok type=checkbox> 我同意使用本人的人臉特徵尋照</label>
-<button id=cam disabled>立即自拍</button><button id=pick class=secondary disabled>從相簿選照片</button>
-<input hidden id=snap type=file accept="image/*" capture=user><input hidden id=photo type=file accept="image/*">
-<div role=status id=msg>首次使用需載入約 18 MB 的辨識模型</div>
-<button class="secondary" id="cancelSearch" hidden>清除結果</button></section>
-<footer id="note">照片可在搜尋後 15 分鐘內取回。選一張下載原圖，選多張打包成 ZIP。</footer>
-<section id="album" aria-label="尋照結果" hidden>
- <div class="topline">
-  <h2 id="title">找到 <b>0</b> 張照片</h2>
-  <button id="filter" class="option" aria-pressed="false" disabled><span><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> 只看已選</span></button>
+</header><section id="start" aria-label="多角度尋照">
+ <div class="lineNotice" id="lineHint" hidden>
+  <b>在 LINE 裡開啟相簿嗎？</b>
+  <p>建議先用右上方選單改以外部瀏覽器開啟，或複製連結到 Chrome 或 Safari，再開始尋照。這樣比較方便下載照片。</p>
+  <button id="copyLink">複製相簿連結</button><span id="copied" role="status"></span>
+  <input type="text" readonly aria-label="相簿連結" id="linkText" hidden>
  </div>
- <div class="instructions"><p class="tip" id="how">點照片放大，點右上角的圓圈勾選</p><button id="reset">重新尋照</button></div>
- <div id="photos" aria-label="活動照片"></div>
- <button id="load" hidden>顯示更多照片</button>
- <p id="bottomNote">請在搜尋後 15 分鐘內下載原圖，並尊重他人隱私。</p>
+ <div id="checkHelp" hidden><b id="testDevice">下載測試</b>請先尋照，勾選 2 張照片後點「一鍵打包下載」。在儲存視窗選回剛下載的 ZIP，核對是否完整。</div>
+ <div class="headline"><h2 id="headline">加入 1 至 3 張個人照</h2><span id="amount">0 / 3</span></div>
+ <p class="tip" id="guide">一張正面照就能開始，也可以加上不同角度或笑容的清晰單人照。</p>
+ <div id="refs"></div>
+ <div id="personal">
+  <div class="pair">
+   <button class="minor" id="camera"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h4l1.6-3h6.8l1.6 3h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a1 1 0 0 1 1-1M16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/></svg> 立即自拍</button>
+   <button class="minor" id="pick"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg> 從相簿選照片</button>
+  </div>
+  <input id="snap" type="file" accept="image/*" capture="user" hidden>
+  <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <div id="review" aria-live="polite"></div>
+  <p class="privacy" id="privacy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg> <span>個人照留在這台裝置，僅將人臉特徵傳給主辦人的 Google Apps Script 進行本次比對。</span></p>
+  <label class="agreement"><input type="checkbox" id="consent"><span>我同意使用本人的人臉特徵尋照</span></label>
+ </div>
+ <p id="warning" role="alert" hidden></p>
+ <div id="working" hidden><progress id="progress"></progress><p id="task" role="status"></p></div>
+ <button id="go" class="cta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0M15 15l6 6"/></svg> <span id="goText">開始尋照</span></button>
+ <button class="plain" id="stop" hidden>取消處理</button>
+ <div class="foot"><span>首次載入約 18 MB 辨識模型</span><button id="reset" hidden>清除照片</button></div>
 </section>
-</main>
-<aside id="dock" hidden class="dock" aria-label="選取與下載">
+<section id="results" hidden aria-label="尋照結果">
+ <div class="topline"><button class="back" id="back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 調整尋照照片</button><span id="modeLabel"></span></div>
+ <div class="topline heading">
+  <h2 id="title"></h2>
+  <button id="filter" class="option" aria-pressed="false" disabled><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> 只看已選</span></button>
+ </div>
+ <p class="tip" id="how">點照片放大，圈選右上角即可下載。</p>
+ <div id="refresh" hidden><div role="status" id="moreText"></div><button id="undo">復原</button></div>
+ <div class="grades" aria-label="依相似程度檢視">
+  <button id="allTab" aria-pressed="true"></button>
+  <button id="highTab" aria-pressed="false"></button>
+  <button id="maybeTab" aria-pressed="false"></button>
+ </div>
+ <div id="photos" aria-label="活動照片"></div>
+ <div id="none" hidden></div>
+ <button id="load" hidden>顯示更多照片</button>
+ <p id="bottomNote">請在搜尋後 15 分鐘內取回原圖，並尊重他人隱私。</p>
+ <button class="plain" id="clearSession">結束尋照並清除資料</button>
+</section></main>
+<aside class="dock" hidden aria-label="選取與下載">
  <div class="tools">
-  <button id="toggleAll" class="tool" role="checkbox" aria-checked="false"><span class="box"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span>全選</button>
+  <button id="toggleAll" class="tool" role="checkbox" aria-checked="false"><span class="box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span>全選</button>
   <span id="count" role="status" aria-live="polite" aria-atomic="true">已選 <strong>0</strong> / <span id="total">0</span> 張</span>
   <button id="clear" class="tool" disabled>取消選取</button>
  </div>
- <div id="zipPanel" hidden>
-<progress id="packProgress" aria-label="原圖打包進度" hidden></progress>
- <div id="packInfo" role="status" aria-live="polite" aria-atomic="true"></div>
- <button type="button" id="packStop" class="secondary" hidden>取消打包</button>
- <button type="button" id="packRetry" hidden>重試未完成的照片</button>
- <div id="packLinks"></div>
- <button id="packDone" hidden>返回選取</button>
- <p id="packTip" hidden>iPhone 可在「檔案」App 點選 ZIP 解壓縮。</p>
-</div>
-
- <button id="save" class="cta" disabled><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> <span id="saveText">請先選取照片</span><span id="zipTag" class="zip" hidden>ZIP</span></button>
-</aside>
+ <button id="save" class="cta" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> <span id="saveText">請先選取照片</span><span id="zipTag" class="zip" hidden>ZIP</span></button>
+ <button id="alternative" disabled>其他儲存方式</button></aside>
 <dialog id="light" aria-label="放大預覽照片">
  <div class="light-layout">
-  <div class="light-nav"><button class="nav" id="dismiss" aria-label="關閉大圖"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button><span id="where" aria-live="polite"></span><span id="lightStatus"></span></div>
-  <img id="showPhoto" alt="" draggable="false"><button id="largeHint" hidden>載入中…</button>
-  <div class="light-controls">
-   <button class="nav" id="prev" aria-label="上一張"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-   <button id="lightToggle" aria-pressed="false"><span class="circle"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span><span id="toggleText">選取這張</span></button>
-   <button class="nav" id="next" aria-label="下一張"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="light-nav"><button class="nav" id="dismiss" aria-label="關閉大圖"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button><span id="where" aria-live="polite"></span><span id="lightStatus"></span></div>
+  <div class="photoSpace"><img id="showPhoto" alt="" draggable="false"><button id="largeHint" hidden>載入中…</button></div>
+  <div id="confirmArea"><button id="again"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M9 9v1m6-1v1m-7 4q4 5 8 0"/></svg> 這是我，幫我找更多照片</button><div id="facesPanel" hidden><div class="facehead"><span>請點選照片中的自己</span><button id="cancelFace">取消</button></div><div id="faces"></div><span id="faceMsg" role="status"></span></div></div><div class="light-controls">
+   <button class="nav" id="prev" aria-label="上一張"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button id="lightToggle" aria-pressed="false"><span class="circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span><span id="toggleText">選取這張</span></button>
+   <button class="nav" id="next" aria-label="下一張"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
  </div>
 </dialog>
 <template id="tile">
  <div class="frame">
   <button class="open" type="button"><span class="hint">載入中…</span><img alt="" draggable="false" decoding="async" loading="lazy"></button>
-  <button class="tick" type="button" role="checkbox" aria-checked="false"><span class="circle"><svg class="ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span></button>
+  <button class="tick" type="button" role="checkbox" aria-checked="false"><span class="circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span></button>
  </div>
 </template>
-
-<script>
-'use strict';
-const $=id=>document.getElementById(id)
-let deployment='',key=''
-async function openEvent(){
- const fragment=location.hash.slice(1)
- let event=fragment
- if(/^[A-Za-z0-9_-]{22}$/.test(fragment)){
-  try{
-   const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
-   const packed=bytes('QswFQK5MQSsv6ePDhUCyKfyCzQrMrwZ3w3BZCTsBl7FIzOJFHM1DHOBmuwtSkAPxhjfzG1eGblp0CRJiLFyhZxpeZYA+jfDxivX0QCb5TqukTXK/Es0Dz8gWMs6XWGQFysNHUjeGjtis0iQYlDbrtCx4Y0smWKVAlwNZUKPwbJKqkPjTLZOaHu4=')
-   const secret=await crypto.subtle.importKey('raw',bytes(fragment.replace(/-/g,'+').replace(/_/g,'/')+'=='),'AES-GCM',false,['decrypt'])
-   event=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},secret,packed.slice(12)))
-  }catch{event=''}
- }
- if(location.hash.slice(1)!==fragment)return
- const match=/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(event)
- if(match){deployment=match[1];key=match[2]}
- else $('msg').textContent='連結不完整，請重新開啟主辦人提供的完整網址或掃描 QR Code'
- enable()
-}
-window.addEventListener('hashchange',()=>location.reload())
-let model,token=0,results=[],busy=false
-async function api(op,extra={},signal){
- if(!/^[\w-]+$/.test(deployment)||!key)throw Error('請重新掃碼')
- let r=await fetch('https://script.google.com/macros/s/'+deployment+'/exec',{method:'POST',signal,credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({op,key,...extra})})
- let d=await r.json();if(d.error)throw Error(d.error);return d}
-
-// Store already-compressed photographs without re-encoding. No third-party scripts or file hosts.
+<dialog id="exporter" aria-labelledby="we-title">
+  <div class="we-top">
+    <h2 id="we-title">儲存照片</h2>
+    <button type="button" class="we-round" id="we-close" aria-label="關閉儲存視窗" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div class="we-content">
+    <p id="we-status" role="status" aria-live="polite"></p>
+    <progress id="we-progress" hidden></progress><div id="we-links"></div><button id="we-retry" class="we-button" type="button" hidden>重試失敗的照片</button>
+    <button type="button" class="we-button" id="we-share" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M6 10H4v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10h-2"/></svg>
+      <span>分享原圖</span>
+    </button>
+    <p id="we-help"></p><div id="checkZip" hidden><b>核對下載結果</b>在「下載」資料夾選回本次 ZIP。只在這台裝置核對，不上傳檔案。<input hidden type="file" accept=".zip,application/zip,application/x-zip-compressed" id="chooseZip"><button id="inspectZip" class="we-button">選取剛下載的 ZIP</button><p id="testOutput" role="status"></p></div>
+    <button type="button" class="we-button" id="we-open" aria-controls="we-view" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 4-4 3 3 5-6 5 6"/></svg>
+      <span>逐張查看與儲存</span>
+    </button>
+    <div id="we-view" hidden>
+      <div class="we-bar">
+        <button class="we-round" type="button" id="we-prev" aria-label="上一張已選照片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div id="we-position" aria-live="polite"></div>
+        <button class="we-round" type="button" id="we-next" aria-label="下一張已選照片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <img id="we-photo" alt="">
+      <p id="we-tip">長按照片，選擇「下載圖片」或「儲存影像」。</p>
+      <div class="we-pair">
+        <a id="we-one" class="we-button" download hidden>下載這張</a>
+        <button type="button" id="we-send" class="we-button" hidden>分享這張</button>
+      </div>
+    </div>
+    <p id="we-message" role="status" aria-live="polite" hidden></p>
+    <details id="we-guide">
+      <summary>手機找不到下載的照片？</summary>
+      <p><b>Android</b>　用 Chrome 開啟原頁。下載後到「檔案」的「下載」資料夾，點選 ZIP 解壓縮。</p>
+      <p><b>iPhone</b>　用 Safari 開啟原頁。在「檔案」App 點 ZIP 解壓縮，選取照片後再分享至相簿。</p>
+      <p><b>LINE</b>　若無法儲存，請從選單改用外部瀏覽器開啟。換瀏覽器後可能需要重新選照。</p>
+    </details>
+    <button type="button" class="we-back" id="we-back">返回相簿</button>
+  </div>
+</dialog>
+<template id="plusIcon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></template><script>// Store already-compressed photographs without re-encoding. No third-party scripts or file hosts.
 const zipCRC = Uint32Array.from({length:256},(_,n)=>{
  for(let j=0;j<8;j++) n=(n>>>1)^((n&1)?0xedb88320:0)
  return n>>>0
@@ -274,488 +416,981 @@ function buildPhotoZip(items){
  return new Blob([...files,...directory,end.buffer],{type:'application/zip'})
 }
 
-
-async function requestOriginal(ticket,signal){
- for(let attempt=0;attempt<2;attempt++){
-  if(signal.aborted)throw Error('已取消')
-  const one=new AbortController(),stop=()=>one.abort()
-  signal.addEventListener('abort',stop,{once:true})
-  const timer=setTimeout(stop,45000)
-  try{
-   return await api('file',{ticket},one.signal)
-  }catch(e){
-   if(signal.aborted||attempt||/已失效|到期|已異動|超過|請重新掃碼|請更新網頁/.test(e.message))throw e
-  }finally{
-   clearTimeout(timer)
-   signal.removeEventListener('abort',stop)
+;
+// Winter photo finder · browser-only V4 detection and image quality measurements.
+// Loading the model (await init()) is the host's responsibility.
+;(() => {
+  'use strict'
+  const clamp = n => Math.max(0, Math.min(1, n))
+  const pause = () => new Promise(done => setTimeout(done, 0))
+  const check = signal => { if (signal?.aborted) throw new DOMException('已取消', 'AbortError') }
+  const make = (w,h) => {
+    const canvas = document.createElement('canvas')
+    canvas.width = Math.max(1, Math.round(w))
+    canvas.height = Math.max(1, Math.round(h))
+    return canvas
   }
-  await new Promise(resolve=>setTimeout(resolve,900))
- }
-}
-function zipParts(entries){
- // Avoid a giant single download on phones. Blob parts share the already fetched data.
- const parts=[]
- let batch=[],bytes=22
- for(const [index,entry] of [...entries].sort((a,b)=>a[0]-b[0])){
-  const cost=entry.blob.size+76+entry.name.length*2
-  if(batch.length&&(bytes+cost>96*1024*1024||batch.length>=60000)){
-   parts.push(batch);batch=[];bytes=22
-  }
-  batch.push(entry);bytes+=cost
- }
- if(batch.length)parts.push(batch)
- return parts
-}
-
-// Keep the selection immutable for the duration of a download, including retries.
-let packJob=null
-function packStatus(text,warning=false){
- $('packInfo').classList.toggle('warn',warning)
- $('packInfo').textContent=text
-}
-function removePackLinks(){
- for(const a of $('packLinks').querySelectorAll('a')) URL.revokeObjectURL(a.href)
- $('packLinks').replaceChildren()
- $('packTip').hidden=true
-}
-function clearPack(){
- const job=packJob
- packJob=null
- if(job){
-  job.controller.abort()
-  job.entries.clear()
-  job.todo.length=0
- }
- removePackLinks()
- for(const id of ['zipPanel','packProgress','packStop','packRetry','packDone'])$(id).hidden=true
- $('save').hidden=false
- $('packProgress').value=0
- packStatus('')
-}
-function activePack(job){
- return packJob===job&&token===job.token&&!job.controller.signal.aborted&&$('ok').checked
-}
-function readPackProgress(job){
- const done=job.entries.size+job.failed.size
- $('packProgress').value=done
- packStatus(job.total===1?'正在取回原圖…':'正在打包 '+done+' / '+job.total+' 張'+(job.failed.size?'，其中 '+job.failed.size+' 張未取回':'')+'。請保持此頁開啟。')
-}
-function addFileLink(blob,name,text,partial){
- const link=document.createElement('a')
- link.href=URL.createObjectURL(blob)
- link.download='2026冬藏回娘家_'+name
- link.textContent=text+' · '+Math.max(.1,blob.size/1048576).toFixed(1)+' MB'
- if(partial)link.className='part'
- $('packLinks').append(link)
-}
-function finishPack(job){
- if(!activePack(job))return
- job.running=false
- $('packStop').hidden=$('packProgress').hidden=true
- $('packDone').hidden=false
- const good=job.entries.size,miss=job.total-good
- const single=job.total===1
- if(single&&good){
-  const entry=job.entries.get(job.selection[0])
-  addFileLink(entry.blob,entry.name,'下載原圖',false)
- }else if(good){
-  const parts=zipParts(job.entries)
-  for(const [ix,items] of parts.entries()){
-   const part=parts.length>1?'第 '+(ix+1)+' 包':''
-   addFileLink(buildPhotoZip(items),'原圖'+(miss?'_部分':'')+(part?'_'+part:'')+'_'+items.length+'張.zip',
-      '下載 ZIP '+part+'（'+items.length+' 張）',miss>0)
-  }
-  $('packTip').hidden=false
- }
- const links=$('packLinks')
- if(miss){
-  const failed=[...job.failed].sort((a,b)=>a-b)
-  const which=miss<=5?'（第 '+failed.map(n=>n+1).join('、')+' 張）':''
-  const why=job.expired?'連結已失效，請重新尋照。':job.reason||'請確認網路後重試。'
-  packStatus('已取回 '+good+' / '+job.total+' 張，還有 '+miss+' 張未取回'+which+'。'+why+(good?'可先下載已取回的照片。':''),true)
-  $('packRetry').textContent='重試未取回的 '+miss+' 張'
-  $('packRetry').hidden=job.expired
-  if(job.expired)job.entries.clear()
- }else{
-  job.entries.clear()
-  if(links.children.length>1){
-   packStatus('已打包選取的 '+good+' 張照片。檔案較大，請逐一下載下方 '+links.children.length+' 包。')
-  }else{
-   packStatus((single?'原圖已準備好。':'已打包選取的 '+good+' 張原圖。')+'若未自動下載，請點下方按鈕。')
-   try{links.firstElementChild.click()}catch{}
-  }
- }
- update()
- pump()
-}
-async function runPack(retry=false){
- if(!selected.size||!$('ok').checked||packJob?.running||!results.length)return
- if(retry&&(!packJob||packJob.expired||packJob.token!==token))return
- if(!retry){
-  clearPack()
-  const selection=Array.from(selected).sort((a,b)=>a-b)
-  packJob={token,selection,total:selection.length,entries:new Map(),controller:new AbortController()}
- }
- const job=packJob
- job.running=true
- job.reason=''
- job.expired=false
- job.failed=new Set()
- job.todo=job.selection.filter(index=>!job.entries.has(index))
- removePackLinks()
- $('zipPanel').hidden=false
- $('save').hidden=$('packRetry').hidden=$('packDone').hidden=true
- $('packStop').hidden=$('packProgress').hidden=false
- $('packStop').textContent=job.total===1?'取消下載':'取消打包'
- $('packProgress').max=job.total
- readPackProgress(job);update()
- async function worker(){
-  while(activePack(job)&&job.todo.length&&!job.expired){
-   const index=job.todo.shift()
-   try{
-    const d=await requestOriginal(results[index],job.controller.signal)
-    if(!activePack(job))return
-    job.entries.set(index,photoEntry(index,d))
-   }catch(e){
-    if(!activePack(job))return
-    job.failed.add(index)
-    if(/已失效|到期|請重新掃碼/.test(e.message))job.expired=true
-    else if(/超過|已異動/.test(e.message))job.reason='有照片超過大小限制或已異動，請洽主辦人。'
-    if(job.expired||!navigator.onLine){
-     for(const item of job.todo)job.failed.add(item)
-     job.todo.length=0
+  async function decode(file) {
+    // Both routes honor image orientation. Decode one image at a time.
+    if (typeof createImageBitmap === 'function') {
+      try { return await createImageBitmap(file) } catch {}
     }
-   }
-   if(activePack(job))readPackProgress(job)
+    const img = new Image(), url = URL.createObjectURL(file)
+    try {
+      await new Promise((ok,fail) => {
+        img.onload = ok
+        img.onerror = () => fail(Error('無法讀取照片，請改用 JPG 或 PNG'))
+        img.src = url
+      })
+      return img
+    } finally { URL.revokeObjectURL(url) }
   }
- }
- try{
-  await Promise.all([worker(),worker()])
-  finishPack(job)
- }catch{
-  if(!activePack(job))return
-  clearPack();update();pump()
-  $('how').textContent='未能建立下載檔，請減少張數或稍後再試。'
- }
+  // Measure luminance and detail at a common scale, inside the face rather
+  // than on the background. This is advisory, never a biometric score.
+  function inspect(c, box, single, sample) {
+    const n = sample.width, ctx = sample.getContext('2d',{willReadFrequently:true})
+    const [x,y,w,h] = box || [0,0,1,1]
+    const fw = w*c.width, fh = h*c.height
+    const pad = box ? .08 : 0
+    ctx.drawImage(c,x*c.width+pad*fw,y*c.height+pad*fh,fw*(1-2*pad),fh*(1-2*pad),0,0,n,n)
+    const rgba = ctx.getImageData(0,0,n,n).data
+    const gray = new Float32Array(n*n)
+    let mean = 0, dark = 0, bright = 0, edge = 0
+    for(let i=0;i<gray.length;i++){
+      const p = i*4
+      const l = .299*rgba[p]+.587*rgba[p+1]+.114*rgba[p+2]
+      mean+=l
+      if(l<24)dark++
+      if(l>248)bright++
+      gray[i] = l
+    }
+    mean /= gray.length
+    for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++) {
+      const p=j*n+i
+      edge += (4*gray[p]-gray[p-1]-gray[p+1]-gray[p-n]-gray[p+n])**2
+    }
+    const notes=[]
+    const small = box && (Math.min(fw,fh)<70 || (single && Math.min(w,h)<.12))
+    if (mean<49 || dark/gray.length>.48) notes.push('光線偏暗，請面向光源補拍')
+    else if(mean>220 || bright/gray.length>.48) notes.push('光線太強，請避開直射光')
+    if(small) notes.push('臉部太小，請靠近鏡頭')
+    if(!small && !notes.length && edge/((n-2)**2)<27) notes.push('畫面偏糊，請對焦後重拍')
+    return notes
+  }
+  function same(a,b) {
+    const [x,y,w,h]=a.box, [X,Y,W,H]=b.box
+    const area=Math.max(0,Math.min(x+w,X+W)-Math.max(x,X))*Math.max(0,Math.min(y+h,Y+H)-Math.max(y,Y))
+    const iou=area/(w*h+W*H-area)
+    if(iou>.46) return true
+    if(iou<.12 || Math.abs(x+w/2-X-W/2)>.39*Math.max(w,W) || Math.abs(y+h/2-Y-H/2)>.39*Math.max(h,H))return false
+    let d=0
+    for(let i=0;i<128;i++)d+=(a.v[i]-b.v[i])**2
+    return d<.45**2
+  }
+  async function winterIndexCanvas(c, group=false, signal) {
+    const width=c.width,height=c.height,faces=[]
+    const max=Math.max(width,height), sample=make(96,96), work=make(1,1)
+    if(!width || !height) throw Error('照片尺寸無效，請重新選擇')
+    async function pass(image,extra,map) {
+      check(signal)
+      const opts=new faceapi.SsdMobilenetv1Options({minConfidence:extra ? .52 : .45,maxResults:group ? 100 : 8})
+      const rows=await faceapi.detectAllFaces(image,opts).withFaceLandmarks().withFaceDescriptors()
+      check(signal)
+      for(const r of rows){
+        const b=r.detection.box
+        const [x,y,w,h]=map(b)
+        const left=clamp(x/width),top=clamp(y/height)
+        const box=[left,top,clamp((x+w)/width)-left,clamp((y+h)/height)-top]
+        if(!(box[2]*width>=12 && box[3]*height>=12))continue
+        const v=Array.from(r.descriptor)
+        if(v.length!==128 || !v.every(Number.isFinite))continue
+        const face={box,v,extra,quality:[]}
+        if(faces.some(a=>same(a,face)))continue
+        face.quality=inspect(c,box,!group,sample)
+        faces.push(face)
+      }
+    }
+    try{
+      await pass(c,false,b=>[b.x,b.y,b.width,b.height])
+      // A second, overlapping scale reaches small subjects missed on the
+      // full image. Use only two passes on wide and tall panoramas.
+      if(group && max>=420){
+        const tw=Math.round(Math.min(width,max*.61)),th=Math.round(Math.min(height,max*.61))
+        const xs=tw===width?[0]:[0,width-tw], ys=th===height?[0]:[0,height-th]
+        work.width=tw;work.height=th
+        const g=work.getContext('2d')
+        for(const y of ys)for(const x of xs){
+          await pause();check(signal)
+          g.drawImage(c,x,y,tw,th,0,0,tw,th)
+          await pass(work,true,b=>[x+b.x,y+b.y,b.width,b.height])
+        }
+      }
+      // When frontal detection missed the entire group, try modest camera
+      // roll in both directions and map coordinates back to the original.
+      if(group && faces.length===0){
+        const k=Math.min(1,1000/max)
+        for(const angle of [-.31,.31]){
+          await pause();check(signal)
+          const cos=Math.cos(angle),sin=Math.sin(angle)
+          work.width=Math.ceil(k*(width*cos+height*Math.abs(sin)))
+          work.height=Math.ceil(k*(height*cos+width*Math.abs(sin)))
+          const g=work.getContext('2d')
+          g.fillStyle='#808080';g.fillRect(0,0,work.width,work.height)
+          g.translate(work.width/2,work.height/2);g.rotate(angle);g.scale(k,k)
+          g.drawImage(c,-width/2,-height/2)
+          await pass(work,true,b=>{
+            const dx=b.x+b.width/2-work.width/2,dy=b.y+b.height/2-work.height/2
+            return [width/2+(cos*dx+sin*dy-b.width/2)/k,height/2+(cos*dy-sin*dx-b.height/2)/k,b.width/k,b.height/k]
+          })
+        }
+      }
+      faces.sort((a,b)=>a.box[0]-b.box[0]||a.box[1]-b.box[1])
+      const warning=faces.length?[]:inspect(c,null,!group,sample)
+      return {faces,width,height,warning}
+    }finally{sample.width=work.width=1}
+  }
+  async function scan(blob,group=false,signal) {
+    check(signal)
+    const image=await decode(blob)
+    const width=image.naturalWidth||image.width, height=image.naturalHeight||image.height
+    const scale=Math.min(1,(group?1920:1280)/Math.max(width,height))
+    const c=make(width*scale,height*scale)
+    try{
+      try {
+        check(signal)
+        c.getContext('2d',{alpha:false}).drawImage(image,0,0,c.width,c.height)
+      }finally{ image.close?.() }
+      const result=await winterIndexCanvas(c,group,signal)
+      return {...result,width,height}
+    }finally{c.width=1}
+  }
+  globalThis.WinterVision={scan,winterIndexCanvas}
+})()
+
+;
+/* The export session owns only its own object URLs. Source images remain with the gallery. */
+;(() => {
+  'use strict'
+  const dialog=document.getElementById('exporter')
+  const el=name=>dialog.querySelector('#we-'+name)
+  let active=null
+  const cap=64*1024*1024
+  const types={'image/jpeg':'jpg','image/jpg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif','image/gif':'gif','image/heic':'heic','image/heif':'heif','image/bmp':'bmp'}
+  const num=i=>String(i+1).padStart(3,'0')
+  const valid=s=>active===s
+  const text=(id,str)=>{const x=el(id);x.textContent=str;x.hidden=!str}
+  function url(s,blob){
+    const u=URL.createObjectURL(blob)
+    s.urls.push(u)
+    return u
+  }
+  function clear(){
+    const old=active
+    active=null
+    if(old){
+      old.controller?.abort()
+      for(const u of old.urls)URL.revokeObjectURL(u)
+    }
+    resetCheck();el('links').replaceChildren();el('progress').hidden=el('retry').hidden=true
+    el('one').removeAttribute('href')
+    el('one').hidden=true
+    el('photo').onerror=null
+    el('photo').removeAttribute('src')
+    el('view').hidden=true
+    el('share').hidden=el('send').hidden=true
+    el('guide').open=false
+    text('message','')
+    el('status').classList.remove('we-problem')
+  }
+  function reset(){
+    if(dialog.hasAttribute('open')){
+      if(typeof dialog.close==='function')dialog.close()
+      else dialog.removeAttribute('open')
+    }
+    clear()
+  }
+  el('close').onclick=el('back').onclick=reset
+  dialog.addEventListener('close',()=>{if(!dialog.hasAttribute('open'))clear()})
+// The opt-in device check never reads or sends an unrelated file to the server.
+// It compares a local ZIP to the bytes prepared for this selection only.
+const deviceCheck=/[?&]check=android(?:&|$)/.test(location.search||'')
+const deviceName=/Android/i.test(navigator.userAgent)?'Android':'目前裝置'
+const embeddedBrowser=/\bLine\/|; wv\)|FBAN|FBAV|Instagram/i.test(navigator.userAgent)
+const verifyBox=document.getElementById('checkZip')
+const verifyInput=document.getElementById('chooseZip')
+const report=document.getElementById('testOutput')
+if(deviceCheck){
+ const note=document.getElementById('checkHelp')
+ note.hidden=false
+ document.getElementById('testDevice').textContent=deviceName+(embeddedBrowser?'・內建瀏覽器':'')+' 下載測試'
 }
-$('save').onclick=()=>runPack()
-$('packRetry').onclick=()=>runPack(true)
-$('packStop').onclick=$('packDone').onclick=()=>{
- clearPack();update();pump();$('save').focus({preventScroll:true})
+function resetCheck(){
+ verifyBox.hidden=true
+ verifyInput.value='';verifyInput.onchange=null
+ report.textContent=''
+}
+function offerCheck(s,parts){
+ resetCheck()
+ if(!deviceCheck||s.items.length<2||parts.length!==1||!valid(s))return
+ const expected=parts[0].blob
+ verifyBox.hidden=false
+ document.getElementById('inspectZip').onclick=()=>verifyInput.click()
+ verifyInput.onchange=async()=>{
+  const file=verifyInput.files?.[0]
+  verifyInput.value=''
+  if(!file||!valid(s))return
+  report.textContent='正在手機上核對檔案…'
+  let same=file.size===expected.size
+  try{
+   for(let start=0;same&&start<file.size;start+=524288){
+    if(!valid(s))return
+    const [a,b]=await Promise.all([file,expected].map(f=>f.slice(start,start+524288).arrayBuffer()))
+    const x=new Uint8Array(a),y=new Uint8Array(b)
+    same=x.length===y.length&&x.every((value,i)=>value===y[i])
+   }
+   if(!valid(s))return
+   report.textContent=same?deviceName+'驗證通過。已完成搜尋、勾選 '+s.items.length+' 張照片，下載的 ZIP 與本次打包內容完全一致。':'檔案與這次打包的 ZIP 不一致。請選擇剛下載的檔案，或重新下載。'
+  }catch{if(valid(s))report.textContent='無法讀取檔案，請用 Chrome 從下載資料夾選取 ZIP。'}
+ }
 }
 
-const selected=new Set(),pageSize=18,light=$('light')
-let ids=[],shown=0,filtered=false,position=0,current=0,viewerSet=[],startingPoint=null
-let tiles=[],thumbs=[],session=null,nearby=null
-const moreObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
- if(session&&entries.some(e=>e.isIntersecting)&&shown<results.length&&!filtered)more()
-},{rootMargin:'0px 0px 150px 0px'}):null
-function syncDock(){
- document.documentElement.style.setProperty('--dock',Math.ceil($('dock').getBoundingClientRect().height)+'px')
+  function fileInfo(p,blob){
+    let type=(blob.type||'').split(';')[0].toLowerCase()
+    if(!type||type==='application/octet-stream'){
+      const ext=(blob.name||p.src||'').split(/[?#]/)[0].split('.').pop().toLowerCase()
+      type=Object.keys(types).find(k=>types[k]===ext)||(ext==='jpeg'?'image/jpeg':'')
+    }
+    if(!Object.prototype.hasOwnProperty.call(types,type)||!blob.size)throw Error('無法儲存原檔')
+    if(type==='image/jpg')type='image/jpeg'
+    const name='photo-'+num(p.id)+'.'+types[type]
+    p.name=name
+    p.blob=blob.type===type?blob:blob.slice(0,blob.size,type)
+    if(typeof File==='function'){
+      try{p.share=new File([p.blob],name,{type})}catch{}
+    }
+  }
+  function sharable(photos){
+    if(!photos.length||!navigator.share||!navigator.canShare||!photos.every(p=>p.share))return false
+    try{return navigator.canShare({files:photos.map(p=>p.share)})}catch{return false}
+  }
+  function share(one){
+    const s=active
+    if(!s)return
+    const items=one?[s.items[s.current]]:s.items
+    text('message','')
+    const fail=e=>{
+      if(!valid(s)||e?.name==='AbortError')return
+      text('message','目前無法分享，請直接下載或長按下方照片儲存。')
+      toggleView(true)
+    }
+    if(!sharable(items)){fail();return}
+    try{navigator.share({files:items.map(p=>p.share)}).catch(fail)}catch(e){fail(e)}
+  }
+  el('share').onclick=()=>share(false)
+  el('send').onclick=()=>share(true)
+  function showItem(){
+    const s=active
+    if(!s||el('view').hidden)return
+    const i=s.current,p=s.items[i],length=s.items.length
+    el('prev').disabled=i<=0
+    el('next').disabled=i>=length-1
+    el('position').parentNode.hidden=length===1
+    text('position','已選照片 '+(i+1)+' / '+length)
+    el('send').hidden=!sharable([p])||(length===1&&!el('share').hidden)
+    const a=el('one'),img=el('photo')
+    if(p.blob&&!p.url){
+      try{p.url=url(s,p.blob)}catch{}
+    }
+    a.hidden=!p.url||(length===1&&el('links').childElementCount>0)
+    if(!a.hidden){a.href=p.url;a.download=p.name}
+    else a.removeAttribute('href')
+    const source=p.url
+    const unavailable=()=>{
+      if(!valid(s)||s.current!==i)return
+      img.hidden=true
+      text('tip','無法顯示這張照片，請使用原圖下載或改用其他瀏覽器。')
+    }
+    if(!source){img.removeAttribute('src');img.hidden=true;text('tip',p.error||'正在取回原圖…');return}
+    img.alt='選取的第 '+(i+1)+' 張原圖'
+    img.hidden=false
+    text('tip','長按照片，選擇「下載圖片」或「儲存影像」。')
+    img.onerror=unavailable
+    if(img.getAttribute('src')!==source)img.src=source
+  }
+  function toggleView(on){
+    el('view').hidden=!on
+    el('open').setAttribute('aria-expanded',String(on))
+    el('open').querySelector('span').textContent=on?'收合照片':(active?.items.length===1?'顯示原圖，長按儲存':'逐張查看與儲存')
+    if(on)showItem()
+  }
+  el('open').onclick=()=>{
+    const opening=el('view').hidden
+    toggleView(opening)
+    if(opening)el('open').scrollIntoView({block:'nearest'})
+  }
+  function move(by){
+    if(!active)return
+    const i=active.current+by
+    if(i<0||i>=active.items.length)return
+    active.current=i
+    text('message','')
+    showItem()
+  }
+  el('prev').onclick=()=>move(-1)
+  el('next').onclick=()=>move(1)
+  dialog.addEventListener('keydown',e=>{
+    if(el('view').hidden)return
+    if(e.key==='ArrowLeft')move(-1)
+    if(e.key==='ArrowRight')move(1)
+  })
+  function makeLink(s,blob,name,label){
+    const a=document.createElement('a')
+    a.href=url(s,blob)
+    a.download=name
+    a.className='we-button'
+    a.textContent=label
+    const size=document.createElement('small')
+    size.textContent=blob.size<104858?Math.ceil(blob.size/1024)+' KB':(blob.size/1048576).toFixed(1)+' MB'
+    a.append(size)
+    el('links').append(a)
+  }
+  function finish(s){
+    if(!valid(s))return
+    const n=s.items.length,good=s.items.filter(p=>p.blob),miss=n-good.length
+    const prefix='2026冬藏回娘家_'
+    let parts=[],batch=[],bytes=22
+    function seal(){
+      if(batch.length){parts.push({blob:buildPhotoZip(batch),count:batch.length});batch=[];bytes=22}
+    }
+    if(n===1&&good.length)makeLink(s,good[0].blob,prefix+good[0].name,'下載原圖')
+    if(n>1){
+      for(const p of good){
+        const cost=p.blob.size+76+2*p.name.length
+        if(batch.length&&(bytes+cost>cap||batch.length>=60000))seal()
+        batch.push(p);bytes+=cost
+      }
+      seal()
+      for(let i=0;i<parts.length;i++){
+        const part=parts[i],ix=parts.length>1?'第 '+(i+1)+' 包':''
+        makeLink(s,part.blob,prefix+(miss?'部分_':'')+(ix?ix.replace(/ /g,'')+'_':'')+part.count+'張.zip',ix?ix+'（'+part.count+' 張）':'下載 ZIP（'+part.count+' 張）')
+      }
+    }
+    el('progress').hidden=true
+    el('share').hidden=!!miss||!sharable(s.items)
+    el('share').querySelector('span').textContent=n===1?'分享原圖':'分享 '+n+' 張原圖'
+    showItem()
+    if(miss){
+      const which=s.items.filter(p=>!p.blob).map(p=>p.id+1)
+      el('status').classList.add('we-problem')
+      text('status','已取回 '+good.length+' / '+n+' 張原圖。'+(miss<=5?'第 '+which.join('、')+' 張未取回。':'另有 '+miss+' 張未取回。'))
+      text('help',(s.expired?'連結已失效，請重新尋照。':s.items.find(p=>p.error)?.error||'請稍後重試。')+(good.length?'可先下載已取回的照片。':''))
+      el('retry').hidden=!!s.expired
+      text('retry',s.expired?'':'重試未取回的 '+miss+' 張')
+      return
+    }
+    const a=el('links').firstElementChild
+    offerCheck(s,parts)
+    const auto=!s.manual&&!s.embedded&&parts.length<=1&&'download' in a
+    text('status',parts.length>1?'已分成 '+parts.length+' 包，請分別點選下載。':n===1?'原圖已備妥。':'已打包 '+n+' 張原圖。')
+    text('help',s.embedded?'若在 LINE 內無法下載，請改用 Chrome 或 Safari 開啟原頁，或長按下方照片。':s.manual?'可直接下載，或長按下方照片逐張儲存。':parts.length>1?'每包可獨立解壓縮，也可逐張儲存。':'若沒有自動下載，請點上方下載鍵。')
+    if(auto){try{a.click()}catch{text('help','請點上方下載鍵，或逐張儲存照片。')}}
+  }
+  async function prepare(s){
+    if(!valid(s)||s.busy)return
+    s.busy=true
+    const n=s.items.length,q=s.items.filter(p=>!p.blob)
+    let done=n-q.length
+    el('links').replaceChildren()
+    el('progress').hidden=false
+    el('retry').hidden=true
+    el('status').classList.remove('we-problem')
+    el('progress').max=n
+    text('help','請保持頁面開啟。關閉視窗即可取消。')
+    function status(){
+      el('progress').value=done
+      text('status',n===1?'正在取回原圖…':'取回原圖並打包 '+done+' / '+n+' 張…')
+    }
+    status()
+    for(const p of q)p.error=''
+    async function worker(){
+      while(valid(s)&&q.length&&!s.expired){
+        const p=q.shift()
+        try{
+          const item=await s.original(p,s.controller.signal)
+          if(!valid(s))return
+          fileInfo(p,item.blob);p.crc=item.crc
+        }catch(e){
+          if(!valid(s))return
+          if(/失效|到期|重新掃碼/.test(e.message))s.expired=true
+          p.error=s.expired?'連結已失效，請重新尋照。':/異動|超過/.test(e.message)?'照片已異動或超過大小限制，請聯絡主辦人。':'無法取回原圖，請確認網路後重試。'
+          if(s.expired||navigator.onLine===false){
+            for(const rest of q)rest.error=p.error
+            q.length=0
+          }
+        }
+        done++
+        status()
+        if(s.items[s.current]===p)showItem()
+      }
+    }
+    try{await Promise.all([worker(),worker()]);finish(s)}
+    catch{
+      if(!valid(s))return
+      el('progress').hidden=true
+      el('status').classList.add('we-problem')
+      text('status','無法建立下載檔，請逐張儲存，或減少選取張數。')
+      text('help','在 LINE 內可改用外部瀏覽器開啟原頁。')
+      toggleView(true)
+    }finally{s.busy=false}
+  }
+  el('retry').onclick=()=>{if(active)prepare(active)}
+  function open(photos,{manual=false,original}={}){
+    if(!photos?.length||typeof original!=='function')return
+    reset()
+    const items=photos.map(({id,ticket})=>({id,ticket}))
+    const embedded=/\bLine\/|; wv\)|FBAN|FBAV|Instagram/i.test(navigator.userAgent)
+    const s=active={items,manual,original,embedded,current:0,urls:[],controller:new AbortController()}
+    text('title','儲存 '+items.length+' 張照片')
+    toggleView(manual||embedded)
+    if(typeof dialog.showModal==='function')dialog.showModal()
+    else dialog.setAttribute('open','')
+    dialog.scrollTop=0
+    return prepare(s)
+  }
+  window.winterSave=Object.freeze({open,reset})
+  window.addEventListener('pagehide',reset)
+})()
+
+;
+;(()=>{
+'use strict'
+const $=id=>document.getElementById(id),el=(tag,cls='',txt='')=>{
+ const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e
 }
-function disposeAlbum(){
- const old=session
- session=null
- if(old){for(const ctrl of old.active)ctrl.abort();old.wait.clear()}
- nearby?.disconnect()
- moreObserver?.disconnect()
- clearPack()
- if(light.open)light.close()
- document.body.style.overflow=''
- $('showPhoto').removeAttribute('src')
- $('showPhoto').alt=''
- $('photos').replaceChildren()
- selected.clear()
- ids=[];tiles=[];thumbs=[];viewerSet=[];shown=0;filtered=false;startingPoint=null
- $('album').hidden=$('dock').hidden=$('load').hidden=true
- $('finder').hidden=$('note').hidden=false
- document.querySelector('main').classList.remove('hasResults')
-}
-function presentAlbum(){
- ids=results.map((_,i)=>i)
- const s=session={active:new Set(),wait:new Set(),expired:false}
- $('finder').hidden=$('note').hidden=true
- $('album').hidden=$('dock').hidden=false
- document.querySelector('main').classList.add('hasResults')
- $('total').textContent=ids.length
- $('how').textContent='點照片放大，點右上角的圓圈勾選'
- $('bottomNote').textContent='請在搜尋後 15 分鐘內下載原圖，並尊重他人隱私。'
- if('IntersectionObserver' in window){
-  nearby=new IntersectionObserver(entries=>{
-   if(s!==session)return
-   for(const e of entries){
-    const id=Number(e.target.dataset.n)
-    if(e.isIntersecting)queuePreview(id)
-    else if(!light.open||id!==current)s.wait.delete(id)
-   }
-  },{rootMargin:'240px 0px'})
+const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on))
+const light=$('light'),dock=document.querySelector('.dock')
+const dist=(a,b)=>Math.sqrt(a.reduce((sum,v,k)=>sum+(v-b[k])**2,0))
+const message=t=>{$('warning').textContent=t;$('warning').hidden=!t}
+const permitted=()=>Boolean(key&&deployment&&$('consent').checked)
+const canceled=()=>new DOMException('取消','AbortError')
+let refs=[],engine,searchJob=null,refining=null,lookup=null,base=[],extras=[]
+let mode='all',filtered=false,rows=[],fresh=new Set(),selected=new Set(),visible=[],view=[],pos=0,current,origin
+let deployment='',key=''
+async function openEvent(){
+ const fragment=location.hash.slice(1)
+ let event=fragment
+ if(/^[A-Za-z0-9_-]{22}$/.test(fragment)){
+  try{
+   const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
+   const packed=bytes('QswFQK5MQSsv6ePDhUCyKfyCzQrMrwZ3w3BZCTsBl7FIzOJFHM1DHOBmuwtSkAPxhjfzG1eGblp0CRJiLFyhZxpeZYA+jfDxivX0QCb5TqukTXK/Es0Dz8gWMs6XWGQFysNHUjeGjtis0iQYlDbrtCx4Y0smWKVAlwNZUKPwbJKqkPjTLZOaHu4=')
+   const secret=await crypto.subtle.importKey('raw',bytes(fragment.replace(/-/g,'+').replace(/_/g,'/')+'=='),'AES-GCM',false,['decrypt'])
+   event=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:packed.slice(0,12)},secret,packed.slice(12)))
+  }catch{event=''}
  }
- window.scrollTo(0,0)
- more()
- moreObserver?.observe($('load'))
- $('title').setAttribute('tabindex','-1')
- $('title').focus({preventScroll:true})
+ if(location.hash.slice(1)!==fragment)return
+ const match=/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(event)
+ if(match){deployment=match[1];key=match[2]}
+ else message('連結不完整，請重新開啟主辦人提供的完整網址或掃描 QR Code')
+ updateStart()
 }
-function queuePreview(id,priority=false){
- if(!session||thumbs[id]||!results[id]||session.expired)return
- if(priority)session.wait=new Set([id,...session.wait])
- else session.wait.add(id)
- pump()
-}
-function pump(){
- const s=session
- if(!s||s.expired)return
- while(s.active.size<(packJob?.running?1:3)&&s.wait.size){
-  const id=s.wait.values().next().value
-  s.wait.delete(id)
-  if(thumbs[id]||(!light.open&&filtered&&!selected.has(id)))continue
-  fetchPreview(s,id)
- }
-}
-function previewFailure(id,message){
- const el=tiles[id]
- if(el){
-  el.querySelector('img').removeAttribute('src')
-  el.querySelector('.hint').textContent=message
-  el.querySelector('.hint').hidden=false
- }
-}
-async function fetchPreview(s,id){
- const ctrl=new AbortController()
- s.active.add(ctrl)
- const timer=setTimeout(()=>ctrl.abort(),30000)
- thumbs[id]='pending'
+window.addEventListener('hashchange',()=>location.reload())
+
+async function api(op,payload,signal,timeout=45000){
+ if(signal.aborted||!permitted())throw canceled()
+ const ctrl=new AbortController(),stop=()=>ctrl.abort()
+ signal.addEventListener('abort',stop,{once:true})
+ const timer=setTimeout(stop,timeout)
+ let d
  try{
-  const d=await api('preview',{ticket:results[id]},ctrl.signal)
-  if(session!==s)return
-  if(!d.data||!/^image\/(jpeg|jpg|png|webp|gif)$/i.test(d.type))throw Error('無法載入預覽')
-  thumbs[id]='data:'+d.type+';base64,'+d.data
-  putPreview(id)
- }catch(e){
-  if(s!==session)return
-  thumbs[id]='error'
-  if(/已失效|到期|請重新掃碼/.test(e.message)){
-   s.expired=true;s.wait.clear()
-   $('how').textContent='連結已到期，請重新尋照。'
-   for(let i=0;i<shown;i++)if(!thumbs[i])previewFailure(i,'連結已到期')
-  }
-  previewFailure(id,s.expired?'連結已到期':'預覽失敗\n點此重試')
- }finally{
-  clearTimeout(timer);s.active.delete(ctrl)
-  if(session===s){
-   if(light.open&&id===current)showFrame()
-   pump()
+  const r=await fetch('https://script.google.com/macros/s/'+deployment+'/exec',{method:'POST',body:JSON.stringify({op,key,...payload}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctrl.signal})
+  if(!r.ok)throw Error()
+  d=await r.json()
+ }catch{
+  if(signal.aborted)throw canceled()
+  throw Error(ctrl.signal.aborted?'連線逾時，請稍後重試。':'無法連線到相簿，請檢查網路或改用 Chrome、Safari。')
+ }finally{clearTimeout(timer);signal.removeEventListener('abort',stop)}
+ if(signal.aborted||!permitted())throw canceled()
+ if(!d||typeof d!=='object')throw Error('相簿暫時無法讀取，請稍後重試。')
+ if(d.error)throw Error(String(d.error).slice(0,130))
+ return d
+}
+async function fetchOriginal(p,signal){
+ for(let attempt=0;attempt<2;attempt++){
+  try{
+   const d=await api('file',{ticket:p.ticket},signal)
+   return photoEntry(p.id,d)
+  }catch(e){
+   if(signal.aborted||attempt||/失效|到期|異動|超過|重新掃碼|更新網頁/.test(e.message))throw e
+   await new Promise(resolve=>setTimeout(resolve,850))
   }
  }
 }
-function putPreview(id){
- const el=tiles[id]
- if(!el)return
- if(thumbs[id]?.startsWith('data:')){
-  const img=el.querySelector('img'),s=session
-  img.onerror=()=>{
-   if(session!==s)return
-   thumbs[id]='error';previewFailure(id,'預覽失敗\n點此重試')
-   if(light.open&&id===current)showFrame()
-  }
-  img.src=thumbs[id]
-  el.querySelector('.hint').hidden=true
-  nearby?.unobserve(el)
- }else if(session.expired)previewFailure(id,'連結已到期')
- else if(thumbs[id]==='error')previewFailure(id,'預覽失敗\n點此重試')
+function updateStart(){
+ const busy=!!searchJob
+ $('amount').textContent=refs.length+' / 3'
+ $('go').disabled=busy||!refs.length||!permitted()
+ $('goText').textContent=busy?'尋照中…':'開始尋照'
+ $('camera').disabled=$('pick').disabled=busy||refs.length>=3||!key
+ $('reset').hidden=!refs.length&&!busy
+ $('stop').hidden=$('working').hidden=!busy
+ for(const b of $('refs').querySelectorAll('button'))b.disabled=busy||!key
 }
-function createTile(id){
- const el=$('tile').content.firstElementChild.cloneNode(true)
- const open=el.querySelector('.open'),tick=el.querySelector('.tick')
- el.dataset.n=id
- open.setAttribute('aria-label','放大第 '+(id+1)+' 張照片')
- tick.setAttribute('aria-label','選取第 '+(id+1)+' 張照片')
- open.onclick=()=>zoom(id)
- tick.onclick=()=>toggle(id)
- tiles[id]=el
- putPreview(id)
- if(nearby)nearby.observe(el)
- else queuePreview(id)
- return el
+function clearLookup(){
+ if(!lookup)return
+ lookup.observer?.disconnect()
+ lookup.obsLoad?.disconnect()
+ lookup.controller.abort()
+ for(const p of lookup.map.values())if(p.src)URL.revokeObjectURL(p.src)
+ lookup=null
+}
+function halt(){
+ searchJob?.abort();searchJob=null
+ refining?.abort();refining=null
+ window.winterSave.reset()
+ closeLight();clearLookup()
+ $('photos').replaceChildren();$('faces').replaceChildren();$('showPhoto').removeAttribute('src')
+ $('refresh').hidden=true;$('undo').disabled=false;$('results').removeAttribute('aria-busy')
+ $('results').hidden=dock.hidden=true;$('start').hidden=false
+ base=[];extras=[];rows=[];fresh.clear();selected.clear();visible=[];view=[];current=null
+ mode='all';filtered=false;height()
+}
+function purge(){
+ halt()
+ for(const p of refs)URL.revokeObjectURL(p.src)
+ refs=[];$('consent').checked=false;$('review').replaceChildren()
+ for(const n of ['snap','files'])$(n).value=''
+ $('linkText').value='';$('linkText').hidden=true;$('copied').textContent=''
+ renderRefs();if(key)message('')
+}
+function renderRefs(){
+ $('refs').replaceChildren()
+ const labels=['正面','微側臉','笑容']
+ for(let i=0;i<3;i++){
+  const b=el('button','ref'),panel=el('span','panel'),p=refs[i]
+  if(p){
+   const img=el('img');img.alt='';img.src=p.src;panel.append(img)
+   b.classList.add('remove');b.setAttribute('aria-label','移除個人照 '+(i+1))
+   b.onclick=()=>{if(searchJob)return;URL.revokeObjectURL(p.src);refs.splice(i,1);message('');renderRefs()}
+  }else{
+   b.classList.add('empty');panel.append($('plusIcon').content.cloneNode(true))
+   b.setAttribute('aria-label','加入個人照，建議使用'+labels[i]+'照')
+   b.onclick=()=>$('files').click()
+  }
+  b.append(panel,el('b','',p?'個人照 '+(i+1):labels[i]))
+  $('refs').append(b)
+ }
+ review();updateStart()
+}
+function review(){
+ $('review').replaceChildren()
+ refs.forEach((p,i)=>{
+  p.issue=''
+  if(!p.scan)return
+  const {faces,warning}=p.scan
+  let error=faces.length===0?([...(warning||[]),'未找到人臉，請更換照片'].join('。')):
+   faces.length>1?'偵測到多人，請換成個人照':faces[0].quality.join('。')
+  if(!error&&i&&refs[0].scan?.faces.length===1&&dist(faces[0].v,refs[0].scan.faces[0].v)>.59)error='和第一張差異較大，請確認為同一人並換張照片'
+  p.issue=error
+  $('review').append(el('div','note'+(!error?' ok':''),'個人照 '+(i+1)+'　'+(error||'人臉清晰')))
+ })
+}
+function addFiles(source){
+ const files=Array.from(source.files||[]),notes=new Set();source.value=''
+ if(searchJob||!key||$('start').hidden)return
+ for(const file of files){
+  if(refs.length>=3){notes.add('個人照最多 3 張');break}
+  if(!/^image\/(png|jpeg|webp|heic|heif)$/i.test(file.type)||!file.size){notes.add('請改用 JPG、PNG 或 WebP');continue}
+  if(refs.some(p=>p.file.name===file.name&&p.file.size===file.size&&p.file.lastModified===file.lastModified)){notes.add('已略過重複選取的照片');continue}
+  if(file.size>12*1048576){notes.add('每張照片上限 12 MB，請選小一點的照片');continue}
+  refs.push({file,src:URL.createObjectURL(file)})
+ }
+ renderRefs();message([...notes].join('。'))
+}
+$('camera').onclick=()=>$('snap').click();$('pick').onclick=()=>$('files').click()
+for(const k of ['snap','files'])$(k).onchange=()=>addFiles($(k))
+$('consent').onchange=()=>{
+ if(!$('consent').checked)purge()
+ else {if(key)message('');updateStart()}
+}
+$('reset').onclick=()=>{purge();message('已清除這次選取的照片與比對資料。')}
+$('clearSession').onclick=()=>{purge();window.scrollTo(0,0)}
+$('back').onclick=()=>{
+ halt();message('');renderRefs();$('start').scrollIntoView({block:'start'})
+}
+function loadModel(){
+ if(!engine)engine=(async()=>{
+  if(typeof init!=='function'){
+   await new Promise((resolve,reject)=>{
+    const s=el('script');s.src='engine.js';s.onload=resolve;s.onerror=reject;document.head.append(s)
+   })
+  }
+  await init()
+ })().catch(()=>{engine=null;throw Error('無法載入辨識模型。請檢查網路，或改用 Chrome 或 Safari。')})
+ return engine
+}
+function task(text,i,n){
+ $('task').textContent=text
+ if(!n)$('progress').removeAttribute('value')
+ else{$('progress').max=n;$('progress').value=i}
+}
+async function query(refs,steps,signal){
+ const confirmed=steps.map(({ticket,face})=>({ticket,face}))
+ const data=await api('match4',{refs,confirmed},signal,65000)
+ if(!Array.isArray(data.hits)||!Number.isFinite(data.expires)||!data.hits.every(h=>typeof h.id==='string'&&h.id&&typeof h.ticket==='string'&&h.ticket&&['high','possible'].includes(h.tier)&&Array.isArray(h.faces)))throw Error('相簿正在更新，請稍後重新開啟。')
+ return data
+}
+$('go').onclick=async()=>{
+ if(searchJob||!permitted()||!refs.length||$('start').hidden)return
+ const job=searchJob=new AbortController(),signal=job.signal
+ const verify=()=>{if(signal.aborted||job!==searchJob||!permitted())throw canceled()}
+ updateStart();message('');task('準備辨識模型，照片會留在手機裡。')
+ try{
+  await loadModel();verify()
+  for(const [i,p] of refs.entries()){
+   verify();task('檢查個人照 '+(i+1)+' / '+refs.length,i,refs.length)
+   try{if(!p.scan)p.scan=await WinterVision.scan(p.file,false,signal)}
+   catch{verify();throw Error('無法讀取第 '+(i+1)+' 張照片，請換成 JPG 或 PNG 再試。')}
+   verify();review()
+  }
+  if(refs.some(p=>p.issue)){
+   message('請移除有提醒的個人照，換一張清晰的照片再試。')
+   $('review').scrollIntoView({block:'center'});return
+  }
+  verify()
+  task('正在搜尋本場活動相簿…')
+  const samples=refs.map(p=>p.scan.faces[0].v)
+  const data=await query(samples,[],signal)
+  verify();base=samples;showMatches(data,[],'first')
+ }catch(e){if(job===searchJob)message(signal.aborted?'已取消處理，仍可調整照片。':e.message)}
+ finally{if(job===searchJob){searchJob=null;updateStart()}}
+}
+$('stop').onclick=()=>{searchJob?.abort();$('task').textContent='正在停止，請稍候…'}
+function showMatches(data,steps,cause){
+ const previous=lookup,oldIds=new Set(previous?.map.keys())
+ const s={map:new Map(),tiles:new Map(),expires:data.expires,controller:new AbortController(),queue:new Set(),active:0,dead:false,limit:18}
+ let next=[]
+ for(const hit of data.hits){
+  if(s.map.has(hit.id))continue
+  const p={...hit,src:'',width:0,height:0,loading:false,failed:false}
+  const before=previous?.map.get(hit.id)
+  if(before?.src){
+   p.src=before.src;before.src=''
+   p.width=before.width;p.height=before.height
+  }
+  s.map.set(p.id,p);next.push({p,high:p.tier==='high'})
+ }
+ clearLookup();lookup=s
+ rows=next;extras=steps.map(c=>({...c,ticket:s.map.get(c.id)?.ticket||c.ticket}))
+ fresh=cause==='refine'?new Set(rows.filter(r=>!oldIds.has(r.p.id)).map(r=>r.p.id)):new Set()
+ let lost=0
+ for(const id of selected)if(!s.map.has(id)){selected.delete(id);lost++}
+ mode='all';filtered=false
+ $('refresh').hidden=cause==='first';$('undo').hidden=!extras.length;$('undo').disabled=false
+ const note=cause==='undo'?'已回到上次結果。':fresh.size?'多找到 '+fresh.size+' 張，已標示「新增」。':'已補充比對，這次沒有新增照片。'
+ $('moreText').textContent=note+(lost?'已移除 '+lost+' 張不再相符的勾選。':'')
+ $('start').hidden=true;$('results').hidden=false;dock.hidden=!rows.length
+ $('modeLabel').textContent=base.length+' 張參考照'+(extras.length?'・補充 '+extras.length+' 張':'')
+ $('how').textContent=rows.length?'點照片放大，選「這是我」找更多。點右上角勾選。':'試試增加一張不同角度的個人照。'
+ if('IntersectionObserver' in window){
+  s.observer=new IntersectionObserver(entries=>{
+   if(s!==lookup)return
+   for(const e of entries){
+    const p=s.map.get(e.target.dataset.id)
+    if(!p||s.tiles.get(p.id)!==e.target)continue
+    if(e.isIntersecting)queueThumb(p)
+    else if(!light.open||current!==p)s.queue.delete(p)
+   }
+  },{rootMargin:'200px 0px'})
+  s.obsLoad=new IntersectionObserver(entries=>{
+   if(s===lookup&&!$('load').hidden&&entries.some(e=>e.isIntersecting))more()
+  },{rootMargin:'150px 0px'})
+  s.obsLoad.observe($('load'))
+ }
+ draw();$('results').scrollIntoView({block:'start'})
+}
+function drawThumb(s,p){
+ const b=s.tiles.get(p.id)
+ if(b){
+  const img=b.querySelector('img'),hint=b.querySelector('.hint')
+  if(p.src){
+   img.onerror=()=>{
+    if(lookup!==s||!p.src||s.tiles.get(p.id)!==b)return
+    URL.revokeObjectURL(p.src);p.src='';p.failed=true
+    drawThumb(s,p)
+   }
+   img.src=p.src;hint.hidden=true;s.observer?.unobserve(b)
+  }else{
+   img.removeAttribute('src');hint.hidden=false
+   hint.textContent=s.dead?'連結已到期':p.failed?'預覽失敗\n點此重試':'載入中…'
+  }
+ }
+ if(current===p&&light.open)showImage()
+}
+function queueThumb(p,priority=false){
+ const s=lookup
+ if(!s||!p||p.src||p.loading||s.dead||!permitted()||p.failed&&!priority)return
+ if(priority){p.failed=false;s.queue=new Set([p,...s.queue])}
+ else s.queue.add(p)
+ pump(s)
+}
+function pump(s){
+ if(s!==lookup||s.dead)return
+ const max=$('exporter').open?1:3
+ while(s.active<max&&s.queue.size){
+  const p=s.queue.values().next().value;s.queue.delete(p)
+  if(!p.src&&!p.loading&&!p.failed)fetchThumb(s,p)
+ }
+}
+async function fetchThumb(s,p){
+ p.loading=true;s.active++
+ try{
+  const d=await api('preview',{ticket:p.ticket},s.controller.signal,35000)
+  if(lookup!==s)return
+  if(!d.data||!/^image\/(jpeg|jpg|png|webp|gif)$/i.test(d.type))throw Error('預覽失敗')
+  const raw=atob(d.data),a=new Uint8Array(raw.length)
+  for(let i=0;i<a.length;i++)a[i]=raw.charCodeAt(i)
+  p.src=URL.createObjectURL(new Blob([a],{type:d.type}))
+ }catch(e){
+  if(lookup!==s)return
+  p.failed=true
+  if(/失效|到期|重新掃碼/.test(e.message)){
+   s.dead=true;s.queue.clear()
+   $('how').textContent='連結已到期，請回到「調整尋照照片」重新搜尋。'
+   for(const key of s.tiles.keys()){const item=s.map.get(key);if(!item.src)drawThumb(s,item)}
+  }
+ }finally{
+  p.loading=false;s.active--
+  if(lookup===s){drawThumb(s,p);pump(s)}
+ }
+}
+function height(){document.documentElement.style.setProperty('--dock',Math.ceil(dock.getBoundingClientRect().height)+'px')}
+function listed(){return rows.filter(r=>filtered?selected.has(r.p.id):mode==='all'||(mode==='high')===r.high)}
+function draw(){
+ const s=lookup
+ if(!s)return
+ if(!selected.size)filtered=false
+ const n=selected.size,total=rows.length,nh=rows.filter(r=>r.high).length
+ $('title').innerHTML=(filtered?'已選 ':'找到 ')+'<b>'+(filtered?n:total)+'</b> 張照片'
+ $('filter').disabled=!n;pressed($('filter'),filtered)
+ $('filter').querySelector('span').lastChild.textContent=filtered?' 看全部':' 只看已選'
+ for(const [k,name,c] of [['all','全部',total],['high','高度相符',nh],['maybe','可能相符',total-nh]]){
+  const b=$(k+'Tab');pressed(b,!filtered&&mode===k);b.textContent=name+' '+c
+ }
+ s.observer?.disconnect();s.tiles.clear()
+ s.queue=new Set([...s.queue].filter(p=>light.open&&p===current))
+ s.list=listed()
+ visible=s.list.map(r=>r.p.id)
+ $('photos').replaceChildren()
+ $('none').hidden=!!s.list.length
+ $('none').textContent=total?'這個分類目前沒有照片。':'這次沒有找到相符的照片，請回上一步調整參考照。'
+ more()
 }
 function more(){
- const end=Math.min(results.length,shown+pageSize)
- const frag=document.createDocumentFragment()
- for(;shown<end;shown++)frag.append(createTile(shown))
+ const s=lookup
+ if(!s)return
+ const end=Math.min(s.list.length,s.tiles.size+s.limit),frag=document.createDocumentFragment()
+ for(let i=s.tiles.size;i<end;i++){
+  const r=s.list[i],p=r.p,b=$('tile').content.firstElementChild.cloneNode(true)
+  const img=b.querySelector('img'),open=b.querySelector('.open'),tick=b.querySelector('.tick')
+  if(i<12)img.loading='eager'
+  open.setAttribute('aria-label','放大第 '+(i+1)+' 張照片'+(r.high?'，高度相符':'，可能相符'))
+  tick.setAttribute('aria-label','選取第 '+(i+1)+' 張照片')
+  open.onclick=()=>zoom(p.id);tick.onclick=()=>toggle(p.id)
+  b.dataset.id=p.id
+  if(fresh.has(p.id)||(!r.high&&mode!=='maybe'))b.append(el('span','flag'+(fresh.has(p.id)?' add':''),fresh.has(p.id)?'新增':'可能相符'))
+  s.tiles.set(p.id,b);frag.append(b)
+  drawThumb(s,p)
+  if(!p.src){if(s.observer)s.observer.observe(b);else queueThumb(p)}
+ }
  $('photos').append(frag)
- update()
-}
-function update(){
- if(!session)return
- const n=selected.size,locked=!!packJob?.running
- if(!n)filtered=false
- $('filter').disabled=!n
- $('filter').setAttribute('aria-pressed',String(filtered))
- $('filter').querySelector('span').lastChild.textContent=filtered?' 顯示全部':' 只看已選'
- $('title').innerHTML=filtered?'已選 <b>'+n+'</b> 張照片':'找到 <b>'+results.length+'</b> 張照片'
- $('toggleAll').setAttribute('aria-checked',n===results.length?'true':n?'mixed':'false')
- $('count').querySelector('strong').textContent=n
- $('toggleAll').disabled=locked
- $('clear').disabled=$('save').disabled=locked||!n
- $('saveText').textContent=n>1?'一鍵打包下載':n===1?'下載這張照片':'請先選取照片'
- $('zipTag').hidden=n<=1
- for(let i=0;i<shown;i++){
-  const el=tiles[i],yes=selected.has(i)
-  el.classList.toggle('chosen',yes)
-  el.hidden=filtered&&!yes
-  const check=el.querySelector('.tick')
-  check.setAttribute('aria-checked',String(yes));check.disabled=locked
- }
- $('load').hidden=shown>=results.length||filtered
- if(light.open)updateLight()
- syncDock()
-}
-function toggle(id){
- if(packJob?.running)return
- clearPack()
- if(selected.has(id))selected.delete(id)
- else selected.add(id)
- update()
-}
-function chooseAll(yes){
- if(packJob?.running)return
- clearPack()
- filtered=false
- selected.clear()
- if(yes)for(const id of ids)selected.add(id)
- update()
-}
-$('clear').onclick=()=>chooseAll(false)
-$('toggleAll').onclick=()=>chooseAll(selected.size!==results.length)
-$('filter').onclick=()=>{
- filtered=!filtered
- if(filtered){
-  const end=Math.max(...selected)+1
-  const frag=document.createDocumentFragment()
-  for(;shown<end;shown++)frag.append(createTile(shown))
-  $('photos').append(frag)
- }
- update()
+ $('load').hidden=end>=s.list.length
+ sync()
 }
 $('load').onclick=more
-function updateLight(){
- $('where').textContent=(position+1)+' / '+viewerSet.length
- $('lightStatus').textContent='已選 '+selected.size+' 張'
- const yes=selected.has(current)
- $('lightToggle').disabled=!!packJob?.running
- $('lightToggle').setAttribute('aria-pressed',String(yes))
- $('lightToggle').querySelector('.circle').classList.toggle('yes',yes)
+function sync(){
+ const n=selected.size
+ $('count').querySelector('strong').textContent=n;$('total').textContent=rows.length
+ $('filter').disabled=$('save').disabled=$('alternative').disabled=$('clear').disabled=!n
+ $('saveText').textContent=n>1?'一鍵打包下載':n?'下載這張照片':'請先選取照片'
+ $('zipTag').hidden=n<2
+ $('toggleAll').disabled=!visible.length
+ $('toggleAll').setAttribute('aria-checked',visible.length&&visible.every(i=>selected.has(i))?'true':visible.some(i=>selected.has(i))?'mixed':'false')
+ $('toggleAll').lastChild.textContent=mode==='all'||filtered?'全選':'全選本類'
+ for(const b of $('photos').children){
+  const yes=selected.has(b.dataset.id);b.classList.toggle('chosen',yes)
+  b.querySelector('.tick').setAttribute('aria-checked',String(yes))
+ }
+ if(light.open&&current)syncLight()
+ height()
+}
+for(const k of ['all','high','maybe'])$(k+'Tab').onclick=()=>{filtered=false;mode=k;draw()}
+$('filter').onclick=()=>{filtered=!filtered;mode='all';draw()}
+$('toggleAll').onclick=()=>{
+ const checked=visible.every(i=>selected.has(i))
+ for(const id of visible)checked?selected.delete(id):selected.add(id)
+ if(filtered)draw();else sync()
+}
+$('clear').onclick=()=>{selected.clear();filtered=false;draw()}
+function toggle(id){
+ if(selected.has(id))selected.delete(id);else selected.add(id)
+ if(filtered)draw();else sync()
+}
+function save(manual){
+ if(!selected.size||!lookup||!permitted()||refining)return
+ const ordered=rows.map(({p},i)=>({id:i,ticket:p.ticket,uid:p.id})).filter(p=>selected.has(p.uid))
+ if(ordered.length)window.winterSave.open(ordered,{manual,original:fetchOriginal})
+}
+$('save').onclick=()=>save(false);$('alternative').onclick=()=>save(true)
+$('exporter').addEventListener('close',()=>{if(lookup)pump(lookup)})
+function syncLight(){
+ $('where').textContent=(pos+1)+' / '+view.length;$('lightStatus').textContent='已選 '+selected.size+' 張'
+ const yes=selected.has(current.id)
+ pressed($('lightToggle'),yes);$('lightToggle').querySelector('.circle').classList.toggle('yes',yes)
  $('toggleText').textContent=yes?'已選取':'選取這張'
- $('prev').disabled=position===0
- $('next').disabled=position===viewerSet.length-1
+ $('prev').disabled=!!refining||pos===0;$('next').disabled=!!refining||pos>=view.length-1
+ const added=extras.some(e=>e.id===current.id),none=!current.faces.length
+ $('again').disabled=!!refining||added||extras.length>=2||none||!current.width||lookup.dead
+ $('again').lastChild.textContent=added?' 已用於本次比對':extras.length>=2?' 已補充 2 張照片':none?' 這張照片無法用於再次尋照':' 這是我，幫我找更多照片'
 }
-function showFrame(){
- const src=thumbs[current],img=$('showPhoto'),hint=$('largeHint')
- const ready=src?.startsWith('data:')
- if(ready){if(img.getAttribute('src')!==src)img.src=src}
- else img.removeAttribute('src')
- img.alt=ready?'第 '+(current+1)+' 張照片':''
- hint.hidden=!!ready
- hint.disabled=src!=='error'||session.expired
- hint.textContent=session.expired?'連結已失效，請重新尋照':src==='error'?'暫無預覽，點此重試':'正在載入照片…'
+function facePanel(on){
+ $('facesPanel').hidden=!on;$('again').hidden=on;$('faceMsg').textContent='';$('faces').replaceChildren()
 }
-function frame(next){
- if(next<0||next>=viewerSet.length)return
- position=next;current=viewerSet[position]
- if(thumbs[current]==='error')thumbs[current]=null
- queuePreview(current,true)
- showFrame();updateLight()
+function showImage(){
+ if(!current||!lookup)return
+ const p=current,img=$('showPhoto'),hint=$('largeHint')
+ if(p.src){
+  const failed=()=>{
+   if(current!==p||!lookup||!p.src)return
+   URL.revokeObjectURL(p.src);p.src='';p.width=0;p.failed=true;drawThumb(lookup,p)
+  }
+  img.onload=()=>{
+   if(current!==p||!p.src||!lookup)return
+   p.width=img.naturalWidth;p.height=img.naturalHeight
+   syncLight()
+  }
+  img.onerror=failed
+  if(img.getAttribute('src')!==p.src)img.src=p.src
+  img.alt='相簿第 '+(pos+1)+' 張照片';hint.hidden=true
+ }else{
+  img.onload=img.onerror=null;img.removeAttribute('src');img.alt=''
+  hint.hidden=false;hint.disabled=!p.failed||lookup.dead
+  hint.textContent=lookup.dead?'連結已失效，請重新尋照':p.failed?'預覽失敗，點此重試':'正在載入照片…'
+ }
+ syncLight()
 }
-$('largeHint').onclick=()=>frame(position)
-$('showPhoto').onerror=()=>{
- if(!session||!light.open||!$('showPhoto').hasAttribute('src'))return
- thumbs[current]='error';previewFailure(current,'預覽失敗\n點此重試');showFrame()
+function show(i){
+ if(refining||!lookup||i<0||i>=view.length)return
+ pos=i;current=lookup.map.get(view[pos]);origin=null
+ facePanel(false);queueThumb(current,true);showImage()
 }
+$('largeHint').onclick=()=>show(pos)
 function zoom(id){
- viewerSet=filtered?ids.filter(i=>selected.has(i)):ids
- frame(viewerSet.indexOf(id))
+ if(!lookup||refining)return
+ view=[...visible]
  if(light.showModal)light.showModal()
  else light.setAttribute('open','')
  document.body.style.overflow='hidden'
+ show(view.indexOf(id))
+}
+function stopRefine(){
+ refining?.abort();refining=null
+ $('results').removeAttribute('aria-busy')
+ $('undo').disabled=false
+ if(current&&lookup)syncLight()
 }
 function afterClose(){
- document.body.style.overflow=''
- startingPoint=null
- $('showPhoto').removeAttribute('src')
- $('showPhoto').alt=''
- if(filtered&&!selected.has(current))$('filter').focus({preventScroll:true})
+ stopRefine()
+ document.body.style.overflow='';origin=null;current=null;view=[];facePanel(false)
+ const img=$('showPhoto');img.onload=img.onerror=null;img.removeAttribute('src');img.alt=''
 }
-light.addEventListener('close',afterClose)
-$('dismiss').onclick=()=>{if(light.close)light.close();else{light.removeAttribute('open');afterClose()}}
-$('lightToggle').onclick=()=>toggle(current)
-$('prev').onclick=()=>frame(position-1)
-$('next').onclick=()=>frame(position+1)
-light.onkeydown=e=>{
- if(e.key==='ArrowLeft')frame(position-1)
- if(e.key==='ArrowRight')frame(position+1)
+function closeLight(){
+ if(!light.hasAttribute('open'))return
+ if(typeof light.close==='function')light.close()
+ else light.removeAttribute('open')
+ afterClose()
 }
-$('showPhoto').addEventListener('touchstart',e=>{
- startingPoint=e.touches.length===1?e.touches[0]:null
-},{passive:true})
+light.addEventListener('close',()=>{if(!light.open&&current)afterClose()})
+$('dismiss').onclick=closeLight
+$('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1)
+$('lightToggle').onclick=()=>toggle(current.id)
+light.onkeydown=e=>{if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)}
+$('showPhoto').addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true})
 $('showPhoto').addEventListener('touchend',e=>{
- const a=startingPoint,b=e.changedTouches[0]
- startingPoint=null
- if(!a||!b)return
- const dx=b.clientX-a.clientX,dy=b.clientY-a.clientY
- if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.35)frame(position+(dx<0?1:-1))
+ if(origin&&e.changedTouches.length){
+  const end=e.changedTouches[0],dx=end.clientX-origin.clientX,dy=end.clientY-origin.clientY
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)show(pos+Math.sign(-dx))
+ }
+ origin=null
 },{passive:true})
-$('showPhoto').ontouchcancel=()=>{startingPoint=null}
-window.addEventListener('resize',syncDock)
-if('ResizeObserver' in window)new ResizeObserver(syncDock).observe(document.querySelector('.dock'))
-
-function load(){return new Promise((resolve,reject)=>{let s=document.createElement('script');s.src='./engine.js';s.onload=()=>init().then(resolve,reject);s.onerror=reject;document.head.append(s)})}
-
-function enable(){
- for(const id of ['pick','cam'])$(id).disabled=busy||!key||!$('ok').checked
-}
-function reset(){
- token++
- disposeAlbum()
- results=[]
- $('ok').checked=false
- $('cancelSearch').hidden=true
- $('msg').textContent=key?'請勾選同意後，自拍或從相簿選照片。':'請使用完整的活動連結或掃描 QR Code。'
- busy=false
- enable()
-}
-$('ok').onchange=()=>$('ok').checked?enable():reset()
-$('reset').onclick=$('cancelSearch').onclick=()=>{reset();window.scrollTo(0,0);$('ok').focus({preventScroll:true})}
-$('cam').onclick=()=>$('snap').click()
-$('pick').onclick=()=>$('photo').click()
-for(const id of ['snap','photo'])$(id).onchange=async e=>{
- const file=e.target.files[0];e.target.value=''
- if(!file||busy||!key||!$('ok').checked)return
- const t=++token
- disposeAlbum()
- results=[];busy=true;enable()
- $('cancelSearch').hidden=false
- const msg=x=>{if(t===token)$('msg').textContent=x}
+$('showPhoto').ontouchcancel=()=>{origin=null}
+async function rerank(steps,cause){
+ if(!lookup||refining||!permitted()||steps.length>2)return
+ const job=refining=new AbortController(),s=lookup
+ const refine=cause==='refine'
+ if(refine){
+  $('faceMsg').textContent='正在比對更多照片…';syncLight()
+  for(const b of $('faces').children)b.disabled=true
+ }else{
+  $('moreText').textContent='正在復原上次結果…';$('undo').disabled=true
+ }
+ $('results').setAttribute('aria-busy','true')
  try{
-  msg('正在準備辨識模型…')
-  await(model??=load().catch(e=>{model=null;throw e}))
-  if(t!==token)return
-  msg('正在手機上辨識人臉…')
-  const faces=await scan(file,true)
-  if(t!==token)return
-  if(faces.length!==1)return msg(faces.length?'請使用只有一人的照片':'找不到人臉，請改用清晰的正面照')
-  msg('正在搜尋本場相簿…')
-  let list
-  try{list=(await api('match',{v:Array.from(faces[0])})).hits}
-  catch(e){return msg('無法完成搜尋，請稍後重試。'+e.message)}
-  if(t!==token)return
-  if(!Array.isArray(list)||!list.length)return msg('尚未找到符合照片，請換一張或稍後再試')
-  results=[...new Set(list)]
-  msg('找到 '+results.length+' 張可能有你的照片')
-  presentAlbum()
- }catch(e){msg('請確認網路連線，使用 Safari 或 Chrome 重新開啟，並選用 JPG 照片。')}
- finally{if(t===token){busy=false;enable()}}
+  const data=await query(base,steps,job.signal)
+  if(refining!==job||job.signal.aborted||lookup!==s)return
+  refining=null;closeLight();showMatches(data,steps,cause)
+ }catch(e){
+  if(refining!==job||job.signal.aborted||lookup!==s)return
+  $(refine?'faceMsg':'moreText').textContent=e.message
+  for(const b of $('faces').children)b.disabled=false
+ }finally{
+  if(refining===job)stopRefine()
+  if(!refining)$('results').removeAttribute('aria-busy')
+ }
 }
-window.addEventListener('pagehide',reset)
-openEvent()
-
-</script></html>
+function refine(p,f){
+ if(!current||current!==p||extras.some(e=>e.id===p.id)||extras.length>=2||!p.faces.includes(f))return
+ rerank([...extras,{id:p.id,ticket:p.ticket,face:f.index}],'refine')
+}
+$('again').onclick=()=>{
+ const p=current
+ if(!p||!p.faces.length||!p.width||!p.height||extras.length>=2||refining)return
+ facePanel(true)
+ const W=p.width,H=p.height
+ const list=p.faces.filter(f=>Number.isInteger(f.index)&&Array.isArray(f.box)&&f.box.length===4&&f.box.every(Number.isFinite)&&f.box[2]>0&&f.box[3]>0)
+ if(!list.length){
+  if(p.faces.length===1&&p.faces[0].box===null){
+   const b=el('button','confirmSingle','這是我的個人照')
+   b.onclick=()=>refine(p,p.faces[0]);$('faces').append(b)
+  }else $('faceMsg').textContent='找不到可供確認的人臉，請改選另一張。'
+  return
+ }
+ list.sort((a,b)=>a.box[0]-b.box[0]).forEach((f,i)=>{
+  const b=el('button','facepick'),im=el('img'),[x,y,w,h]=f.box
+  const side=Math.min(Math.min(W,H),Math.max(w*W,h*H)*1.55)
+  const X=Math.min(W-side,Math.max(0,(x+w*.5)*W-side*.5)),Y=Math.min(H-side,Math.max(0,(y+h*.48)*H-side*.5))
+  im.alt='選擇由左至右第 '+(i+1)+' 張相符人臉';im.src=p.src
+  Object.assign(im.style,{width:100*W/side+'%',height:100*H/side+'%',left:-100*X/side+'%',top:-100*Y/side+'%'})
+  b.append(im);b.onclick=()=>refine(p,f);$('faces').append(b)
+ })
+}
+$('cancelFace').onclick=()=>{stopRefine();facePanel(false)}
+$('undo').onclick=()=>{if(extras.length)rerank(extras.slice(0,-1),'undo')}
+window.addEventListener('resize',height)
+window.addEventListener('pagehide',purge)
+if('ResizeObserver' in window)new ResizeObserver(height).observe(dock)
+if(/Line\/|; wv\)|FBAN|FBAV|Instagram/i.test(navigator.userAgent)){
+ $('lineHint').hidden=false
+ $('copyLink').onclick=async()=>{
+  const href=location.href
+  try{
+   await navigator.clipboard.writeText(href)
+   $('copied').textContent='已複製，請貼到 Chrome 或 Safari。'
+  }catch{
+   const input=$('linkText');input.value=href;input.hidden=false;input.focus();input.select()
+   $('copied').textContent='請長按下方網址複製。'
+  }
+ }
+}
+renderRefs();openEvent()
+})()
+</script></body></html>
