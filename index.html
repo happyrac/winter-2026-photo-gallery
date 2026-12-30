@@ -236,6 +236,21 @@ summary{cursor:pointer;padding:10px 0}
 #checkHelp,#checkZip{border:1px solid #b7d2c4;background:#e9f2e9;color:#204a40;padding:13px 14px;border-radius:15px;margin:0 0 13px;font-size:.95rem}
 #checkHelp b,#checkZip b{display:block;margin-bottom:4px}
 #exporter #testOutput:not(:empty){margin:10px 0 0;color:#164d42;font-weight:bold}
+#lineHint{margin-block:0 18px;padding:14px 15px 10px;border:1px solid #e7cea2;border-radius:17px;background:#fff4dc;color:#663b20;line-height:1.5;overflow-wrap:anywhere}
+#lineHint [hidden],#lineHint[hidden],#lineHint #copied:empty{display:none!important}
+#lineHint #lineTitle{font-size:1.02rem;letter-spacing:.01em}
+#lineHint #lineIntro{margin:4px 0 9px;font-size:.94rem}
+#lineHint #lineChrome,#lineHint button{font-size:.96rem;font-weight:700;display:flex;align-items:center;justify-content:center;min-height:44px;line-height:1.4;text-align:center;touch-action:manipulation}
+#lineHint #lineChrome{width:100%;gap:8px;border-radius:13px;margin:10px 0 5px;padding:11px 8px;background:var(--pine,#135c50);color:white;font-size:1.04rem;min-height:49px;text-decoration:none}
+#lineHint .lineChoices{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#lineHint .lineChoices button{padding:7px 4px;color:#175d4f;background:transparent;text-decoration:underline;text-underline-offset:4px}
+#lineHint #lineGuideBtn{color:#77441d}
+#lineHint #lineChrome[hidden]+.lineChoices #copyLink{padding-inline:13px;color:white;background:var(--pine,#135c50);text-decoration:none;border-radius:11px}
+#lineHint #lineSteps{padding:10px 0 0 1.4em;margin:5px 0 4px;border-top:1px solid #e4d4b2;font-size:.93rem}
+#lineHint #lineSteps li+li{margin-top:5px}
+#lineHint #copied{display:block;font-size:.91rem;color:var(--ink,#153f38);margin:3px 0 5px}
+#lineHint #linkText{display:block;width:100%;box-sizing:border-box;background:#fffefa;border:1px solid #ccb590;border-radius:8px;color:var(--ink,#153f38);padding:9px;font-size:1rem;margin:4px 0 7px}
+@media(max-width:359px){#lineHint{padding:11px 12px 8px}#lineHint #lineTitle{font-size:.98rem}#lineHint .lineChoices button{font-size:.91rem}}
 </style></head><body><main><header>
 <div class="intro"><small>一期一會 回家團圓</small><h1><span>2026</span>冬藏回娘家</h1><div>找回你在活動裡的精彩瞬間</div></div>
 <svg class="event-lettering" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="354" height="110" viewBox="0 0 35400 11000">
@@ -247,11 +262,21 @@ summary{cursor:pointer;padding:10px 0}
 </svg>
 <div class="harbour" role="img" aria-label="團團和圓圓相聚在冬藏飄帶的鐵道與高雄港前"><div class="scene"><i></i><i></i></div><img src="tuan.webp" alt="團團"><img src="yuan.webp" alt="圓圓"></div>
 </header><section id="start" aria-label="多角度尋照">
- <div class="lineNotice" id="lineHint" hidden>
-  <b>在 LINE 裡開啟相簿嗎？</b>
-  <p>建議先用右上方選單改以外部瀏覽器開啟，或複製連結到 Chrome 或 Safari，再開始尋照。這樣比較方便下載照片。</p>
-  <button id="copyLink">複製相簿連結</button><span id="copied" role="status"></span>
+ <div class="lineNotice" id="lineHint" role="region" aria-labelledby="lineTitle" hidden>
+  <b id="lineTitle">先用外部瀏覽器開啟相簿</b>
+  <p id="lineIntro">建議先切換瀏覽器，再選照片，方便儲存原圖與 ZIP。</p>
+  <a id="lineChrome" rel="noreferrer" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="12" r="3.7"/><path d="M12 8.3h8.45M8.8 13.85 4.55 6.5M15.2 13.85 11 21.2"/></svg>用 Chrome 開啟相簿</a>
+  <div class="lineChoices">
+   <button type="button" id="copyLink">複製相簿連結</button>
+   <button type="button" id="lineGuideBtn" aria-expanded="false" aria-controls="lineSteps">開啟教學</button>
+  </div>
+  <span id="copied" role="status" aria-live="polite"></span>
   <input type="text" readonly aria-label="相簿連結" id="linkText" hidden>
+  <ol id="lineSteps" hidden>
+   <li id="lineFirst">點畫面上的選單，選擇以外部瀏覽器開啟。</li>
+   <li id="lineSecond">如果沒有這個選項，請點「複製相簿連結」。</li>
+   <li id="lineLast">打開瀏覽器，在網址列貼上連結並前往，再開始尋照。</li>
+  </ol>
  </div>
  <div id="checkHelp" hidden><b id="testDevice">下載測試</b>請先尋照，勾選 2 張照片後點「一鍵打包下載」。在儲存視窗選回剛下載的 ZIP，核對是否完整。</div>
  <div class="headline"><h2 id="headline">加入 1 至 3 張個人照</h2><span id="amount">0 / 3</span></div>
@@ -871,10 +896,13 @@ const pressed=(b,on)=>b.setAttribute('aria-pressed',String(on))
 const light=$('light'),dock=document.querySelector('.dock')
 const dist=(a,b)=>Math.sqrt(a.reduce((sum,v,k)=>sum+(v-b[k])**2,0))
 const message=t=>{$('warning').textContent=t;$('warning').hidden=!t}
-const permitted=()=>Boolean(key&&deployment&&$('consent').checked)
+let guest=false
+const hasEntry=()=>Boolean(deployment&&(guest||key))
+const permitted=()=>Boolean(hasEntry()&&$('consent').checked)
 const canceled=()=>new DOMException('取消','AbortError')
 let refs=[],engine,searchJob=null,refining=null,lookup=null,base=[],extras=[]
 let mode='all',filtered=false,rows=[],fresh=new Set(),selected=new Set(),visible=[],view=[],pos=0,current,origin
+const eventId='AKfycbyUYfCh-fDYbql1iJY2Mzgqv97ulk5K_zP1hnNQ8i_72pDKz_FzybfQ68qhPd-pqrE2'
 let deployment='',key=''
 async function openEvent(){
  const fragment=location.hash.slice(1)
@@ -889,13 +917,24 @@ async function openEvent(){
  }
  if(location.hash.slice(1)!==fragment)return
  const match=/^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(event)
- if(match){deployment=match[1];key=match[2]}
- else message('連結不完整，請重新開啟主辦人提供的完整網址或掃描 QR Code')
+ if(match&&match[1]===eventId){deployment=eventId;key=match[2]}
+ else {deployment=eventId;guest=true}
+ if(fragment||location.search==='?openExternalBrowser=1'){try{history.replaceState(null,'',location.pathname+(/[?&]check=android(?:&|$)/.test(location.search)?'?check=android':''))}catch{}}
  updateStart()
 }
 window.addEventListener('hashchange',()=>location.reload())
 
 async function api(op,payload,signal,timeout=45000){
+ if(guest&&op==='match4'&&!payload.confirmed?.length){
+  key=''
+  const info=await post('enter',{},signal,30000)
+  if(signal.aborted||!permitted())throw canceled()
+  if(typeof info.session!=='string'||!info.session.startsWith('g4.')||!Number.isFinite(info.expires))throw Error('暫時無法進入活動，請稍後再試。')
+  key=info.session
+ }
+ return post(op,payload,signal,timeout)
+}
+async function post(op,payload,signal,timeout){
  if(signal.aborted||!permitted())throw canceled()
  const ctrl=new AbortController(),stop=()=>ctrl.abort()
  signal.addEventListener('abort',stop,{once:true})
@@ -930,10 +969,10 @@ function updateStart(){
  $('amount').textContent=refs.length+' / 3'
  $('go').disabled=busy||!refs.length||!permitted()
  $('goText').textContent=busy?'尋照中…':'開始尋照'
- $('camera').disabled=$('pick').disabled=busy||refs.length>=3||!key
+ $('camera').disabled=$('pick').disabled=busy||refs.length>=3||!hasEntry()
  $('reset').hidden=!refs.length&&!busy
  $('stop').hidden=$('working').hidden=!busy
- for(const b of $('refs').querySelectorAll('button'))b.disabled=busy||!key
+ for(const b of $('refs').querySelectorAll('button'))b.disabled=busy||!hasEntry()
 }
 function clearLookup(){
  if(!lookup)return
@@ -944,6 +983,7 @@ function clearLookup(){
  lookup=null
 }
 function halt(){
+ if(guest)key=''
  searchJob?.abort();searchJob=null
  refining?.abort();refining=null
  window.winterSave.reset()
@@ -960,7 +1000,7 @@ function purge(){
  refs=[];$('consent').checked=false;$('review').replaceChildren()
  for(const n of ['snap','files'])$(n).value=''
  $('linkText').value='';$('linkText').hidden=true;$('copied').textContent=''
- renderRefs();if(key)message('')
+ renderRefs();if(hasEntry())message('')
 }
 function renderRefs(){
  $('refs').replaceChildren()
@@ -996,7 +1036,7 @@ function review(){
 }
 function addFiles(source){
  const files=Array.from(source.files||[]),notes=new Set();source.value=''
- if(searchJob||!key||$('start').hidden)return
+ if(searchJob||!hasEntry()||$('start').hidden)return
  for(const file of files){
   if(refs.length>=3){notes.add('個人照最多 3 張');break}
   if(!/^image\/(png|jpeg|webp|heic|heif)$/i.test(file.type)||!file.size){notes.add('請改用 JPG、PNG 或 WebP');continue}
@@ -1010,7 +1050,7 @@ $('camera').onclick=()=>$('snap').click();$('pick').onclick=()=>$('files').click
 for(const k of ['snap','files'])$(k).onchange=()=>addFiles($(k))
 $('consent').onchange=()=>{
  if(!$('consent').checked)purge()
- else {if(key)message('');updateStart()}
+ else {if(hasEntry())message('');updateStart()}
 }
 $('reset').onclick=()=>{purge();message('已清除這次選取的照片與比對資料。')}
 $('clearSession').onclick=()=>{purge();window.scrollTo(0,0)}
@@ -1378,19 +1418,55 @@ $('undo').onclick=()=>{if(extras.length)rerank(extras.slice(0,-1),'undo')}
 window.addEventListener('resize',height)
 window.addEventListener('pagehide',purge)
 if('ResizeObserver' in window)new ResizeObserver(height).observe(dock)
-if(/Line\/|; wv\)|FBAN|FBAV|Instagram/i.test(navigator.userAgent)){
- $('lineHint').hidden=false
- $('copyLink').onclick=async()=>{
-  const href=location.href
+;(()=>{
+ const ua=navigator.userAgent||''
+ const line=/\bLine\//i.test(ua),android=/\bAndroid\b/i.test(ua)
+ if(!line&&!/; wv\)|FBAN|FBAV|Instagram/i.test(ua))return
+ const ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)
+ const browser=ios?'Safari':android?'Chrome':'外部瀏覽器'
+ const box=$('lineHint'),chrome=$('lineChrome'),copy=$('copyLink'),note=$('copied'),field=$('linkText')
+ const guide=$('lineGuideBtn'),steps=$('lineSteps')
+ const showGuide=on=>{
+  steps.hidden=!on
+  guide.setAttribute('aria-expanded',String(on))
+  guide.textContent=on?'收合教學':'開啟教學'
+ }
+ guide.onclick=()=>showGuide(steps.hidden)
+ box.hidden=false
+ $('lineTitle').textContent=line?'建議離開 LINE，用'+(ios||android?' '+browser+' ':'外部瀏覽器')+'尋照':'先用外部瀏覽器開啟相簿'
+ $('lineIntro').textContent=ios?'點選單或分享按鈕，選擇用 Safari 開啟，再選照片。':'先切換瀏覽器再選照片，方便下載原圖和 ZIP。'
+ $('lineFirst').textContent=ios?'點畫面上的選單或分享按鈕，選擇用 Safari 或預設瀏覽器開啟。':'點畫面上的選單，選擇以外部瀏覽器開啟。'
+ $('lineLast').textContent='打開 '+browser+'，在網址列貼上連結並前往，再開始尋照。'
+ // Copy and hand off only the static site directory and the opt-in Android check.
+ // No hash, arbitrary query parameters, selected images or search data are carried over.
+ const host=location.host||''
+ const path=(location.pathname||'/').replace(/\/index\.html?$/i,'/').replace(/\/?$/,'/')
+ if(location.protocol!=='https:'||!/^[a-z0-9.-]+(?::[0-9]+)?$/i.test(host)||!/^\/(?:[a-z0-9_~.-]+\/)*$/i.test(path)||/(?:^|\/)\.{1,2}\//.test(path)){
+  copy.hidden=true
+  $('lineFirst').textContent='點畫面上的選單或分享按鈕。'
+  $('lineLast').textContent='選擇使用 '+browser+' 開啟，再開始尋照。'
+  $('lineSecond').hidden=true
+  return
+ }
+ const target=host+path+(/[?&]check=android(?:&|$)/.test(location.search||'')?'?check=android':'')
+ const clean='https://'+target
+ if(line&&android&&!ios){
+  chrome.href='intent://'+target+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(clean)+';end'
+  chrome.hidden=false
+  chrome.onclick=()=>showGuide(true)
+ }
+ copy.onclick=async()=>{
+  field.hidden=true;field.value=''
   try{
-   await navigator.clipboard.writeText(href)
-   $('copied').textContent='已複製，請貼到 Chrome 或 Safari。'
+   await navigator.clipboard.writeText(clean)
+   note.textContent='已複製，請貼到 '+browser+' 的網址列。'
   }catch{
-   const input=$('linkText');input.value=href;input.hidden=false;input.focus();input.select()
-   $('copied').textContent='請長按下方網址複製。'
+   field.value=clean;field.hidden=false;field.focus();field.select()
+   note.textContent='請長按下方網址複製，再貼到 '+browser+'。'
   }
  }
-}
+})()
+
 renderRefs();openEvent()
 })()
 </script></body></html>
