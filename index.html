@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ec"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026冬藏回娘家</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ec"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026冬藏回娘家｜V5.0 極速相簿</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ea;color:#143c37;font:16px/1.7 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:18px}header{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:linear-gradient(#fff9e9,#fff3d5);box-shadow:0 3px 12px #7a482016;color:#143e38;text-align:center;container-type:inline-size}
 header::after{content:"";position:absolute;inset:4px;border:1px solid #c4903f;border-radius:19px;pointer-events:none;z-index:3}
 /* Keep the heading and caption available to screen readers and text-only views. */
@@ -298,7 +298,77 @@ summary{cursor:pointer;padding:10px 0}
 #lineHint #copied{display:block;font-size:.91rem;color:var(--ink,#153f38);margin:3px 0 5px}
 #lineHint #linkText{display:block;width:100%;box-sizing:border-box;background:#fffefa;border:1px solid #ccb590;border-radius:8px;color:var(--ink,#153f38);padding:9px;font-size:1rem;margin:4px 0 7px}
 @media(max-width:359px){#lineHint{padding:11px 12px 8px}#lineHint #lineTitle{font-size:.98rem}#lineHint .lineChoices button{font-size:.91rem}}
-</style></head><body><main><header>
+:root{--red:#9b321d;--tint:#e0eee5;--pagewidth:524px;--edge:clamp(12px,3.8vw,20px)}
+body{background:#efece0}
+main{background:linear-gradient(180deg,#fdf8eb,#f8f6ec 65%);min-height:100svh;padding-bottom:calc(3rem + env(safe-area-inset-bottom))}
+main:has(#results:not([hidden])){padding-bottom:calc(24px + var(--dock))}
+body:has(#which:not([hidden])) header,body:has(#browse:not([hidden])) header,body:has(#results:not([hidden])) header,body:has(#self:not([hidden])) header{display:none}
+main>header{margin-bottom:15px}
+#launch .waytitle{display:flex;align-items:center;justify-content:space-between;margin:6px 0 14px}
+#launch .waytitle h2{font-size:1.24rem}
+#launch .ver{font-weight:700;font-size:.82rem;color:var(--red);letter-spacing:.02em}
+#albumOpen{background:linear-gradient(115deg,#095e4f,#104b40);border:1px solid #115d50;padding:17px 13px;gap:12px}
+#albumOpen small{font-size:.9rem}
+#albumOpen .albumStack{background:#fff4cb18}
+#albumOpen em{top:16px;right:13px}
+#launch .orLine{margin:17px 0 12px;font-size:.89rem}
+#launch .wayhint{margin-bottom:0}
+#launch .guard{margin:11px auto;color:#536b5e}
+#launch .pair button{font-size:1rem}
+#browse .wayhint{margin:4px 0 13px;font-size:.96rem}
+#start .browTop{margin-bottom:7px}
+#start .browTop span{font-size:.95rem}
+#bgrid button{border-radius:10px;aspect-ratio:1.03}
+#bgrid img{pointer-events:none}
+#bgrid{touch-action:pan-y pinch-zoom}
+#mat{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#142e2a;touch-action:none;user-select:none;-webkit-user-select:none;height:clamp(205px,40svh,425px);isolation:isolate}
+#mat #stage{border-radius:0;margin:0;flex:none;max-width:100%;transform-origin:center;touch-action:none}
+#stage #scene{max-width:100%;max-height:clamp(205px,40svh,425px);display:block;pointer-events:none}
+#hotspots,#hotspots button,.photoSpace,#showPhoto{touch-action:none}
+#hotspots button{border-width:1.7px;border-radius:20%}
+#which h2{margin-bottom:4px}
+#which #pointHint{margin:0 0 11px;font-size:.94rem}
+#which #heads{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:12px;padding:13px 5px 9px;scroll-snap-type:x proximity;scrollbar-width:thin}
+#heads button{width:55px;height:55px;flex:none;scroll-snap-align:center}
+#heads button:first-child{margin-left:auto}#heads button:last-child{margin-right:auto}
+#heads:empty{display:none}
+#ackbox .agreement{padding:10px 0}
+.photoBar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;margin-top:9px}
+.photoBar button,.stepZoom{font-size:.93rem;min-height:42px;font-weight:650;line-height:1.2;padding:9px 13px;color:var(--pine);border:1px solid #bdcfc3;background:#fffdf8;border-radius:13px}
+.photoBar button:disabled{opacity:.4}
+.photoBar div{text-align:center}
+.photoBar div span{display:block;white-space:nowrap;font-size:.875rem}
+.photoBar div small{font-size:.8rem;display:block}
+.stepZoom{min-height:40px;position:absolute;bottom:9px;right:9px;z-index:4;background:#0d2f29d9;color:white;border-color:#fffffe6e;display:flex;align-items:center;gap:5px;border-radius:24px;box-shadow:0 1px 4px #0002}
+.stepZoom svg.ico{height:19px;width:19px}
+.stepZoom:active{background:#884025}
+#mat .stepZoom{display:none}
+#which #zoomTop{font-size:.9rem;line-height:1;border-radius:22px;border:1px solid #b3c5b9;background:#fffcf5;padding:10px;min-width:77px;min-height:40px;color:#11584a;display:flex;align-items:center;gap:4px;justify-content:center}
+#which #zoomTop span{font-size:.88rem;color:inherit;font-weight:650}
+#which #pictureNo{flex:1;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#which .browTop{gap:4px}
+#which .back{margin:0;padding:6px 0}
+#switchSelf{margin-top:2px}
+.photoSpace{overflow:hidden;isolation:isolate}
+#showPhoto,#scene,#heads img{user-select:none;-webkit-user-drag:none}
+#which .actionhelp{font-size:.89rem;text-align:center;margin:8px 0 0;color:#536c61}
+#which #different{margin-top:0}
+#which #faceError:empty{display:none}
+#bstatus{padding:32px 0;text-align:center}
+#bstatus.loading::before{content:'';display:block;width:26px;height:26px;margin:0 auto 12px;border:3px solid #cad9cd;border-top-color:var(--pine);border-radius:100%;animation:spin5 .9s linear infinite}
+@keyframes spin5{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#bstatus.loading::before{animation:none}}
+@media(max-width:365px){#launch .waytitle h2{font-size:1.1rem}#launch .ver{font-size:.78rem}#albumOpen .albumStack{display:none}#albumOpen small{font-size:.86rem}.photoBar button{padding:9px 10px}.photoBar div span{font-size:.81rem}.photoBar div small{font-size:.76rem}.altMode{gap:7px;padding:10px}.altMode .altCount{font-size:.8rem}.altMode small{font-size:.8rem}#which #pictureNo{font-size:.86rem}#which .browTop button{font-size:.9rem}}
+@media(max-height:530px) and (orientation:landscape){#mat,#stage #scene{height:auto;max-height:60svh}#mat{min-height:130px}}
+@media(min-width:680px){body{background:radial-gradient(ellipse at 30% 10%,#faf4df,transparent 65%),#e3ebdf}main{box-shadow:0 0 55px #273e2a16}}
+#mat #stage{display:inline-grid;align-items:center;justify-items:center}
+#mat #scene{grid-area:1/1;min-width:0}
+#mat img{pointer-events:none}
+#heads{min-width:0}
+#bstatus{font-size:.96rem}
+#bstatus.loading:after{display:block;content:"等待時可隨時回首頁";margin-top:8px;font-size:.86rem;color:#54715e}
+@media(max-width:390px){#launch .guard{font-size:.85rem}.photoBar div span{font-size:.84rem}.photoBar button{padding-inline:10px}}
+</style></head><body data-ver="5.0"><main><header>
 <div class="intro"><small>一期一會 回家團圓</small><h1><span>2026</span>冬藏回娘家</h1><div>找回你在活動裡的精彩瞬間</div></div>
 <svg class="event-lettering" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="354" height="110" viewBox="0 0 35400 11000">
 <path d="M5266 3066h3894M26240 3066h3894" stroke="#cd963c" stroke-width="100"/>
@@ -326,17 +396,16 @@ summary{cursor:pointer;padding:10px 0}
   </ol>
  </div>
 <div id="launch">
- <div class="waytitle"><h2>想怎麼找照片？</h2></div>
- <button type="button" id="albumOpen"><span class="albumStack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg></span><span><b>瀏覽活動相簿</b><small>點選合照中的自己，找更多照片</small></span><em>免自拍</em></button>
+ <div class="waytitle"><h2>想怎麼找照片？</h2><span class="ver">V5.0 極速相簿</span></div>
+ <button type="button" id="albumOpen"><span class="albumStack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg></span><span><b id="albumHead">瀏覽活動相簿</b><small id="albumSub">點選合照中的自己，找更多照片</small></span><em>免自拍</em></button>
  <div class="orLine">或用自己的照片尋照</div>
  <div class="pair"><button id="takeNow" class="minor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h4l1.6-3h6.8l1.6 3h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a1 1 0 0 1 1-1M16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/></svg> 立即自拍</button><button id="fromPhone" class="minor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg> 從手機選照片</button></div>
  <div class="wayhint">一張清晰正面照就能開始，最多可選 3 張。</div>
- <p class="guard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg> <span>請只搜尋自己，並尊重其他人的隱私。</span></p>
-</div>
+ <p class="guard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg> <span id="launchGuard">請只搜尋自己，並尊重其他人的隱私。</span></p></div>
 <div id="browse" hidden>
  <div class="browTop"><button class="back" id="exitBrowse"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 回首頁</button><span id="albumInfo"></span></div>
- <h2>瀏覽活動相簿</h2>
- <p class="wayhint">先選一張有你的照片，再點選自己的臉。</p>
+ <h2 id="browseHeading">瀏覽活動相簿</h2>
+ <p class="wayhint" id="browseTips">點照片選自己，也可以左右滑動翻頁。</p>
  <p role="status" id="bstatus" hidden></p>
  <div id="bgrid"></div>
  <button class="plain" id="bretry" hidden>重新載入這一頁</button>
@@ -344,17 +413,17 @@ summary{cursor:pointer;padding:10px 0}
  <button class="plain" id="switchSelf">找不到自己？改用自拍或手機照片</button>
 </div>
 <div id="which" hidden>
- <div class="browTop"><button class="back" id="toGrid"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 回相簿</button><span id="pictureNo"></span></div>
- <h2>哪一位是你？</h2>
+ <div class="browTop"><button class="back" id="toGrid"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 回相簿</button><span id="pictureNo"></span><button id="zoomTop" aria-label="放大照片"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg><span>放大</span></button></div>
+ <h2 id="whereAmI">哪一位是你？</h2>
  <p class="wayhint" id="pointHint">點照片中的臉，或從下方頭像選擇自己。</p>
- <div id="stage"><img id="scene" alt="已選的活動照片"><div id="hotspots"></div></div>
- <div id="heads" aria-label="照片中的人"></div>
+ <div id="mat"><div id="stage"><img id="scene" alt="已選的活動照片"><div id="hotspots"></div></div>
+ </div><div class="photoBar"><button id="prevPhoto">上一張</button><div><span>左右滑動・雙指縮放</span></div><button id="nextPhoto">下一張</button></div><div id="heads" aria-label="照片中的人"></div>
  <div id="ackbox">
  <label class="agreement"><input type="checkbox" id="ack"><span>我確認選的是本人，並同意用這張臉尋照</span></label>
  <button id="findPerson" class="cta" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0M15 15l6 6"/></svg> <span id="findLabel">開始尋照</span></button>
  </div>
  <p id="faceError" role="status"></p>
- <button class="plain" id="different">換一張活動照</button>
+ <button class="plain" id="different">回九宮格選照片</button>
 </div>
 <div id="self" hidden>
 <button class="back" id="selfBack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 回首頁</button>
@@ -409,7 +478,7 @@ summary{cursor:pointer;padding:10px 0}
 <dialog id="light" aria-label="放大預覽照片">
  <div class="light-layout">
   <div class="light-nav"><button class="nav" id="dismiss" aria-label="關閉大圖"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button><span id="where" aria-live="polite"></span><span id="lightStatus"></span></div>
-  <div class="photoSpace"><img id="showPhoto" alt="" draggable="false"><button id="largeHint" hidden>載入中…</button></div>
+  <div class="photoSpace"><button class="stepZoom" id="zoomResult" aria-label="放大照片"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg><span>放大</span></button><img id="showPhoto" alt="" draggable="false"><button id="largeHint" hidden>載入中…</button></div>
   <div id="confirmArea"><button id="again"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M9 9v1m6-1v1m-7 4q4 5 8 0"/></svg> 這是我，幫我找更多照片</button><div id="facesPanel" hidden><div class="facehead"><span>請點選照片中的自己</span><button id="cancelFace">取消</button></div><div id="faces"></div><span id="faceMsg" role="status"></span></div></div><div class="light-controls">
    <button class="nav" id="prev" aria-label="上一張"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
    <button id="lightToggle" aria-pressed="false"><span class="circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19.5 6.5"/></svg></span><span id="toggleText">選取這張</span></button>
@@ -1004,13 +1073,106 @@ async function openEvent(){
 }
 window.addEventListener('hashchange',()=>location.reload())
 
+function restoreSub5(){$('albumSub').textContent='點選合照中的自己，找更多照片'}
+let firstWarm5,homeTimer5,entry5,entryBusy5
+function clearV5(){
+ restoreSub5()
+ clearTimeout(homeTimer5)
+ firstWarm5?.abort();firstWarm5=null;moveEpoch++;entry5=null;entryBusy5?.ctrl.abort();entryBusy5=null
+ pictureIndex=0;restoreAnchor=null
+ detailQueries.clear();extra45=0;extraBytes45=0
+}
+function prepGrid5(){
+ if(saveData44()||navigator.connection?.effectiveType==='3g'||navigator.onLine===false)return
+ clearTimeout(homeTimer5)
+ homeTimer5=setTimeout(()=>{
+  if(document.hidden||$('launch').hidden||pageTask||warmTask||cachedPage44(0))return
+  const t=firstWarm5=new AbortController()
+  t.ready=fetchPages44(0,t).then(d=>{
+   if(!t.signal.aborted&&d&&d.deadline>Date.now()&&!$('launch').hidden){
+    $('albumSub').textContent=(d.total+' 張活動照')+'・首批縮圖已備妥'
+    setTimeout(()=>{if(!cachedPage44(0))restoreSub5()},Math.max(1,d.deadline-Date.now()))
+   }
+   return true
+  }).catch(()=>null).finally(()=>{if(firstWarm5===t)firstWarm5=null})
+ },450)
+}
+function warmLead5(page,data){
+ if(!canWarm45()||ahead45||!data.compact||data.deadline-Date.now()<7000)return
+ const ix=page*9+1
+ clearTimeout(wait45)
+ wait45=setTimeout(()=>{
+  if(page!==lastPage||$('browse').hidden||ahead45||!canWarm45()||remembered45(ix,data.rev)||data.rev!==gridVersion)return
+  flight5(ix,data)
+ },650)
+}
+function flight5(ix,data){
+ const ctrl=new AbortController()
+ extra45++
+ const flight=ahead45={ctrl,ix,rev:data.rev}
+ flight.done=getDetail45(ix,data.rev,data.deadline,ctrl,true).catch(()=>null).finally(()=>{if(ahead45===flight)ahead45=null})
+}
+function near5(photo,ix,rev){
+ clearAhead45()
+ if(!canWarm45())return
+ wait45=setTimeout(()=>{
+  if(photo!==activePhoto||gridVersion!==rev||!canWarm45())return
+  for(const candidate of [ix+lastDirection,ix+2*lastDirection,ix-lastDirection]){
+   if(candidate<1||candidate>totalPictures||remembered45(candidate,rev))continue
+   const page=Math.floor((candidate-1)/9),data=cachedPage44(page)
+   if(!data||data.rev!==rev||data.deadline-Date.now()<6500)continue
+   flight5(candidate,data);break
+  }
+ },230)
+}
+// Convert only the Drive preview, never touch the original download stream.
+async function mid5(src,signal){
+ try{
+  const im=new Image();im.src=src;await im.decode()
+  const ratio=Math.min(1,960/Math.max(im.naturalWidth,im.naturalHeight))
+  if(signal.aborted||ratio===1)return src
+  const c=document.createElement('canvas')
+  c.width=Math.round(im.naturalWidth*ratio);c.height=Math.round(im.naturalHeight*ratio)
+  const ctx=c.getContext('2d',{alpha:false});ctx.imageSmoothingQuality='high';ctx.drawImage(im,0,0,c.width,c.height)
+  const medium=c.toDataURL('image/jpeg',.87)
+  c.width=c.height=1
+  return medium.startsWith('data:image/jpeg;')?medium:src
+ }catch{return src}
+}
+// Obtain an anonymous guest session once the user has opted in. No reference photo in this request.
+async function session5(signal){
+ if(entry5&&entry5.expires>Date.now()+65000)return entry5
+ key=''
+ if(entryBusy5&&!entryBusy5.ctrl.signal.aborted)return entryBusy5.promise
+ const t=entryBusy5={ctrl:new AbortController()}
+ const abort=()=>t.ctrl.abort()
+ signal?.addEventListener('abort',abort,{once:true})
+ t.promise=post('enter',{},t.ctrl.signal,20000).then(d=>{
+  if(typeof d.session!=='string'||!d.session.startsWith('g4.')||!Number.isFinite(d.expires))throw Error('請重新進入相簿。')
+  if(t===entryBusy5&&permitted())entry5=d
+  return d
+ }).finally(()=>{signal?.removeEventListener('abort',abort);if(entryBusy5===t)entryBusy5=null})
+ return t.promise
+}
+const detailQueries=new Map()
+function cachedQuery5(k){
+ const hit=detailQueries.get(k)
+ if(hit&&hit.until>Date.now()&&permitted()&&(hit.key===key||(entry5?.session===hit.key&&entry5.expires>Date.now()+10000))){
+  key=hit.key;return hit.value
+ }
+ detailQueries.delete(k)
+}
+function keepQuery5(k,d){
+ if(!k||!permitted())return
+ detailQueries.set(k,{key,until:Math.min(d.expires-10000,Date.now()+80000),value:d})
+ while(detailQueries.size>4)detailQueries.delete(detailQueries.keys().next().value)
+}
 async function api(op,payload,signal,timeout=45000){
  if(guest&&op==='match4'&&!payload.confirmed?.length){
-  key=''
-  const info=await post('enter',{},signal,30000)
+  const info=await session5(signal)
   if(signal.aborted||!permitted())throw canceled()
-  if(typeof info.session!=='string'||!info.session.startsWith('g4.')||!Number.isFinite(info.expires))throw Error('暫時無法進入活動，請稍後再試。')
   key=info.session
+  return post(op,payload,signal,timeout)
  }
  return post(op,payload,signal,timeout)
 }
@@ -1136,7 +1298,7 @@ $('consent').onchange=()=>{
 $('reset').onclick=()=>{purge();message('已清除這次選取的照片與比對資料。')}
 $('clearSession').onclick=()=>{purge();window.scrollTo(0,0)}
 $('back').onclick=()=>{
- const prev=!!seed;halt();message('');renderRefs();if(prev){seed=null;$('consent').checked=false;browsePage(lastPage);return}$('start').scrollIntoView({block:'start'})
+ const prev=!!seed;halt();message('');renderRefs();if(prev){seed=null;$('consent').checked=false;browsePage(lastPage,false,true);return}$('start').scrollIntoView({block:'start'})
 }
 function loadModel(){
  if(!engine)engine=(async()=>{
@@ -1156,8 +1318,12 @@ function task(text,i,n){
 }
 async function query(refs,steps,signal){
  const confirmed=steps.map(({ticket,face})=>({ticket,face}))
- const data=await api('match4',seed?{seed,confirmed}:{refs,confirmed},signal,65000)
+ const queryKey=seed?JSON.stringify([gridVersion,seed.ticket,seed.face,confirmed]):null
+ const cached=queryKey&&cachedQuery5(queryKey)
+ const data=cached||await api('match4',seed?{seed,confirmed}:{refs,confirmed},signal,65000)
+ if(signal.aborted||!permitted())throw canceled()
  if(!Array.isArray(data.hits)||!Number.isFinite(data.expires)||!data.hits.every(h=>typeof h.id==='string'&&h.id&&typeof h.ticket==='string'&&h.ticket&&['high','possible'].includes(h.tier)&&Array.isArray(h.faces)))throw Error('相簿正在更新，請稍後重新開啟。')
+ if(queryKey&&!cached)keepQuery5(queryKey,data)
  return data
 }
 $('go').onclick=async()=>{
@@ -1273,7 +1439,10 @@ async function fetchThumb(s,p){
   if(!d.data||!/^image\/(jpeg|jpg|png|webp|gif)$/i.test(d.type))throw Error('預覽失敗')
   const raw=atob(d.data),a=new Uint8Array(raw.length)
   for(let i=0;i<a.length;i++)a[i]=raw.charCodeAt(i)
-  p.src=URL.createObjectURL(new Blob([a],{type:d.type}))
+  const src=URL.createObjectURL(new Blob([a],{type:d.type}))
+  const mid=await mid5(src,s.controller.signal)
+  if(mid!==src||lookup!==s)URL.revokeObjectURL(src)
+  if(lookup===s)p.src=mid
  }catch(e){
   if(lookup!==s)return
   p.failed=true
@@ -1404,7 +1573,7 @@ function showImage(){
 }
 function show(i){
  if(refining||!lookup||i<0||i>=view.length)return
- pos=i;current=lookup.map.get(view[pos]);origin=null
+ resultMotion.reset();pos=i;current=lookup.map.get(view[pos]);origin=null
  facePanel(false);queueThumb(current,true);showImage()
  // Bring the next already queued preview forward without requesting an extra image.
  const adjacent=lookup.map.get(view[pos+1])
@@ -1426,6 +1595,7 @@ function stopRefine(){
  if(current&&lookup)syncLight()
 }
 function afterClose(){
+ resultMotion.reset()
  stopRefine()
  document.body.style.overflow='';origin=null;current=null;view=[];facePanel(false)
  const img=$('showPhoto');img.onload=img.onerror=null;img.removeAttribute('src');img.alt=''
@@ -1441,15 +1611,6 @@ $('dismiss').onclick=closeLight
 $('prev').onclick=()=>show(pos-1);$('next').onclick=()=>show(pos+1)
 $('lightToggle').onclick=()=>toggle(current.id)
 light.onkeydown=e=>{if(e.key==='ArrowRight')show(pos+1);if(e.key==='ArrowLeft')show(pos-1)}
-$('showPhoto').addEventListener('touchstart',e=>{origin=e.touches.length===1?e.touches[0]:null},{passive:true})
-$('showPhoto').addEventListener('touchend',e=>{
- if(origin&&e.changedTouches.length){
-  const end=e.changedTouches[0],dx=end.clientX-origin.clientX,dy=end.clientY-origin.clientY
-  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)show(pos+Math.sign(-dx))
- }
- origin=null
-},{passive:true})
-$('showPhoto').ontouchcancel=()=>{origin=null}
 async function rerank(steps,cause){
  if(!lookup||refining||!permitted()||steps.length>2)return
  const job=refining=new AbortController(),s=lookup
@@ -1568,7 +1729,7 @@ function remember44(page,data){
  while(pageMemory.size>(data.compact?18:3))pageMemory.delete(pageMemory.keys().next().value)
 }
 async function fetchPages44(page,task,background=false){
- const start=Date.now(),count=saveData44()?1:6
+ const start=Date.now(),count=saveData44()||navigator.connection?.effectiveType==='3g'?1:6
  const d=await post('albumPage',{page,count,compact:true,background},task.signal,background?20000:60000)
  if(task.signal.aborted||d.skip)return
  if(!Number.isInteger(d.total)||!Array.isArray(d.items)||d.items.length>9)throw Error('暫時無法瀏覽，請稍後再試。')
@@ -1589,7 +1750,7 @@ async function fetchPages44(page,task,background=false){
  return current
 }
 function prefetch44(page,pages,data){
- if(warmTask||!data.compact||saveData44()||document.hidden)return
+ if(warmTask||!data.compact||saveData44()||document.hidden||navigator.connection?.effectiveType==='3g')return
  let n=page+1
  while(n<pages&&n<=page+4&&cachedPage44(n))n++
  if(n>=pages||n>page+4)return
@@ -1613,12 +1774,12 @@ function rememberPhoto45(ix,photo,rev,deadline){
  recent45.set(ix,{photo,rev,deadline})
  let bytes=0
  for(const [key,x] of [...recent45].reverse()){
-  if(x.deadline<=Date.now()||x.rev!==rev||bytes+x.photo.src.length>5500000){
+  if(x.deadline<=Date.now()||x.rev!==rev||bytes+x.photo.src.length>5200000){
    recent45.delete(key);continue
   }
   bytes+=x.photo.src.length
  }
- while(recent45.size>8)recent45.delete(recent45.keys().next().value)
+ while(recent45.size>14)recent45.delete(recent45.keys().next().value)
 }
 function remembered45(ix,rev){
  const x=recent45.get(ix)
@@ -1633,48 +1794,36 @@ async function getDetail45(ix,rev,deadline,ctrl,background=false){
  if(!photo?.data||!/^image\/(jpeg|jpg|png|webp)$/i.test(photo.type)||!Array.isArray(photo.faces))throw Error('照片載入失敗，請回相簿重試。')
  photo.src='data:'+photo.type+';base64,'+photo.data;delete photo.data
  if(background)extraBytes45+=photo.src.length
+ photo.src=await mid5(photo.src,ctrl.signal)
+ if(ctrl.signal.aborted||rev!==gridVersion)throw canceled()
  rememberPhoto45(ix,photo,rev,deadline)
  return photo
 }
 function canWarm45(){
  return !document.hidden&&!saveData44()&&navigator.connection?.effectiveType!=='3g'&&
-  navigator.onLine!==false&&!searchJob&&!warmTask&&extra45<6&&extraBytes45<3000000
+  navigator.onLine!==false&&!searchJob&&!warmTask&&extra45<14&&extraBytes45<5000000
 }
 // Only consider one neighbor after the visitor stops on a photo. No full-page downloads.
-function nextPhoto45(photo,ix,rev){
- clearAhead45()
- if(!canWarm45())return
- wait45=setTimeout(()=>{
-  if(activePhoto!==photo||!canWarm45()||gridVersion!==rev||remembered45(ix+1,rev))return
-  const data=cachedPage44(Math.floor(ix/9))
-  if(!data||data.rev!==rev||!data.items[ix%9]?.mini||data.deadline-Date.now()<8000)return
-  const ctrl=new AbortController()
-  extra45++
-  const flight=ahead45={ctrl,ix:ix+1,rev}
-  flight.done=getDetail45(ix+1,rev,data.deadline,ctrl,true).catch(()=>null).finally(()=>{
-   if(ahead45===flight)ahead45=null
-  })
- },400)
-}
 async function openDetail44(item,ix,rev,deadline){
+ photoState5(ix)
  if(!item.mini)return pickPicture(item,ix)
  const ahead=ahead45?.ix===ix&&ahead45.rev===rev?ahead45:null
  if(ahead)ahead45=null
  clearAhead45()
- const showLarge=photo=>{pickPicture(photo,ix);nextPhoto45(photo,ix,rev)}
+ const showLarge=photo=>{pickPicture(photo,ix);near5(photo,ix,rev)}
  const seen=remembered45(ix,rev)
  if(seen)return showLarge(seen)
  clearStage();switchPane('which');activePhoto=item
- $('pictureNo').textContent='第 '+ix+' 張'
+ photoState5(ix)
  $('ackbox').hidden=true;allowFind()
  $('scene').src=item.src
  $('pointHint').textContent='正在載入清晰照片…'
  const task=detailTask=ahead?.ctrl||new AbortController()
  try{
   let photo=ahead?await ahead.done:null
-  if(task!==detailTask||activePhoto!==item)return
+  if(task!==detailTask||activePhoto!==item||gridVersion!==rev)return
   if(!photo)photo=await getDetail45(ix,rev,deadline,task)
-  if(task!==detailTask||activePhoto!==item)return
+  if(task!==detailTask||activePhoto!==item||gridVersion!==rev)return
   detailTask=null
   showLarge(photo)
  }catch(e){
@@ -1685,7 +1834,7 @@ async function openDetail44(item,ix,rev,deadline){
 }
 function switchPane(id){
  for(const k of ['launch','self','browse','which'])$(k).hidden=id!==k
- $('start').scrollIntoView({block:'start'})
+ if(id!=='launch')window.scrollTo(0,0)
 }
 function clearStage(){
  clearTimeout(wait45);wait45=null
@@ -1695,13 +1844,14 @@ function clearStage(){
  choice=null;activePhoto=null;$('ack').checked=false;$('faceError').textContent=''
 }
 function releaseBrowser(){
+ clearV5()
  warmTask?.abort();warmTask=null;resetDetails45();gridVersion=''
  pageTask?.abort();pageTask=null;pageMemory.clear();lastPage=0;seed=null
  $('bgrid').replaceChildren();$('jump').replaceChildren();clearStage()
  for(const k of ['self','browse','which'])$(k).hidden=true
  $('launch').hidden=false
 }
-function home(){purge();switchPane('launch')}
+function home(){purge();switchPane('launch');window.scrollTo(0,0)}
 $('takeNow').onclick=()=>{switchPane('self');$('snap').click()}
 $('fromPhone').onclick=()=>{switchPane('self');$('files').click()}
 $('selfBack').onclick=$('exitBrowse').onclick=home
@@ -1713,10 +1863,11 @@ $('jump').onchange=()=>browsePage(+$('jump').value)
 $('bretry').onclick=()=>browsePage(lastPage,true)
 $('different').onclick=$('toGrid').onclick=()=>{
  searchJob?.abort();searchJob=null;seed=null;$('consent').checked=false
- $('ack').disabled=false;clearStage();browsePage(lastPage)
+ $('ack').disabled=false;moveEpoch++;clearStage();browsePage(lastPage,false,true)
 }
-function notice(t){$('bstatus').hidden=!t;$('bstatus').textContent=t}
-async function browsePage(page,force=false){
+function notice(t){$('bstatus').classList.toggle('loading',t.startsWith('正在'));$('bstatus').hidden=!t;$('bstatus').textContent=t}
+async function browsePage(page,force=false,restoring=false){
+ clearTimeout(homeTimer5)
  if(!Number.isInteger(page)||page<0)return
  if(ahead45&&Math.floor((ahead45.ix-1)/9)!==page)clearAhead45()
  pageTask?.abort()
@@ -1726,6 +1877,11 @@ async function browsePage(page,force=false){
  $('albumInfo').textContent='';notice('正在載入第 '+(page+1)+' 頁縮圖…')
  try{
   let data=force?null:cachedPage44(page)
+  if(!data&&!force&&page===0&&firstWarm5){
+   await firstWarm5.ready
+   if(task!==pageTask)return
+   data=cachedPage44(page)
+  }
   if(!data&&warmTask){
    if(!force&&page>=warmTask.first&&page<warmTask.first+6){
     await warmTask.done
@@ -1736,7 +1892,7 @@ async function browsePage(page,force=false){
   if(!data)data=await fetchPages44(page,task)
   if(task!==pageTask||!data)return
   remember44(page,data)
-  const pages=Math.ceil(data.total/9)
+  const pages=Math.ceil(data.total/9);totalPictures=data.total
   $('albumInfo').textContent='共 '+data.total+' 張'
   $('jump').replaceChildren()
   for(let i=0;i<pages;i++){
@@ -1753,17 +1909,20 @@ async function browsePage(page,force=false){
     item.src=item.src||'data:'+item.type+';base64,'+item.data;delete item.data
     const im=el('img');im.alt='活動照 '+ix;im.onerror=fail;im.src=item.src
     b.append(im);if(!item.selectable&&!item.faces?.length)b.append(el('span','','僅供瀏覽'))
-    b.onclick=()=>openDetail44(item,ix,data.rev,data.deadline)
+    b.onclick=()=>{capture5(ix);return openDetail44(item,ix,data.rev,data.deadline)}
    }
    $('bgrid').append(b)
   }
+  if(restoring)restore5()
   prefetch44(page,pages,data)
+  if(!restoring)warmLead5(page,data)
  }catch(e){
   if(task!==pageTask)return
   notice(e.message);$('bretry').hidden=false
  }finally{if(task===pageTask)pageTask=null}
 }
 function allowFind(){
+ if(pictureIndex){$('prevPhoto').disabled=pictureIndex<=1||!!searchJob;$('nextPhoto').disabled=pictureIndex>=totalPictures||!!searchJob}
  $('findPerson').disabled=choice===null||!$('ack').checked||!!searchJob
  $('findLabel').textContent=searchJob?'正在尋照…':choice===null?'請先點選自己的臉':'開始尋照'
 }
@@ -1776,7 +1935,7 @@ function chooseHead(index){
 $('ack').onchange=allowFind
 function pickPicture(p,ix){
  clearStage();switchPane('which');activePhoto=p
- $('pictureNo').textContent='第 '+ix+' 張'
+ photoState5(ix)
  $('ackbox').hidden=!p.faces.length
  $('pointHint').textContent=p.faces.length?'點照片中的臉，或從下方頭像選擇自己。':'這張照片沒有可選的人臉，請換一張。'
  $('scene').onerror=()=>{$('faceError').textContent='照片載入失敗，請回相簿重試。'}
@@ -1802,8 +1961,9 @@ function pickPicture(p,ix){
    }
   }
   if(p.faces.length===1)chooseHead(p.faces[0].index)
+  matMotion.render()
  }
- $('scene').src=p.src;allowFind()
+ $('scene').src=p.src;allowFind();$('heads').scrollLeft=0
 }
 $('findPerson').onclick=async()=>{
  if(searchJob||!activePhoto||choice===null||!$('ack').checked)return
@@ -1826,6 +1986,158 @@ $('findPerson').onclick=async()=>{
  }
 }
 
-renderRefs();openEvent()
+// The image and face buttons share one transformed plane. Keep browser zoom outside the photo.
+function installPhotoGestures(surface,layer,turn,control){
+ let x=0,y=0,z=1,start=null,mode='',suppress=0,lastTap=null,pts=new Map()
+ const clamp=(v,max)=>Math.min(max,Math.max(-max,v))
+ const center=()=>{const b=surface.getBoundingClientRect();return {x:b.left+b.width/2,y:b.top+b.height/2}}
+ const pt=e=>({x:e.clientX,y:e.clientY})
+ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+ const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2})
+ function render(){
+  let w=layer.offsetWidth,h=layer.offsetHeight
+  if(layer.tagName==='IMG'&&layer.naturalWidth){
+   const f=Math.min(w/layer.naturalWidth,h/layer.naturalHeight)
+   w=layer.naturalWidth*f;h=layer.naturalHeight*f
+  }
+  x=clamp(x,Math.max(0,(w*z-surface.clientWidth)/2));y=clamp(y,Math.max(0,(h*z-surface.clientHeight)/2))
+  layer.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+z+')'
+  if(control){
+   control.querySelector('span').textContent=z>1.02?'還原':'放大'
+   control.setAttribute('aria-label',z>1.02?'還原比例':'放大照片')
+  }
+ }
+ function reset(){z=1;x=y=0;lastTap=null;pts.clear();mode='';start=null;render()}
+ function magnify(p){
+  if(z>1.02){reset();return}
+  const c=center();z=2.2;x=(c.x-p.x)*(z-1);y=(c.y-p.y)*(z-1);render()
+ }
+ if(control)control.onclick=()=>magnify(center())
+ surface.addEventListener('click',e=>{if(performance.now()<suppress&&e.detail){e.preventDefault();e.stopImmediatePropagation()}},true)
+ surface.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.target.closest('.stepZoom,#largeHint'))return
+  pts.set(e.pointerId,pt(e))
+  if(pts.size===1){start={...pt(e),x0:x,y0:y};mode=z>1.02?'pan':'tap'}
+  else if(pts.size===2){
+   const [a,b]=[...pts.values()]
+   mode='pinch';start={d:Math.max(1,dist(a,b)),z,x,y,m:mid(a,b)};lastTap=null
+  }
+ })
+ surface.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)||!start)return
+  pts.set(e.pointerId,pt(e))
+  if(pts.size===2&&mode==='pinch'){
+   const [a,b]=[...pts.values()],m=mid(a,b),c=center()
+   z=Math.min(4,Math.max(1,start.z*dist(a,b)/start.d))
+   x=m.x-c.x-(start.m.x-c.x-start.x)*z/start.z
+   y=m.y-c.y-(start.m.y-c.y-start.y)*z/start.z;render()
+  }else if(pts.size===1){
+   const dx=e.clientX-start.x,dy=e.clientY-start.y
+   if(Math.hypot(dx,dy)>8){
+    try{surface.setPointerCapture(e.pointerId)}catch{}
+    if(mode==='pan'){x=start.x0+dx;y=start.y0+dy;render()}
+    else if(mode==='tap')mode='swipe'
+   }
+  }
+ })
+ function finish(e){
+  if(!pts.has(e.pointerId)||!start)return
+  pts.delete(e.pointerId)
+  if(e.type==='pointercancel'||mode==='pinch'||mode==='end'){
+   mode='end';suppress=performance.now()+320;lastTap=null
+   if(!pts.size&&z<1.03)reset()
+   return
+  }
+  if(pts.size)return
+  const dx=e.clientX-start.x,dy=e.clientY-start.y
+  if(Math.hypot(dx,dy)>10){
+   suppress=performance.now()+300;lastTap=null
+   if(z===1&&Math.abs(dx)>=40&&Math.abs(dx)>Math.abs(dy)*1.25)turn(dx<0?1:-1)
+  }else if(!e.target.closest('button')){
+   const p=pt(e),t=performance.now()
+   if(lastTap&&t-lastTap.t<310&&dist(p,lastTap)<25){magnify(p);lastTap=null}
+   else lastTap={...p,t}
+  }
+  mode='';start=null
+ }
+ for(const type of ['pointerup','pointercancel'])surface.addEventListener(type,finish)
+ surface.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&pts.has(e.pointerId)&&!e.buttons){pts.clear();start=null}})
+ window.addEventListener('resize',()=>{if(surface.offsetWidth)render()})
+ return {reset,render}
+}
+let pictureIndex=0,totalPictures=0,lastDirection=1,moveEpoch=0,restoreAnchor=null
+const matMotion=installPhotoGestures($('mat'),$('stage'),step5,$('zoomTop'))
+const resultMotion=installPhotoGestures(document.querySelector('.photoSpace'),$('showPhoto'),d=>show(pos+d),$('zoomResult'))
+function photoState5(ix){
+ matMotion.reset()
+ pictureIndex=ix
+ $('pictureNo').textContent=ix+' / '+totalPictures
+ $('prevPhoto').disabled=ix<=1||!!searchJob
+ $('nextPhoto').disabled=ix>=totalPictures||!!searchJob
+}
+function capture5(ix){
+ const b=$('bgrid').children[(ix-1)%9]
+ restoreAnchor={ix,y:window.scrollY,offset:b?.getBoundingClientRect().top||0}
+ lastDirection=1
+}
+function restore5(){
+ const a=restoreAnchor
+ if(!a||!pictureIndex)return
+ requestAnimationFrame(()=>{
+  if($('browse').hidden)return
+  const tile=$('bgrid').children[(pictureIndex-1)%9]
+  if(!tile)return
+  if(pictureIndex===a.ix)window.scrollTo(0,a.y)
+  else tile.scrollIntoView({block:'nearest'})
+  tile.focus({preventScroll:true})
+ })
+}
+async function step5(delta){
+ if(searchJob||$('which').hidden||!$('results').hidden)return
+ const ix=pictureIndex+delta
+ if(ix<1||ix>totalPictures)return
+ const token=++moveEpoch,pg=Math.floor((ix-1)/9)
+ lastDirection=delta
+ let data=cachedPage44(pg)
+ if(!data){
+  const prev=pictureIndex,rev=gridVersion
+  $('prevPhoto').disabled=$('nextPhoto').disabled=true
+  $('pointHint').textContent='正在準備下一張照片…'
+  choice=null;$('ack').checked=false;allowFind()
+  $('ackbox').hidden=true
+  const t=new AbortController()
+  pageTask?.abort();pageTask=t
+  try{
+   if(warmTask&&pg>=warmTask.first&&pg<warmTask.first+6)await warmTask.done
+   if(token!==moveEpoch||$('which').hidden||t.signal.aborted)return
+   data=cachedPage44(pg)||await fetchPages44(pg,t)
+   if(token!==moveEpoch||$('which').hidden||t.signal.aborted||pictureIndex!==prev)return
+   if(!data||data.rev!==rev){clearStage();$('faceError').textContent='相簿已更新，請回相簿再選一次。';return}
+  }catch(e){if(token===moveEpoch){$('faceError').textContent=e.message;photoState5(prev)}return}
+  finally{if(pageTask===t)pageTask=null}
+ }
+ const item=data.items[(ix-1)%9]
+ if(!item){$('faceError').textContent='請回相簿重新整理。';return}
+ if(!item.src&&item.data){item.src='data:'+item.type+';base64,'+item.data;delete item.data}
+ lastPage=pg
+ openDetail44(item,ix,data.rev,data.deadline)
+}
+$('prevPhoto').onclick=()=>step5(-1);$('nextPhoto').onclick=()=>step5(1)
+document.addEventListener('keydown',e=>{
+ if($('which').hidden||!$('results').hidden||e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step5(e.key==='ArrowRight'?1:-1)}
+ if(e.key==='Escape')$('toGrid').click()
+})
+
+let touchStart5=null
+$('bgrid').addEventListener('touchstart',e=>{touchStart5=e.touches.length===1?e.touches[0]:null},{passive:true})
+$('bgrid').addEventListener('touchcancel',()=>touchStart5=null)
+$('bgrid').addEventListener('touchend',e=>{
+ if(!touchStart5||!e.changedTouches.length||$('browse').hidden)return
+ const t=e.changedTouches[0],dx=t.clientX-touchStart5.clientX,dy=t.clientY-touchStart5.clientY;touchStart5=null
+ if(!e.touches.length&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){const b=dx<0?$('newer'):$('older');if(!b.disabled&&!$('pager').hidden)b.click()}
+},{passive:true})
+$('consent').addEventListener('change',()=>{if(guest&&permitted())session5().catch(()=>{})})
+renderRefs();openEvent().then(prepGrid5)
 })()
 </script></body></html>
