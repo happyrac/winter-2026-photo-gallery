@@ -236,6 +236,53 @@ summary{cursor:pointer;padding:10px 0}
 #checkHelp,#checkZip{border:1px solid #b7d2c4;background:#e9f2e9;color:#204a40;padding:13px 14px;border-radius:15px;margin:0 0 13px;font-size:.95rem}
 #checkHelp b,#checkZip b{display:block;margin-bottom:4px}
 #exporter #testOutput:not(:empty){margin:10px 0 0;color:#164d42;font-weight:bold}
+
+#launch,#browse,#which,#self{padding:0 1px;scroll-margin-top:14px}
+#start h2{font-size:1.34rem;line-height:1.4}
+#start .waytitle{margin:2px 0 15px}
+#albumOpen{display:flex;position:relative;align-items:center;gap:16px;width:100%;padding:20px 14px;text-align:left;border-radius:18px;background:#115d50;color:#fffdf2;box-shadow:0 5px 12px #1545351a}
+#albumOpen b{display:block;font-size:1.22rem;letter-spacing:.02em}
+#albumOpen small{display:block;font-size:.92rem;margin-top:4px;color:#f6fffc}
+#albumOpen em{position:absolute;top:17px;right:15px;background:#ffdf94;color:#693815;font-size:.84rem;line-height:1.8;font-weight:750;padding-inline:9px;border-radius:30px;font-style:normal}
+#albumOpen .albumStack{display:grid;place-items:center;border-radius:14px;width:50px;height:56px;background:#fff7df1c;color:#ffe0a0;flex-shrink:0}
+.albumStack .ico{width:32px;height:32px}
+.orLine{display:flex;align-items:center;gap:12px;justify-content:center;font-size:.92rem;color:var(--tip);margin:23px 0 15px}
+.orLine:before,.orLine:after{content:"";height:1px;background:#dddbcb;flex:1}
+#launch .pair button{border:1px solid #a1bfb0;background:#fffef9;min-height:54px;color:var(--pine);gap:6px;font-weight:700}
+#launch .pair,#self .pair{display:grid;grid-template-columns:1fr 1.15fr}
+.wayhint{margin:8px 0 16px;line-height:1.55;color:var(--tip);font-size:1rem}
+#launch .wayhint{font-size:.91rem;text-align:center;margin-top:12px}
+.guard{display:flex;align-items:center;justify-content:center;gap:6px;color:#49665a;font-size:.89rem;margin:24px 0 0}
+.browTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;min-height:42px}
+.browTop span{font-size:.93rem;color:#8e481e;font-weight:650}
+#bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#bgrid button{position:relative;background:#e9e9e3;border-radius:11px;overflow:hidden;aspect-ratio:1/1}
+#bgrid button img{height:100%;width:100%;object-fit:cover;display:block}
+#bgrid button span{position:absolute;bottom:4px;left:4px;max-width:96%;background:#132721cc;border-radius:6px;padding:3px 6px;color:white;font-size:.78rem}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}
+.pager select{font:inherit;border-radius:11px;appearance:none;text-align:center;text-align-last:center;color:var(--pine);background:#fffef8;border:1px solid #c9d3c8;min-height:45px;min-width:0;flex:1}
+#pager button{min-width:24%;flex:0 0 auto;padding-inline:14px}
+#pager button:disabled{opacity:.45}
+#stage{position:relative;border-radius:15px;overflow:hidden;margin:auto;width:max-content;max-width:100%;background:#ebeee3}
+#scene{display:block;width:auto;max-width:100%;max-height:43vh;height:auto;object-fit:contain}
+#hotspots{position:absolute;inset:0}
+#hotspots button{position:absolute;border:2px solid #fff;background:#ffffff03;border-radius:24%;box-shadow:0 0 0 1px #192c2877}
+#hotspots button[aria-pressed=true]{border:3px solid #ffd363;box-shadow:0 0 0 1px #814d09,0 0 0 600px #02251d60;z-index:2}
+#heads{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:16px 0 4px}
+#heads button{position:relative;overflow:hidden;border-radius:50%;width:58px;height:58px;background:#fffcf5;border:2px solid #fff;box-shadow:0 0 0 1px #a8b5a6}
+#heads img{position:absolute;max-width:none;object-fit:fill}
+#heads button[aria-pressed=true]{box-shadow:0 0 0 3px #157155}
+#heads button[aria-pressed=true]:after{content:"✓";position:absolute;bottom:0;right:1px;font-size:17px;color:white;background:#137159;width:25px;border-radius:14px}
+#which .agreement{font-size:.97rem;margin:14px 0;line-height:1.45;display:flex}
+#which .agreement input{accent-color:var(--pine);min-width:21px;min-height:21px}
+#faceError,#bstatus{color:#8d3f1a;font-size:1rem;line-height:1.5;margin:15px 0}
+#faceError:empty{display:none}
+#findPerson:disabled{opacity:.55}
+#selfBack{margin-bottom:12px}
+#start .plain{display:block;margin:12px auto 0;color:var(--pine);text-decoration:underline;min-height:42px}
+.demoLabel{text-align:center;border-radius:10px;color:#824219;background:#ffedcb;font-size:.92rem;padding:7px;margin-bottom:12px}
+@media(max-width:376px){#albumOpen{gap:9px;padding:16px 10px}#albumOpen .albumStack{width:34px}#albumOpen em{right:10px;top:15px}#launch .pair button,#self .pair button{font-size:.93rem;padding:6px}#albumOpen small{font-size:.85rem}}
+@media(max-width:339px){#albumOpen .albumStack{display:none}.pair .ico{display:none}}
 #lineHint{margin-block:0 18px;padding:14px 15px 10px;border:1px solid #e7cea2;border-radius:17px;background:#fff4dc;color:#663b20;line-height:1.5;overflow-wrap:anywhere}
 #lineHint [hidden],#lineHint[hidden],#lineHint #copied:empty{display:none!important}
 #lineHint #lineTitle{font-size:1.02rem;letter-spacing:.01em}
@@ -278,6 +325,39 @@ summary{cursor:pointer;padding:10px 0}
    <li id="lineLast">打開瀏覽器，在網址列貼上連結並前往，再開始尋照。</li>
   </ol>
  </div>
+<div id="launch">
+ <div class="waytitle"><h2>想怎麼找照片？</h2></div>
+ <button type="button" id="albumOpen"><span class="albumStack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg></span><span><b>瀏覽活動相簿</b><small>點選合照中的自己，找更多照片</small></span><em>免自拍</em></button>
+ <div class="orLine">或用自己的照片尋照</div>
+ <div class="pair"><button id="takeNow" class="minor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h4l1.6-3h6.8l1.6 3h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a1 1 0 0 1 1-1M16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/></svg> 立即自拍</button><button id="fromPhone" class="minor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg> 從手機選照片</button></div>
+ <div class="wayhint">一張清晰正面照就能開始，最多可選 3 張。</div>
+ <p class="guard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></svg> <span>請只搜尋自己，並尊重其他人的隱私。</span></p>
+</div>
+<div id="browse" hidden>
+ <div class="browTop"><button class="back" id="exitBrowse"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 回首頁</button><span id="albumInfo"></span></div>
+ <h2>瀏覽活動相簿</h2>
+ <p class="wayhint">先選一張有你的照片，再點選自己的臉。</p>
+ <p role="status" id="bstatus" hidden></p>
+ <div id="bgrid"></div>
+ <button class="plain" id="bretry" hidden>重新載入這一頁</button>
+ <nav class="pager" aria-label="相簿分頁" hidden id="pager"><button class="minor" id="older">上一頁</button><select id="jump" aria-label="跳至指定頁"></select><button class="minor" id="newer">下一頁</button></nav>
+ <button class="plain" id="switchSelf">找不到自己？改用自拍或手機照片</button>
+</div>
+<div id="which" hidden>
+ <div class="browTop"><button class="back" id="toGrid"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 回相簿</button><span id="pictureNo"></span></div>
+ <h2>哪一位是你？</h2>
+ <p class="wayhint" id="pointHint">點照片中的臉，或從下方頭像選擇自己。</p>
+ <div id="stage"><img id="scene" alt="已選的活動照片"><div id="hotspots"></div></div>
+ <div id="heads" aria-label="照片中的人"></div>
+ <div id="ackbox">
+ <label class="agreement"><input type="checkbox" id="ack"><span>我確認選的是本人，並同意用這張臉尋照</span></label>
+ <button id="findPerson" class="cta" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0M15 15l6 6"/></svg> <span id="findLabel">開始尋照</span></button>
+ </div>
+ <p id="faceError" role="status"></p>
+ <button class="plain" id="different">換一張活動照</button>
+</div>
+<div id="self" hidden>
+<button class="back" id="selfBack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 回首頁</button>
  <div id="checkHelp" hidden><b id="testDevice">下載測試</b>請先尋照，勾選 2 張照片後點「一鍵打包下載」。在儲存視窗選回剛下載的 ZIP，核對是否完整。</div>
  <div class="headline"><h2 id="headline">加入 1 至 3 張個人照</h2><span id="amount">0 / 3</span></div>
  <p class="tip" id="guide">一張正面照就能開始，也可以加上不同角度或笑容的清晰單人照。</p>
@@ -285,7 +365,7 @@ summary{cursor:pointer;padding:10px 0}
  <div id="personal">
   <div class="pair">
    <button class="minor" id="camera"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h4l1.6-3h6.8l1.6 3h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a1 1 0 0 1 1-1M16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/></svg> 立即自拍</button>
-   <button class="minor" id="pick"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg> 從相簿選照片</button>
+   <button class="minor" id="pick"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg> 從手機選照片</button>
   </div>
   <input id="snap" type="file" accept="image/*" capture="user" hidden>
   <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
@@ -298,7 +378,7 @@ summary{cursor:pointer;padding:10px 0}
  <button id="go" class="cta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0M15 15l6 6"/></svg> <span id="goText">開始尋照</span></button>
  <button class="plain" id="stop" hidden>取消處理</button>
  <div class="foot"><span>首次載入約 18 MB 辨識模型</span><button id="reset" hidden>清除照片</button></div>
-</section>
+</div></section>
 <section id="results" hidden aria-label="尋照結果">
  <div class="topline"><button class="back" id="back"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> 調整尋照照片</button><span id="modeLabel"></span></div>
  <div class="topline heading">
@@ -935,7 +1015,7 @@ async function api(op,payload,signal,timeout=45000){
  return post(op,payload,signal,timeout)
 }
 async function post(op,payload,signal,timeout){
- if(signal.aborted||!permitted())throw canceled()
+ if(signal.aborted||(op!=='albumPage'&&!permitted()))throw canceled()
  const ctrl=new AbortController(),stop=()=>ctrl.abort()
  signal.addEventListener('abort',stop,{once:true})
  const timer=setTimeout(stop,timeout)
@@ -948,7 +1028,7 @@ async function post(op,payload,signal,timeout){
   if(signal.aborted)throw canceled()
   throw Error(ctrl.signal.aborted?'連線逾時，請稍後重試。':'無法連線到相簿，請檢查網路或改用 Chrome、Safari。')
  }finally{clearTimeout(timer);signal.removeEventListener('abort',stop)}
- if(signal.aborted||!permitted())throw canceled()
+ if(signal.aborted||(op!=='albumPage'&&!permitted()))throw canceled()
  if(!d||typeof d!=='object')throw Error('相簿暫時無法讀取，請稍後重試。')
  if(d.error)throw Error(String(d.error).slice(0,130))
  return d
@@ -995,6 +1075,7 @@ function halt(){
  mode='all';filtered=false;height()
 }
 function purge(){
+ releaseBrowser()
  halt()
  for(const p of refs)URL.revokeObjectURL(p.src)
  refs=[];$('consent').checked=false;$('review').replaceChildren()
@@ -1055,7 +1136,7 @@ $('consent').onchange=()=>{
 $('reset').onclick=()=>{purge();message('已清除這次選取的照片與比對資料。')}
 $('clearSession').onclick=()=>{purge();window.scrollTo(0,0)}
 $('back').onclick=()=>{
- halt();message('');renderRefs();$('start').scrollIntoView({block:'start'})
+ const prev=!!seed;halt();message('');renderRefs();if(prev){seed=null;$('consent').checked=false;browsePage(lastPage);return}$('start').scrollIntoView({block:'start'})
 }
 function loadModel(){
  if(!engine)engine=(async()=>{
@@ -1075,7 +1156,7 @@ function task(text,i,n){
 }
 async function query(refs,steps,signal){
  const confirmed=steps.map(({ticket,face})=>({ticket,face}))
- const data=await api('match4',{refs,confirmed},signal,65000)
+ const data=await api('match4',seed?{seed,confirmed}:{refs,confirmed},signal,65000)
  if(!Array.isArray(data.hits)||!Number.isFinite(data.expires)||!data.hits.every(h=>typeof h.id==='string'&&h.id&&typeof h.ticket==='string'&&h.ticket&&['high','possible'].includes(h.tier)&&Array.isArray(h.faces)))throw Error('相簿正在更新，請稍後重新開啟。')
  return data
 }
@@ -1129,7 +1210,7 @@ function showMatches(data,steps,cause){
  const note=cause==='undo'?'已回到上次結果。':fresh.size?'多找到 '+fresh.size+' 張，已標示「新增」。':'已補充比對，這次沒有新增照片。'
  $('moreText').textContent=note+(lost?'已移除 '+lost+' 張不再相符的勾選。':'')
  $('start').hidden=true;$('results').hidden=false;dock.hidden=!rows.length
- $('modeLabel').textContent=base.length+' 張參考照'+(extras.length?'・補充 '+extras.length+' 張':'')
+ $('back').lastChild.textContent=seed?' 回活動相簿':' 調整尋照照片';$('modeLabel').textContent=(seed?'相簿選人':base.length+' 張參考照')+(extras.length?'・補充 '+extras.length+' 張':'')
  $('how').textContent=rows.length?'點照片放大，選「這是我」找更多。點右上角勾選。':'試試增加一張不同角度的個人照。'
  if('IntersectionObserver' in window){
   s.observer=new IntersectionObserver(entries=>{
@@ -1466,6 +1547,144 @@ if('ResizeObserver' in window)new ResizeObserver(height).observe(dock)
   }
  }
 })()
+
+const pageMemory=new Map()
+let lastPage=0,pageTask,seed=null,choice=null,activePhoto=null
+function switchPane(id){
+ for(const k of ['launch','self','browse','which'])$(k).hidden=id!==k
+ $('start').scrollIntoView({block:'start'})
+}
+function clearStage(){
+ $('scene').onload=$('scene').onerror=null;$('scene').removeAttribute('src')
+ $('hotspots').replaceChildren();$('heads').replaceChildren()
+ choice=null;activePhoto=null;$('ack').checked=false;$('faceError').textContent=''
+}
+function releaseBrowser(){
+ pageTask?.abort();pageTask=null;pageMemory.clear();lastPage=0;seed=null
+ $('bgrid').replaceChildren();$('jump').replaceChildren();clearStage()
+ for(const k of ['self','browse','which'])$(k).hidden=true
+ $('launch').hidden=false
+}
+function home(){purge();switchPane('launch')}
+$('takeNow').onclick=()=>{switchPane('self');$('snap').click()}
+$('fromPhone').onclick=()=>{switchPane('self');$('files').click()}
+$('selfBack').onclick=$('exitBrowse').onclick=home
+$('switchSelf').onclick=()=>{purge();switchPane('self')}
+$('albumOpen').onclick=()=>browsePage(0)
+$('older').onclick=()=>browsePage(lastPage-1)
+$('newer').onclick=()=>browsePage(lastPage+1)
+$('jump').onchange=()=>browsePage(+$('jump').value)
+$('bretry').onclick=()=>browsePage(lastPage,true)
+$('different').onclick=$('toGrid').onclick=()=>{
+ searchJob?.abort();searchJob=null;seed=null;$('consent').checked=false
+ clearStage();browsePage(lastPage)
+}
+function notice(t){$('bstatus').hidden=!t;$('bstatus').textContent=t}
+async function browsePage(page,force=false){
+ if(!Number.isInteger(page)||page<0)return
+ pageTask?.abort()
+ const task=pageTask=new AbortController()
+ switchPane('browse');lastPage=page
+ $('bgrid').replaceChildren();$('pager').hidden=$('bretry').hidden=true
+ $('albumInfo').textContent='';notice('正在載入第 '+(page+1)+' 頁縮圖…')
+ try{
+  let data=pageMemory.get(page)
+  if(force||!data||data.deadline<=Date.now()){
+   const start=Date.now()
+   data=await post('albumPage',{page},task.signal,60000)
+   if(task!==pageTask)return
+   if(!Array.isArray(data.items)||data.items.length>9||!Number.isInteger(data.total))throw Error('暫時無法瀏覽，請稍後再試。')
+   data.deadline=start+120000
+  }
+  pageMemory.delete(page);pageMemory.set(page,data)
+  if(pageMemory.size>3)pageMemory.delete(pageMemory.keys().next().value)
+  const pages=Math.ceil(data.total/9)
+  $('albumInfo').textContent='共 '+data.total+' 張'
+  $('jump').replaceChildren()
+  for(let i=0;i<pages;i++){
+   const o=el('option','','第 '+(i+1)+' / '+pages+' 頁');o.value=String(i);$('jump').append(o)
+  }
+  $('jump').value=String(page);$('pager').hidden=pages<=1
+  $('older').disabled=page===0;$('newer').disabled=page>=pages-1
+  notice(data.items.length?'':'目前沒有可瀏覽的照片。')
+  for(const [i,item] of data.items.entries()){
+   const ix=page*9+i+1,b=el('button')
+   const fail=()=>{b.textContent='重新載入';b.onclick=()=>browsePage(page,true);$('bretry').hidden=false}
+   if(!item.src&&(!item.data||!/^image\/(jpeg|jpg|png|webp)$/i.test(item.type)))fail()
+   else{
+    item.src=item.src||'data:'+item.type+';base64,'+item.data;delete item.data
+    const im=el('img');im.alt='活動照 '+ix;im.onerror=fail;im.src=item.src
+    b.append(im);if(!item.faces?.length)b.append(el('span','','僅供瀏覽'))
+    b.onclick=()=>pickPicture(item,ix)
+   }
+   $('bgrid').append(b)
+  }
+ }catch(e){
+  if(task!==pageTask)return
+  notice(e.message);$('bretry').hidden=false
+ }finally{if(task===pageTask)pageTask=null}
+}
+function allowFind(){
+ $('findPerson').disabled=choice===null||!$('ack').checked||!!searchJob
+ $('findLabel').textContent=searchJob?'正在尋照…':choice===null?'請先點選自己的臉':'開始尋照'
+}
+function chooseHead(index){
+ if(searchJob)return
+ choice=index;$('ack').checked=false
+ for(const id of ['heads','hotspots'])for(const b of $(id).children)pressed(b,+b.dataset.index===index)
+ allowFind()
+}
+$('ack').onchange=allowFind
+function pickPicture(p,ix){
+ clearStage();switchPane('which');activePhoto=p
+ $('pictureNo').textContent='第 '+ix+' 張'
+ $('ackbox').hidden=!p.faces.length
+ $('pointHint').textContent=p.faces.length?'點照片中的臉，或從下方頭像選擇自己。':'這張照片沒有可選的人臉，請換一張。'
+ $('scene').onerror=()=>{$('faceError').textContent='照片載入失敗，請回相簿重試。'}
+ $('scene').onload=()=>{
+  if(activePhoto!==p)return
+  const W=$('scene').naturalWidth,H=$('scene').naturalHeight
+  for(const [i,f] of [...p.faces].sort((a,b)=>(a.box?.[0]||0)-(b.box?.[0]||0)).entries()){
+   const [x,y,w,h]=f.box||[0,0,1,1]
+   const square=Math.min(W,H,Math.max(w*W,h*H)*1.56)
+   const X=Math.min(W-square,Math.max(0,(x+w*.5)*W-square*.5)),Y=Math.min(H-square,Math.max(0,(y+h*.48)*H-square*.5))
+   for(const id of ['heads','hotspots']){
+    const b=el('button')
+    b.dataset.index=f.index;b.setAttribute('aria-label',(id==='heads'?'選擇頭像 ':'照片中第 ')+(i+1)+' 位');pressed(b,false)
+    b.onclick=()=>chooseHead(f.index)
+    if(id==='hotspots'){
+     Object.assign(b.style,{left:x*100+'%',top:y*100+'%',width:w*100+'%',height:h*100+'%'})
+    }else{
+     const im=el('img');im.src=p.src;im.alt=''
+     Object.assign(im.style,{width:100*W/square+'%',height:100*H/square+'%',left:-100*X/square+'%',top:-100*Y/square+'%'})
+     b.append(im)
+    }
+    $(id).append(b)
+   }
+  }
+  if(p.faces.length===1)chooseHead(p.faces[0].index)
+ }
+ $('scene').src=p.src;allowFind()
+}
+$('findPerson').onclick=async()=>{
+ if(searchJob||!activePhoto||choice===null||!$('ack').checked)return
+ const job=searchJob=new AbortController()
+ $('consent').checked=true;$('ack').disabled=true
+ seed={ticket:activePhoto.ticket,face:choice}
+ $('faceError').textContent='';allowFind()
+ try{
+  const data=await query([],[],job.signal)
+  if(job!==searchJob||job.signal.aborted)return
+  base=[];clearStage();showMatches(data,[],'first')
+ }catch(e){
+  if(job!==searchJob)return
+  seed=null;$('consent').checked=false;$('faceError').textContent=e.message
+  pageMemory.delete(lastPage)
+ }finally{
+  if(searchJob===job)searchJob=null
+  $('ack').disabled=false;allowFind()
+ }
+}
 
 renderRefs();openEvent()
 })()
