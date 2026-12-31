@@ -1015,7 +1015,7 @@ async function api(op,payload,signal,timeout=45000){
  return post(op,payload,signal,timeout)
 }
 async function post(op,payload,signal,timeout){
- if(signal.aborted||(op!=='albumPage'&&!permitted()))throw canceled()
+ if(signal.aborted||(!['albumPage','albumDetail44'].includes(op)&&!permitted()))throw canceled()
  const ctrl=new AbortController(),stop=()=>ctrl.abort()
  signal.addEventListener('abort',stop,{once:true})
  const timer=setTimeout(stop,timeout)
@@ -1028,7 +1028,7 @@ async function post(op,payload,signal,timeout){
   if(signal.aborted)throw canceled()
   throw Error(ctrl.signal.aborted?'連線逾時，請稍後重試。':'無法連線到相簿，請檢查網路或改用 Chrome、Safari。')
  }finally{clearTimeout(timer);signal.removeEventListener('abort',stop)}
- if(signal.aborted||(op!=='albumPage'&&!permitted()))throw canceled()
+ if(signal.aborted||(!['albumPage','albumDetail44'].includes(op)&&!permitted()))throw canceled()
  if(!d||typeof d!=='object')throw Error('相簿暫時無法讀取，請稍後重試。')
  if(d.error)throw Error(String(d.error).slice(0,130))
  return d
@@ -1550,16 +1550,82 @@ if('ResizeObserver' in window)new ResizeObserver(height).observe(dock)
 
 const pageMemory=new Map()
 let lastPage=0,pageTask,seed=null,choice=null,activePhoto=null
+let warmTask=null,detailTask=null,lastDetail=null,gridVersion=''
+const saveData44=()=>navigator.connection?.saveData||/2g$/.test(navigator.connection?.effectiveType||'')
+function cachedPage44(i){
+ const d=pageMemory.get(i)
+ if(d&&d.deadline>Date.now())return d
+ pageMemory.delete(i)
+}
+function remember44(page,data){
+ pageMemory.delete(page);pageMemory.set(page,data)
+ while(pageMemory.size>(data.compact?18:3))pageMemory.delete(pageMemory.keys().next().value)
+}
+async function fetchPages44(page,task,background=false){
+ const start=Date.now(),count=saveData44()?1:6
+ const d=await post('albumPage',{page,count,compact:true,background},task.signal,background?20000:60000)
+ if(task.signal.aborted||d.skip)return
+ if(!Number.isInteger(d.total)||!Array.isArray(d.items)||d.items.length>9)throw Error('暫時無法瀏覽，請稍後再試。')
+ const rev=d.compact?d.rev:''
+ if(rev!==gridVersion){
+  if(background)return
+  pageMemory.clear();lastDetail=null;gridVersion=rev
+ }
+ const deadline=start+(d.compact?Math.max(0,Math.min(120000,d.ttl)):120000)
+ const pack=items=>({items,total:d.total,rev,compact:!!d.compact,deadline})
+ if(d.compact&&Array.isArray(d.ahead)){
+  for(const [i,x] of d.ahead.slice(0,count-1).entries()){
+   if(x.page===page+i+1&&Array.isArray(x.items)&&x.items.length<=9)remember44(x.page,pack(x.items))
+  }
+ }
+ const current=pack(d.items)
+ remember44(page,current)
+ return current
+}
+function prefetch44(page,pages,data){
+ if(warmTask||!data.compact||saveData44()||document.hidden)return
+ let n=page+1
+ while(n<pages&&n<=page+4&&cachedPage44(n))n++
+ if(n>=pages||n>page+4)return
+ const task=warmTask=new AbortController()
+ task.first=n
+ task.done=fetchPages44(n,task,true).catch(()=>{}).finally(()=>{if(warmTask===task)warmTask=null})
+}
+async function openDetail44(item,ix,rev,deadline){
+ if(!item.mini)return pickPicture(item,ix)
+ if(lastDetail?.item===item&&deadline>Date.now())return pickPicture(lastDetail.photo,ix)
+ clearStage();switchPane('which');activePhoto=item
+ $('pictureNo').textContent='第 '+ix+' 張'
+ $('ackbox').hidden=true;allowFind()
+ $('scene').src=item.src
+ $('pointHint').textContent='正在載入清晰照片…'
+ const task=detailTask=new AbortController()
+ try{
+  const d=await post('albumDetail44',{page:lastPage,offset:ix-1,rev},task.signal,45000)
+  if(task!==detailTask||activePhoto!==item)return
+  const photo=d.items?.[0]
+  if(!photo?.data||!/^image\/(jpeg|jpg|png|webp)$/i.test(photo.type)||!Array.isArray(photo.faces))throw Error('照片載入失敗，請回相簿重試。')
+  photo.src='data:'+photo.type+';base64,'+photo.data;delete photo.data
+  lastDetail={item,photo};detailTask=null
+  pickPicture(photo,ix)
+ }catch(e){
+  if(task!==detailTask)return
+  pageMemory.clear();lastDetail=null
+  $('pointHint').textContent='';$('faceError').textContent=e.message
+ }finally{if(task===detailTask)detailTask=null}
+}
 function switchPane(id){
  for(const k of ['launch','self','browse','which'])$(k).hidden=id!==k
  $('start').scrollIntoView({block:'start'})
 }
 function clearStage(){
+ detailTask?.abort();detailTask=null
  $('scene').onload=$('scene').onerror=null;$('scene').removeAttribute('src')
  $('hotspots').replaceChildren();$('heads').replaceChildren()
  choice=null;activePhoto=null;$('ack').checked=false;$('faceError').textContent=''
 }
 function releaseBrowser(){
+ warmTask?.abort();warmTask=null;lastDetail=null;gridVersion=''
  pageTask?.abort();pageTask=null;pageMemory.clear();lastPage=0;seed=null
  $('bgrid').replaceChildren();$('jump').replaceChildren();clearStage()
  for(const k of ['self','browse','which'])$(k).hidden=true
@@ -1577,7 +1643,7 @@ $('jump').onchange=()=>browsePage(+$('jump').value)
 $('bretry').onclick=()=>browsePage(lastPage,true)
 $('different').onclick=$('toGrid').onclick=()=>{
  searchJob?.abort();searchJob=null;seed=null;$('consent').checked=false
- clearStage();browsePage(lastPage)
+ $('ack').disabled=false;clearStage();browsePage(lastPage)
 }
 function notice(t){$('bstatus').hidden=!t;$('bstatus').textContent=t}
 async function browsePage(page,force=false){
@@ -1588,16 +1654,17 @@ async function browsePage(page,force=false){
  $('bgrid').replaceChildren();$('pager').hidden=$('bretry').hidden=true
  $('albumInfo').textContent='';notice('正在載入第 '+(page+1)+' 頁縮圖…')
  try{
-  let data=pageMemory.get(page)
-  if(force||!data||data.deadline<=Date.now()){
-   const start=Date.now()
-   data=await post('albumPage',{page},task.signal,60000)
-   if(task!==pageTask)return
-   if(!Array.isArray(data.items)||data.items.length>9||!Number.isInteger(data.total))throw Error('暫時無法瀏覽，請稍後再試。')
-   data.deadline=start+120000
+  let data=force?null:cachedPage44(page)
+  if(!data&&warmTask){
+   if(!force&&page>=warmTask.first&&page<warmTask.first+6){
+    await warmTask.done
+    if(task!==pageTask)return
+    data=cachedPage44(page)
+   }else{warmTask.abort();warmTask=null}
   }
-  pageMemory.delete(page);pageMemory.set(page,data)
-  if(pageMemory.size>3)pageMemory.delete(pageMemory.keys().next().value)
+  if(!data)data=await fetchPages44(page,task)
+  if(task!==pageTask||!data)return
+  remember44(page,data)
   const pages=Math.ceil(data.total/9)
   $('albumInfo').textContent='共 '+data.total+' 張'
   $('jump').replaceChildren()
@@ -1614,11 +1681,12 @@ async function browsePage(page,force=false){
    else{
     item.src=item.src||'data:'+item.type+';base64,'+item.data;delete item.data
     const im=el('img');im.alt='活動照 '+ix;im.onerror=fail;im.src=item.src
-    b.append(im);if(!item.faces?.length)b.append(el('span','','僅供瀏覽'))
-    b.onclick=()=>pickPicture(item,ix)
+    b.append(im);if(!item.selectable&&!item.faces?.length)b.append(el('span','','僅供瀏覽'))
+    b.onclick=()=>openDetail44(item,ix,data.rev,data.deadline)
    }
    $('bgrid').append(b)
   }
+  prefetch44(page,pages,data)
  }catch(e){
   if(task!==pageTask)return
   notice(e.message);$('bretry').hidden=false
