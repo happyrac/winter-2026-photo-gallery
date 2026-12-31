@@ -1257,6 +1257,9 @@ function queueThumb(p,priority=false){
 function pump(s){
  if(s!==lookup||s.dead)return
  const max=$('exporter').open?1:3
+ if(max===3&&s.active===max&&light.open&&current&&s.queue.has(current)&&!current.loading&&!current.src){
+  s.queue.delete(current);fetchThumb(s,current)
+ }
  while(s.active<max&&s.queue.size){
   const p=s.queue.values().next().value;s.queue.delete(p)
   if(!p.src&&!p.loading&&!p.failed)fetchThumb(s,p)
@@ -1403,6 +1406,9 @@ function show(i){
  if(refining||!lookup||i<0||i>=view.length)return
  pos=i;current=lookup.map.get(view[pos]);origin=null
  facePanel(false);queueThumb(current,true);showImage()
+ // Bring the next already queued preview forward without requesting an extra image.
+ const adjacent=lookup.map.get(view[pos+1])
+ if(adjacent&&lookup.queue.has(adjacent)&&!lookup.queue.has(current))lookup.queue=new Set([adjacent,...lookup.queue])
 }
 $('largeHint').onclick=()=>show(pos)
 function zoom(id){
@@ -1550,7 +1556,7 @@ if('ResizeObserver' in window)new ResizeObserver(height).observe(dock)
 
 const pageMemory=new Map()
 let lastPage=0,pageTask,seed=null,choice=null,activePhoto=null
-let warmTask=null,detailTask=null,lastDetail=null,gridVersion=''
+let warmTask=null,detailTask=null,gridVersion=''
 const saveData44=()=>navigator.connection?.saveData||/2g$/.test(navigator.connection?.effectiveType||'')
 function cachedPage44(i){
  const d=pageMemory.get(i)
@@ -1569,7 +1575,7 @@ async function fetchPages44(page,task,background=false){
  const rev=d.compact?d.rev:''
  if(rev!==gridVersion){
   if(background)return
-  pageMemory.clear();lastDetail=null;gridVersion=rev
+  pageMemory.clear();resetDetails45();gridVersion=rev
  }
  const deadline=start+(d.compact?Math.max(0,Math.min(120000,d.ttl)):120000)
  const pack=items=>({items,total:d.total,rev,compact:!!d.compact,deadline})
@@ -1591,26 +1597,89 @@ function prefetch44(page,pages,data){
  task.first=n
  task.done=fetchPages44(n,task,true).catch(()=>{}).finally(()=>{if(warmTask===task)warmTask=null})
 }
+// Small, short-lived in-memory working set. Never put activity photos in persistent storage.
+const recent45=new Map()
+let ahead45=null,wait45=null,extra45=0,extraBytes45=0
+function clearAhead45(){
+ clearTimeout(wait45);wait45=null
+ ahead45?.ctrl.abort();ahead45=null
+}
+function resetDetails45(){
+ clearAhead45();recent45.clear()
+}
+function rememberPhoto45(ix,photo,rev,deadline){
+ if(deadline<=Date.now()||rev!==gridVersion)return
+ recent45.delete(ix)
+ recent45.set(ix,{photo,rev,deadline})
+ let bytes=0
+ for(const [key,x] of [...recent45].reverse()){
+  if(x.deadline<=Date.now()||x.rev!==rev||bytes+x.photo.src.length>5500000){
+   recent45.delete(key);continue
+  }
+  bytes+=x.photo.src.length
+ }
+ while(recent45.size>8)recent45.delete(recent45.keys().next().value)
+}
+function remembered45(ix,rev){
+ const x=recent45.get(ix)
+ if(!x||x.rev!==rev||x.deadline<=Date.now()){recent45.delete(ix);return null}
+ recent45.delete(ix);recent45.set(ix,x)
+ return x.photo
+}
+async function getDetail45(ix,rev,deadline,ctrl,background=false){
+ const d=await post('albumDetail44',{page:Math.floor((ix-1)/9),offset:ix-1,rev},ctrl.signal,background?14000:45000)
+ if(ctrl.signal.aborted||rev!==gridVersion)throw canceled()
+ const photo=d.items?.[0]
+ if(!photo?.data||!/^image\/(jpeg|jpg|png|webp)$/i.test(photo.type)||!Array.isArray(photo.faces))throw Error('照片載入失敗，請回相簿重試。')
+ photo.src='data:'+photo.type+';base64,'+photo.data;delete photo.data
+ if(background)extraBytes45+=photo.src.length
+ rememberPhoto45(ix,photo,rev,deadline)
+ return photo
+}
+function canWarm45(){
+ return !document.hidden&&!saveData44()&&navigator.connection?.effectiveType!=='3g'&&
+  navigator.onLine!==false&&!searchJob&&!warmTask&&extra45<6&&extraBytes45<3000000
+}
+// Only consider one neighbor after the visitor stops on a photo. No full-page downloads.
+function nextPhoto45(photo,ix,rev){
+ clearAhead45()
+ if(!canWarm45())return
+ wait45=setTimeout(()=>{
+  if(activePhoto!==photo||!canWarm45()||gridVersion!==rev||remembered45(ix+1,rev))return
+  const data=cachedPage44(Math.floor(ix/9))
+  if(!data||data.rev!==rev||!data.items[ix%9]?.mini||data.deadline-Date.now()<8000)return
+  const ctrl=new AbortController()
+  extra45++
+  const flight=ahead45={ctrl,ix:ix+1,rev}
+  flight.done=getDetail45(ix+1,rev,data.deadline,ctrl,true).catch(()=>null).finally(()=>{
+   if(ahead45===flight)ahead45=null
+  })
+ },400)
+}
 async function openDetail44(item,ix,rev,deadline){
  if(!item.mini)return pickPicture(item,ix)
- if(lastDetail?.item===item&&deadline>Date.now())return pickPicture(lastDetail.photo,ix)
+ const ahead=ahead45?.ix===ix&&ahead45.rev===rev?ahead45:null
+ if(ahead)ahead45=null
+ clearAhead45()
+ const showLarge=photo=>{pickPicture(photo,ix);nextPhoto45(photo,ix,rev)}
+ const seen=remembered45(ix,rev)
+ if(seen)return showLarge(seen)
  clearStage();switchPane('which');activePhoto=item
  $('pictureNo').textContent='第 '+ix+' 張'
  $('ackbox').hidden=true;allowFind()
  $('scene').src=item.src
  $('pointHint').textContent='正在載入清晰照片…'
- const task=detailTask=new AbortController()
+ const task=detailTask=ahead?.ctrl||new AbortController()
  try{
-  const d=await post('albumDetail44',{page:lastPage,offset:ix-1,rev},task.signal,45000)
+  let photo=ahead?await ahead.done:null
   if(task!==detailTask||activePhoto!==item)return
-  const photo=d.items?.[0]
-  if(!photo?.data||!/^image\/(jpeg|jpg|png|webp)$/i.test(photo.type)||!Array.isArray(photo.faces))throw Error('照片載入失敗，請回相簿重試。')
-  photo.src='data:'+photo.type+';base64,'+photo.data;delete photo.data
-  lastDetail={item,photo};detailTask=null
-  pickPicture(photo,ix)
+  if(!photo)photo=await getDetail45(ix,rev,deadline,task)
+  if(task!==detailTask||activePhoto!==item)return
+  detailTask=null
+  showLarge(photo)
  }catch(e){
   if(task!==detailTask)return
-  pageMemory.clear();lastDetail=null
+  pageMemory.clear();resetDetails45()
   $('pointHint').textContent='';$('faceError').textContent=e.message
  }finally{if(task===detailTask)detailTask=null}
 }
@@ -1619,13 +1688,14 @@ function switchPane(id){
  $('start').scrollIntoView({block:'start'})
 }
 function clearStage(){
+ clearTimeout(wait45);wait45=null
  detailTask?.abort();detailTask=null
  $('scene').onload=$('scene').onerror=null;$('scene').removeAttribute('src')
  $('hotspots').replaceChildren();$('heads').replaceChildren()
  choice=null;activePhoto=null;$('ack').checked=false;$('faceError').textContent=''
 }
 function releaseBrowser(){
- warmTask?.abort();warmTask=null;lastDetail=null;gridVersion=''
+ warmTask?.abort();warmTask=null;resetDetails45();gridVersion=''
  pageTask?.abort();pageTask=null;pageMemory.clear();lastPage=0;seed=null
  $('bgrid').replaceChildren();$('jump').replaceChildren();clearStage()
  for(const k of ['self','browse','which'])$(k).hidden=true
@@ -1648,6 +1718,7 @@ $('different').onclick=$('toGrid').onclick=()=>{
 function notice(t){$('bstatus').hidden=!t;$('bstatus').textContent=t}
 async function browsePage(page,force=false){
  if(!Number.isInteger(page)||page<0)return
+ if(ahead45&&Math.floor((ahead45.ix-1)/9)!==page)clearAhead45()
  pageTask?.abort()
  const task=pageTask=new AbortController()
  switchPane('browse');lastPage=page
@@ -1736,6 +1807,7 @@ function pickPicture(p,ix){
 }
 $('findPerson').onclick=async()=>{
  if(searchJob||!activePhoto||choice===null||!$('ack').checked)return
+ clearAhead45()
  const job=searchJob=new AbortController()
  $('consent').checked=true;$('ack').disabled=true
  seed={ticket:activePhoto.ticket,face:choice}
@@ -1747,7 +1819,7 @@ $('findPerson').onclick=async()=>{
  }catch(e){
   if(job!==searchJob)return
   seed=null;$('consent').checked=false;$('faceError').textContent=e.message
-  pageMemory.delete(lastPage)
+  pageMemory.delete(lastPage);resetDetails45()
  }finally{
   if(searchJob===job)searchJob=null
   $('ack').disabled=false;allowFind()
