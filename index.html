@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ec"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026冬藏回娘家｜V6.1 閃電相簿</title><style>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f5ec"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>2026冬藏回娘家｜V6.2 閃電相簿</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f6f4ea;color:#143c37;font:16px/1.7 system-ui,sans-serif}main{max-width:650px;margin:auto;padding:18px}header{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;background:linear-gradient(#fff9e9,#fff3d5);box-shadow:0 3px 12px #7a482016;color:#143e38;text-align:center;container-type:inline-size}
 header::after{content:"";position:absolute;inset:4px;border:1px solid #c4903f;border-radius:19px;pointer-events:none;z-index:3}
 /* Keep the heading and caption available to screen readers and text-only views. */
@@ -392,7 +392,7 @@ body[data-locked] :is(#launch,#self,#browse,#which,#results,.dock,#session61){di
 #out61{font-size:14px;border:1px solid #c9d6c9;min-height:40px;background:#fffefa;border-radius:25px;padding:7px 13px}
 @media(max-width:370px){#pass61{font-size:16px;letter-spacing:0}#show61{padding:6px 9px}#policy61{padding:12px}}
 
-#session61[hidden],#gate61[hidden]{display:none!important}</style></head><body data-ver="6.1" data-locked><main><header>
+#session61[hidden],#gate61[hidden]{display:none!important}</style></head><body data-ver="6.2" data-locked><main><header>
 <div class="intro"><small>一期一會 回家團圓</small><h1><span>2026</span>冬藏回娘家</h1><div>找回你在活動裡的精彩瞬間</div></div>
 <svg class="event-lettering" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="354" height="110" viewBox="0 0 35400 11000">
 <path d="M5266 3066h3894M26240 3066h3894" stroke="#cd963c" stroke-width="100"/>
@@ -431,6 +431,7 @@ body[data-locked] :is(#launch,#self,#browse,#which,#results,.dock,#session61){di
   <p><strong>開放至 2027/1/14 凌晨 00:00</strong>（台灣時間）</p>
   <p>限活動夥伴使用。為保護孩子和家人，請只找自己的照片，勿轉傳通關碼或他人影像。</p>
   <p>閒置 15 分鐘自動登出，清除本頁尋照資料。已下載的照片仍留在裝置上。</p>
+  <p>進入後以隨機代碼匿名統計使用量，代碼於活動截止時到期。統計不含姓名、照片或臉部特徵。</p>
   <details><summary>自拍照和臉部特徵怎麼處理？</summary>
   <p>自拍和上傳的個人照留在裝置。勾選同意後，僅傳送比對所需的臉部特徵或選臉代號，主辦方的程式不另存本次查詢。</p>
   <p>本頁會暫存尋照資料，方便調整結果。用完請按「登出並清除」。活動照片的索引、備份及縮圖檔在關閉後排程移入 Google 雲端硬碟垃圾桶，主辦方保留私人原圖。</p>
@@ -439,7 +440,7 @@ body[data-locked] :is(#launch,#self,#browse,#which,#results,.dock,#session61){di
 </div>
 <div id="launch" hidden>
 
- <div class="waytitle"><h2>想怎麼找照片？</h2><span class="ver"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M12 0 1 14h8l-1 10 11-15h-8z"/></svg>V6.1 閃電相簿</span></div>
+ <div class="waytitle"><h2>想怎麼找照片？</h2><span class="ver"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M12 0 1 14h8l-1 10 11-15h-8z"/></svg>V6.2 閃電相簿</span></div>
  <button type="button" id="albumOpen"><span class="albumStack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg></span><span><b id="albumHead">瀏覽活動相簿</b><small id="albumSub">點選合照中的自己，找更多照片</small></span><em>免自拍</em></button>
  <div class="orLine">或用自己的照片尋照</div>
  <div class="pair"><button id="takeNow" class="minor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h4l1.6-3h6.8l1.6 3h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-11a1 1 0 0 1 1-1M16 13a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/></svg> 立即自拍</button><button id="fromPhone" class="minor"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17l5-5 4 4 4-5 5 6M11 8a1.5 1.5 0 1 0-3 0 1.5 1.5 0 0 0 3 0"/></svg> 從手機選照片</button></div>
@@ -1006,6 +1007,7 @@ function offerCheck(s,parts){
       return
     }
     const a=el('links').firstElementChild
+    if(n>1&&parts.length&&s.packed62)s.packed62(s.batch62,n)
     offerCheck(s,parts)
     const auto=!s.manual&&!s.embedded&&parts.length<=1&&'download' in a
     text('status',parts.length>1?'已分成 '+parts.length+' 包，請分別點選下載。':n===1?'原圖已備妥。':'已打包 '+n+' 張原圖。')
@@ -1033,7 +1035,7 @@ function offerCheck(s,parts){
       while(valid(s)&&q.length&&!s.expired){
         const p=q.shift()
         try{
-          const item=await s.original(p,s.controller.signal)
+          const item=await s.original(p,s.controller.signal,s.batch62)
           if(!valid(s))return
           fileInfo(p,item.blob);p.crc=item.crc
         }catch(e){
@@ -1061,12 +1063,12 @@ function offerCheck(s,parts){
     }finally{s.busy=false}
   }
   el('retry').onclick=()=>{if(active)prepare(active)}
-  function open(photos,{manual=false,original}={}){
+  function open(photos,{manual=false,original,packed62,batch62}={}){
     if(!photos?.length||typeof original!=='function')return
     reset()
     const items=photos.map(({id,ticket})=>({id,ticket}))
     const embedded=/\bLine\/|; wv\)|FBAN|FBAV|Instagram/i.test(navigator.userAgent)
-    const s=active={items,manual,original,embedded,current:0,urls:[],controller:new AbortController()}
+    const s=active={items,manual,original,packed62,batch62,embedded,current:0,urls:[],controller:new AbortController()}
     text('title','儲存 '+items.length+' 張照片')
     toggleView(manual||embedded)
     if(typeof dialog.showModal==='function')dialog.showModal()
@@ -1114,6 +1116,20 @@ function mask61(show){
  $('show61').setAttribute('aria-pressed',String(show))
 }
 $('show61').onclick=()=>mask61(input61.type==='password')
+let stat62='',anon62=''
+function random62(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+}
+function identity62(){
+ try{
+  const tag=document.cookie.split(';').map(x=>x.trim()).find(x=>/^winter26_v62=[a-f0-9]{32}$/.test(x))
+  if(tag)return tag.slice(tag.indexOf('=')+1)
+ }catch{}
+ return anon62||random62()
+}
+function remember62(){
+ try{document.cookie='winter26_v62='+anon62+'; Path=/winter-2026-photo-gallery/; Expires=Wed, 13 Jan 2027 16:00:00 GMT; SameSite=Strict; Secure'}catch{}
+}
 async function access61(data,leave=false){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),25000)
  try{
@@ -1124,7 +1140,7 @@ async function access61(data,leave=false){
 }
 function exit61(msg='已登出，已清除本頁的尋照資料。',notify=true){
  const session=key
- key='';deadline61=hard61=active61=sent61=0;generation61++
+ stat62='';key='';deadline61=hard61=active61=sent61=0;generation61++
  clearTimeout(alarm61);clearTimeout(beat61);beat61=null
  document.body.setAttribute('data-locked','')
  if(session&&notify)access61({op:'logout61',session},true).catch(()=>{})
@@ -1190,10 +1206,12 @@ $('entry61').onsubmit=async e=>{
  try{
   const proof=await proof61(code)
   if(round!==generation61)return
-  const started=Date.now(),r=await access61({op:'login61',proof})
+  anon62=identity62()
+  const started=Date.now(),r=await access61({op:'login61',proof,anon62})
   if(round!==generation61){if(r.session)access61({op:'logout61',session:r.session},true).catch(()=>{});return}
   if(r.error){note61.textContent=r.error;return}
   if(!/^[a-zA-Z0-9_-]{43}$/.test(r.session||'')||!(r.until>r.now&&r.expires>r.now))throw Error()
+  stat62=r.stat62||'';if(stat62)remember62()
   key=r.session;active61=sent61=started;hard61=started+r.until-r.now;deadline61=started+r.expires-r.now
   if(!guard61())return
   arm61();$('gate61').hidden=true;$('session61').hidden=false
@@ -1437,7 +1455,7 @@ async function post(op,payload,signal,timeout){
  const timer=setTimeout(stop,timeout)
  let d
  try{
-  const r=await fetch('https://script.google.com/macros/s/'+deployment+'/exec',{method:'POST',body:JSON.stringify({...payload,op,session}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctrl.signal})
+  const r=await fetch('https://script.google.com/macros/s/'+deployment+'/exec',{method:'POST',body:JSON.stringify({...payload,op,session,stat62:['file','match4','matchPack6'].includes(op)?stat62:undefined}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:ctrl.signal})
   if(!r.ok)throw Error()
   d=await r.json()
  }catch{
@@ -1450,10 +1468,10 @@ async function post(op,payload,signal,timeout){
  if(d.error){const err=Error(String(d.error).slice(0,130));err.unsupported6=d.reason==='unsupported6';throw err}
  return d
 }
-async function fetchOriginal(p,signal){
+async function fetchOriginal(p,signal,batch62){
  for(let attempt=0;attempt<2;attempt++){
   try{
-   const d=await api('file',{ticket:p.ticket},signal)
+   const d=await api('file',{ticket:p.ticket,batch62},signal)
    return photoEntry(p.id,d)
   }catch(e){
    if(signal.aborted||attempt||/失效|到期|異動|超過|重新掃碼|更新網頁/.test(e.message))throw e
@@ -1794,7 +1812,11 @@ function toggle(id){
 function save(manual){
  if(!selected.size||!lookup||!permitted()||refining)return
  const ordered=rows.map(({p},i)=>({id:i,ticket:p.ticket,uid:p.id})).filter(p=>selected.has(p.uid))
- if(ordered.length)window.winterSave.open(ordered,{manual,original:fetchOriginal})
+ if(ordered.length)window.winterSave.open(ordered,{manual,original:fetchOriginal,batch62:random62(),
+  packed62(batch62,size62){
+   if(key&&stat62)access61({op:'zip62',session:key,stat62,batch62,size62},true).catch(()=>{})
+  }
+ })
 }
 $('save').onclick=()=>save(false);$('alternative').onclick=()=>save(true)
 $('exporter').addEventListener('close',()=>{if(lookup)pump(lookup)})

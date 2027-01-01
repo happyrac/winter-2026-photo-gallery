@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#103f34">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>主辦人統計｜2026 冬藏回娘家</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--pine:#103f34;--red:#a82b18;--muted:#526761;--paper:#fffefa;--edge:#e3deca}
+body{margin:0;background:#f8f5ec;color:var(--pine);font:16px/1.6 system-ui,"PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+main,footer{width:min(100% - 32px,940px);margin:auto}
+header{padding:23px 0 21px;background:var(--pine);border-bottom:4px solid #e8b651;color:white;position:relative}
+header>div{width:min(100% - 32px,940px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header small{color:#fbd58d;letter-spacing:.14em;font-weight:700;font-size:.85rem}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.5rem,5vw,2.1rem);letter-spacing:.045em;font-family:"Songti TC","Noto Serif TC",serif}
+h2{font-size:1.22rem;letter-spacing:.04em}
+header aside{display:flex;align-items:end}
+header img{width:clamp(52px,14vw,87px);height:auto;max-height:100px;object-fit:contain;filter:drop-shadow(0 4px 2px #05221a55)}
+header img+img{margin-left:-8px}
+.panel,article{background:var(--paper);border:1px solid var(--edge);border-radius:18px;box-shadow:0 5px 16px #48341406}
+#login{max-width:450px;margin:clamp(28px,8vh,95px) auto 30px;padding:clamp(18px,5vw,32px)}
+#login p,#hint,#time,footer,.notes,.unit{font-size:.9rem;color:var(--muted)}
+#login h2{font-size:1.5rem}
+#login p{margin:6px 0 18px}
+#login label{font-weight:700}
+.field{border:1px solid #8c998d;display:flex;border-radius:12px;margin-top:7px;background:white}
+input{min-width:0;padding:13px 10px;border:none;background:none;flex:1;font:16px/1.6 ui-monospace,monospace;color:var(--pine);border-radius:12px}
+button{appearance:none;font:inherit;font-weight:700;padding:9px 14px;border:1px solid #b0c4b7;color:var(--pine);border-radius:12px;background:var(--paper);cursor:pointer;min-height:44px}
+button:disabled{opacity:.6;cursor:wait}button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:3px solid #cf7d07;outline-offset:2px}
+#show{margin:3px 0;background:transparent;border:none;padding:8px 11px}
+.primary{color:white;background:var(--pine);border:1px solid var(--pine)}
+#go{width:100%;margin:18px 0 12px;font-size:1.08rem;padding:12px}
+#note,#err{color:var(--red);font-weight:700;display:block}
+#note:not(:empty),#err:not(:empty){padding-top:10px}
+#login small{display:block;color:var(--muted);text-align:center}
+#bar,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#bar{margin:22px 0 16px}
+nav{display:flex;gap:8px}#time{margin:3px 0}
+#cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 18px}
+article{padding:15px;position:relative}
+article h2{font-weight:650;font-size:1rem;letter-spacing:0}
+article strong{font-size:clamp(1.65rem,3.7vw,2.25rem);letter-spacing:-.03em;display:block;line-height:1.35}
+article:first-child{background:var(--pine);color:white;border-color:var(--pine)}
+article:first-child .unit{color:#f1d298}article:nth-child(3) strong{color:var(--red)}
+#daily{padding:18px}
+#daily .row span{font-size:.84rem;color:var(--muted)}
+#graph{display:flex;gap:5px;justify-content:space-evenly;align-items:stretch;background:#f5f4e9;border-radius:12px;margin:15px 0;padding:14px 4px 8px}
+.day{flex:1;text-align:center;max-width:53px;min-width:0;font-size:.78rem}
+.day b{height:76px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(transparent 49%,#8eab9226 50%,transparent 51%)}
+.day i{display:block;width:70%;max-width:30px;background:#26705a;border-radius:5px 5px 0 0;min-height:2px}
+.day:last-child i{background:#b23720}
+.day span{display:block;font-size:.75rem;color:#4a5e55}
+table{width:100%;text-align:right;border-collapse:collapse;font-size:.94rem}
+th,td{padding:10px 4px;border-bottom:1px solid #e5e6da}
+th{color:#435f51;font-size:.9rem}td:first-child,th:first-child{text-align:left}
+tbody tr:first-child{color:var(--red);font-weight:700}tbody tr:last-child td{border-bottom:none}
+.notes{line-height:1.75;margin:16px 4px 0}.notes p{margin:7px 0}
+footer{text-align:center;padding:24px 0 34px;font-size:.8rem}
+@media(max-width:760px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}article:first-child{grid-column:1/-1;display:flex;gap:10px;align-items:center}article:first-child h2{margin-right:auto}article{padding:12px 14px}article strong{display:inline-block;margin-right:5px}#bar{align-items:flex-start}#bar h2{font-size:1.1rem}#time{font-size:.79rem}#bar button{font-size:.9rem;padding:8px 11px}#daily{padding:14px 10px}#daily .row{gap:4px}table{font-size:.88rem}th,td{padding:10px 2px}th{font-size:.82rem}#graph{gap:2px}.day span,.day{font-size:.7rem}}
+</style></head>
+<body>
+<header><div><section><small>2026 冬藏回娘家</small><h1>主辦人統計</h1></section><aside aria-hidden="true"><img src="tuan.webp" alt=""><img src="yuan.webp" alt=""></aside></div></header>
+<main>
+<section id="login" class="panel">
+<h2>查看相簿使用情形</h2><p>請輸入主辦人專用密碼。LINE 群組的通關碼僅供參加者進入相簿。</p>
+<form id="sign" autocomplete="off"><label for="pass">主辦人密碼</label>
+<div class="field"><input id="pass" type="password" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off" required><button id="show" type="button" aria-pressed="false">顯示</button></div>
+<output id="note" role="alert"></output><button id="go" class="primary" type="submit">登入查看統計</button></form>
+<small>僅顯示匿名統計，登入 15 分鐘後自動登出</small>
+</section>
+<section id="board" hidden>
+<div id="bar"><div><h2>累計使用情形</h2><p id="time" aria-live="polite"></p></div>
+<nav><button id="fresh" class="primary">更新數據</button><button id="out">登出</button></nav></div>
+<output id="err" role="alert"></output>
+<div id="cards"></div>
+<section id="daily" class="panel"><div class="row"><h2>每日趨勢</h2><span>長條圖顯示每日下載裝置數</span></div>
+<div id="graph" aria-hidden="true"></div>
+<table aria-label="每日匿名統計，日期由新到舊"><thead><tr><th>日期</th><th>訪客</th><th>尋照</th><th>下載</th><th>原圖</th><th>打包</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section class="notes">
+<p id="hint"></p>
+<p><b>訪客與下載裝置</b>　成功進入相簿、發起有效原圖請求的瀏覽器各自去重。換瀏覽器、清除 Cookie 或使用無痕模式可能重複計算。每日人數無法直接相加。</p>
+<p><b>尋照與原圖</b>　計算伺服器完成的 AI 比對及回傳的原圖張數，含重複取回。瀏覽縮圖和快取結果不計入。</p>
+<p><b>ZIP 打包</b>　每批完整打包並回報成功算一次，分卷仍算一次。網路中斷可能漏計，無法確認是否存入手機。</p>
+<p>僅統計新版上線後的使用量。相簿於 2027/1/14 凌晨 00:00 關閉，主辦人仍可查看彙總。</p>
+</section></section>
+</main>
+<footer>一期一會　回家團圓　·　V6.2</footer>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const url='https://script.google.com/macros/s/AKfycbyUYfCh-fDYbql1iJY2Mzgqv97ulk5K_zP1hnNQ8i_72pDKz_FzybfQ68qhPd-pqrE2/exec'
+const label=['進入相簿','AI 尋照','發起下載','回傳原圖','ZIP 打包']
+const unit=['個裝置','次','個裝置','張','次']
+const stopAt=Date.UTC(2027,0,13,16)
+let session='',gen=0,timer,deadline=0
+const num=n=>Number(n).toLocaleString('zh-TW')
+const iso=ms=>new Date(ms+28800000).toISOString()
+const dt=ms=>iso(ms).slice(0,19).replace('T',' ').replaceAll('-','/')
+function node(tag,value){const t=document.createElement(tag);t.textContent=value;return t}
+function show(on){
+ $('show').setAttribute('aria-pressed',String(on))
+ $('show').textContent=on?'隱藏':'顯示'
+ $('pass').type=on?'text':'password'
+}
+$('show').onclick=()=>show($('pass').type==='password')
+async function send(body,leave=false){
+ const c=new AbortController(),abort=setTimeout(()=>c.abort(),25000)
+ try{
+  const r=await fetch(url,{method:'POST',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify(body),signal:c.signal,keepalive:leave})
+  if(!r.ok)throw Error()
+  return await r.json()
+ }finally{clearTimeout(abort)}
+}
+function forget(s){if(s)send({op:'adminLogout62',session:s},true).catch(()=>{})}
+function closeBoard(msg){
+ gen++;clearTimeout(timer);forget(session);session='';deadline=0
+ $('board').hidden=true;$('login').hidden=false
+ for(const id of ['graph','cards','rows','err','time','hint'])$(id).replaceChildren()
+ $('pass').value='';show(false);$('note').textContent=msg
+ $('go').disabled=$('fresh').disabled=false
+ $('go').textContent='登入查看統計';$('fresh').textContent='更新數據'
+}
+function draw(data,start){
+ if(!/^[0-9a-f]{64}$/.test(data.session)||!Array.isArray(data.totals)||data.totals.length!==5||!(data.expires>data.now))throw Error()
+ session=data.session
+ deadline=start+data.expires-data.now
+ clearTimeout(timer)
+ if(Date.now()>=deadline)return closeBoard('已逾時，請重新登入。')
+ timer=setTimeout(()=>closeBoard('已逾時，請重新登入。'),deadline-Date.now())
+ $('time').textContent='更新於 '+dt(data.now).slice(5)+'（台灣時間）'
+ $('cards').replaceChildren(...data.totals.map((v,i)=>{
+  const a=node('article',''),u=node('span',unit[i]);u.className='unit'
+  a.append(node('h2',label[i]),node('strong',num(v)),u);return a
+ }))
+ const days=[],until=Math.min(data.now,stopAt-1)
+ if(data.start){
+  for(let d=Math.floor((data.start+28800000)/86400000);d<=Math.floor((until+28800000)/86400000)&&days.length<31;d++){
+   const date=new Date(d*86400000).toISOString().slice(0,10)
+   days.push([date.slice(5).replace('-','/'),...(data.days[date]||[0,0,0,0,0])])
+  }
+ }
+ $('hint').textContent=data.start?'統計起點為 '+dt(data.start)+'（台灣時間）。':'等待第一筆活動資料。'
+ const peak=Math.max(1,...days.map(d=>d[3]))
+ $('graph').replaceChildren(...days.map(d=>{
+  const a=node('div',''),b=node('b',''),bar=node('i','')
+  bar.style.height=(d[3]*100/peak)+'%';b.append(bar);a.className='day'
+  a.append(node('span',num(d[3])),b,node('span',days.length>6?d[0].slice(3):d[0]));return a
+ }))
+ $('rows').replaceChildren(...days.reverse().map(d=>{
+  const r=node('tr','');r.append(...d.map((n,i)=>node('td',i?num(n):n)));return r
+ }))
+ $('login').hidden=true;$('board').hidden=false
+}
+async function query(code){
+ const login=code!==null,id=++gen,t=Date.now(),box=$(login?'note':'err'),btn=$(login?'go':'fresh')
+ btn.disabled=true;btn.textContent=login?'驗證中…':'更新中…';box.textContent=''
+ try{
+  let req={op:'adminData62',session}
+  if(login){
+   const enc=new TextEncoder()
+   const raw=await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveBits'])
+   const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode('332fb6bec851181f6f6c7210e810919b')},raw,256)
+   req={op:'adminLogin62',proof:Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,'0')).join('')}
+  }
+  if(gen!==id)return
+  const data=await send(req)
+  if(gen!==id){if(data.session)forget(data.session);return}
+  if(data.reason==='auth')return closeBoard('請重新登入。')
+  if(data.error){box.textContent=data.error;return}
+  draw(data,t)
+ }catch{if(gen===id)box.textContent='連線未完成，請檢查網路並重試。'}
+ finally{if(gen===id){btn.disabled=false;btn.textContent=login?'登入查看統計':'更新數據'}}
+}
+$('sign').onsubmit=e=>{
+ e.preventDefault();if($('go').disabled||session)return
+ const code=$('pass').value.normalize('NFKC').toUpperCase().replace(/[\s‐‑‒–—−-]/g,'')
+ $('pass').value='';show(false)
+ if(!/^[A-Z2-9]{20}$/.test(code)){$('note').textContent='請使用 20 碼主辦人密碼，可直接貼上。';return}
+ query(code)
+}
+$('fresh').onclick=()=>query(null)
+$('out').onclick=()=>closeBoard('已登出主辦人後台。')
+window.addEventListener('pagehide',()=>closeBoard(''))
+document.addEventListener('visibilitychange',()=>{if(session&&Date.now()>=deadline)closeBoard('請重新登入。')})
+if(top!==self){$('sign').hidden=true}
+</script></body></html>
